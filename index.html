@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1222">
+<meta name="description" content="Mirla Irias, M.S. Data Science at Rice University. Browse her projects or explore them with SQL.">
+<title>Mirla Irias · Data Science Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/browse.css">
+<link rel="stylesheet" href="css/query.css">
+<script type="module" src="js/views.js"></script>
+</head>
+<body>
+<a class="skip button" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell header-inner">
+    <a class="wordmark" href="./"><span class="mark" aria-hidden="true">MI</span> Mirla Irias</a>
+    <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <button id="theme" class="icon-button" type="button" aria-label="Switch to light mode" title="Switch to light mode">☼</button>
+  </div>
+</header>
+<main id="main" class="shell">
+  <section class="intro" aria-labelledby="name">
+    <div><h1 id="name">Mirla Irias<span>.</span></h1><p class="role">Data Science · Rice MS</p></div>
+    <p>I build models, teach data science, and make complex ideas easier to explore.</p>
+  </section>
+  <section id="work" aria-label="Projects">
+    <div class="view-bar">
+      <div class="switcher" role="group" aria-label="Project view">
+        <button type="button" data-view="browse" aria-pressed="true" aria-controls="browse"><span aria-hidden="true">▦</span> Browse</button>
+        <button type="button" data-view="query" aria-pressed="false" aria-controls="query"><span aria-hidden="true">&gt;_</span> SQL Console</button>
+      </div>
+      <span class="view-caption"><span aria-hidden="true"></span><span id="dataset-count"></span></span>
+    </div>
+    <p id="load-error" role="alert" hidden></p>
+    <div id="browse"></div>
+    <div id="query" hidden></div>
+  </section>
+  <section class="section-block" id="matrix" aria-labelledby="matrix-title">
+    <div class="section-top"><div><p class="eyebrow">THE HIRING DECISION</p><h2 id="matrix-title">A hiring confusion matrix</h2></div><p>Four possible outcomes when you bring a data scientist onto the team.</p></div>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead><tr><th scope="col">Your decision</th><th scope="col">Good fit</th><th scope="col">Poor fit</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hire</th><td class="positive"><strong>True positive</strong><p>You get a teammate who can build a model and teach someone else how it works.</p></td><td class="warning"><strong>False positive</strong><p>The fit looks good on paper. A project walkthrough is a better test.</p></td></tr>
+          <tr><th scope="row">Pass</th><td class="warning"><strong>False negative</strong><p>You miss someone who enjoys the modeling and the explaining.</p></td><td class="positive"><strong>True negative</strong><p>We both get to keep looking for the right match.</p></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="section-block about" id="about" aria-labelledby="about-title">
+    <div class="about-photo"><img src="images/mirla.png" width="320" height="320" alt="Mirla Irias’s GitHub avatar" loading="lazy"></div>
+    <div>
+      <p class="eyebrow">ABOUT</p><h2 id="about-title">Hi, I’m Mirla.</h2>
+      <p>I’m from Honduras. It’s also the setting for one of my projects, a game about the cost of living.</p>
+      <p>I earned my B.S. in Data Science and Mathematics at the University of Miami.</p>
+      <p>I’m pursuing my M.S. in Data Science at Rice University, where I teach AI workshops as a graduate consultant.</p>
+      <div id="skill-groups" class="skill-groups"></div>
+      <div id="resume"></div>
+    </div>
+  </section>
+  <section class="contact section-block" id="contact" aria-labelledby="contact-title">
+    <div><p class="eyebrow">CONTACT</p><h2 id="contact-title">Let’s talk.</h2><p>Looking for a data science internship for summer 2027.</p></div>
+    <div id="contact-actions" class="actions" aria-label="Contact links"></div>
+  </section>
+</main>
+<footer class="shell footer"><span>Built with HTML, D3 and sql.js <span id="updated"></span></span><a href="https://github.com/mianiela22/mirla-s-portafolio">View source ↗</a></footer>
+<dialog id="project-dialog" aria-labelledby="project-title"></dialog>
+</body>
+</html>

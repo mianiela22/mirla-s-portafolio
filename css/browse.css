@@ -1,0 +1,55 @@
+.feature {
+  --hero-base:#191c34;
+  color:#eef0f6;min-height:365px;position:relative;display:grid;align-items:center;
+  border-radius:15px;overflow:hidden;background:var(--hero-base);border:1px solid #333b59;
+}
+.feature::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#191c34 30%,#191c34f0 40%,#191c3477 56%,transparent 78%)}
+.hero-art {position:absolute;inset:0 0 0 auto;width:72%;height:100%;object-fit:cover;object-position:center}
+.hero-copy {position:relative;z-index:1;padding:28px clamp(20px,4vw,49px);width:min(595px,100%)}
+.hero-copy h2 {font-size:clamp(2.15rem,4.7vw,3.65rem);letter-spacing:-.06em;max-width:535px}
+.hero-copy .eyebrow {color:#ff9a8f}
+.hero-copy p:not(.eyebrow) {margin-top:14px;color:#d5d9e7;font-size:.98rem;max-width:385px}
+.hero-copy .tags {margin:16px 0 23px}
+.hero-copy .tag,.hero-copy .button:not(.primary) {background:#252a44;border-color:#46506f;color:#eef0f6}
+.row {margin-top:24px}
+.row-header {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
+.row-header h3 {font-size:20px;letter-spacing:-.025em}
+.row-controls {display:flex;gap:6px}
+.row-controls button:disabled {opacity:.42;cursor:default}
+.row-controls .icon-button {height:28px;width:30px}
+.card-track {display:flex;gap:12px;overflow-x:auto;scroll-behavior:smooth;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;padding:8px 4px 10px;min-height:153px}
+.card {width:240px;flex:0 0 240px;scroll-snap-align:start;position:relative;align-self:start;color:var(--text);text-decoration:none;border:1px solid var(--edge);border-radius:9px;overflow:hidden;background:var(--panel);transition:transform 200ms,border-color 200ms}
+.card:hover,.card:focus-visible {border-color:var(--accent);transform:scale(1.05);z-index:1}
+.card-art {position:relative;display:block;aspect-ratio:16/9;background:#252a44;color:#fff}
+.card-art img {width:100%;height:100%;object-fit:cover;display:block}
+.card-art::after {content:"";position:absolute;inset:22% 0 0;background:linear-gradient(transparent,#070a16ef)}
+.card-title {position:absolute;z-index:1;bottom:10px;left:11px;right:9px;font-size:.87rem;font-weight:600;line-height:1.25}
+.badges {position:absolute;top:8px;right:8px;display:flex;gap:4px}
+.badge {border-radius:4px;background:#101623e8;color:#f1f4ff;border:1px solid #676f88;padding:3px 5px;font:600 .57rem var(--mono)}
+.badge.live {color:#8af3b5}
+.card-preview {display:none;padding:9px 10px;font-size:.74rem;color:var(--muted)}
+.card-preview .tags {margin-top:7px;gap:4px}
+.card-preview .match {display:block;color:var(--green);margin-top:6px}
+@media(hover:hover) {.card:hover .card-preview,.card:focus-visible .card-preview {display:block}}
+#project-dialog {padding:0;width:min(760px,calc(100% - 24px));max-height:90dvh;max-width:none;overscroll-behavior:contain;border:1px solid var(--edge);border-radius:14px;background:var(--bg);color:var(--text)}
+#project-dialog::backdrop {background:#070911ce}
+.dialog-top {position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 16px;border-bottom:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.dialog-content {padding:23px}
+.dialog-art {width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:10px;margin-bottom:17px;background:var(--panel)}
+.dialog-content p {color:var(--muted);margin-top:9px}
+.dialog-content .tags,.dialog-content .actions {margin-top:14px}
+.metric-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:16px}
+.metric {border:1px solid var(--edge);background:var(--panel);border-radius:8px;padding:10px}
+.metric strong {display:block;color:var(--teal);font:600 1.12rem var(--mono)}
+.metric span {font-size:.76rem;color:var(--muted)}
+.case-part {margin-top:20px}
+.case-part h3 {font-size:1rem}
+@media(max-width:720px) {
+ .feature {min-height:395px;align-items:end}
+ .hero-art {width:100%;height:74%;top:0}
+ .feature::after {background:linear-gradient(0deg,#191c34 19%,#191c34ec 47%,#191c3420 91%)}
+ .hero-copy {padding:23px 18px}
+ .hero-copy h2 {font-size:2.15rem}
+ .row-controls {display:none}
+ .card-track {scrollbar-width:none}
+}

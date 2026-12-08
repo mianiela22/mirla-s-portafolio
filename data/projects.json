@@ -1,0 +1,333 @@
+{
+  "projects": [
+    {
+      "id": "dropout-prediction",
+      "title": "Student Dropout Prediction",
+      "year": 2026,
+      "date_added": "2026-06-29",
+      "category": "education",
+      "featured": 1,
+      "role": "Solo project",
+      "hook": "Flags 89% of at-risk students after one semester",
+      "summary": "I compared logistic regression, random forest and XGBoost on 4,424 student records and used SHAP to explain predictions.",
+      "summary_simple": "I taught a computer to spot students who might quit college early, so schools can help them in time.",
+      "skills": [
+        "python",
+        "machine learning",
+        "statistics",
+        "shap",
+        "streamlit"
+      ],
+      "rows": [
+        "education"
+      ],
+      "github": "https://github.com/mianiela22/student-dropout-prediction",
+      "demo": "https://student-dropout-prediction-mianiela22.streamlit.app",
+      "image": "images/dropout-prediction.webp",
+      "metrics": [
+        {
+          "label": "AUC after semester 1",
+          "value": "0.948"
+        },
+        {
+          "label": "At-risk students caught",
+          "value": "89%"
+        },
+        {
+          "label": "Students in dataset",
+          "value": "4,424"
+        }
+      ],
+      "case_study": {
+        "problem": "Identify students who may need additional support early enough for a school to reach out.",
+        "data": "The UCI Predict Students’ Dropout and Academic Success dataset contains 4,424 records and 36 features. The model compares dropouts with graduates and excludes students whose outcome is still unknown.",
+        "method": "Compare logistic regression, random forest and XGBoost, then use SHAP to inspect what drives individual predictions.",
+        "result": "The first-semester model reaches 0.948 AUC and 89% recall for at-risk students.",
+        "next": "Check how recall and false alarms vary across student groups and evaluate the model on a new cohort."
+      },
+      "writeup": "https://github.com/mianiela22/student-dropout-prediction#readme",
+      "demo_verified": false
+    },
+    {
+      "id": "survivor-course",
+      "title": "Outwit, Outplay, Outcompute: Data Science Through Survivor",
+      "year": 2026,
+      "date_added": "2026-12-07",
+      "category": "education",
+      "featured": 1,
+      "role": null,
+      "hook": "Learn data science through real Survivor data",
+      "summary": "A visual, interactive introduction to data science with short Survivor-themed episodes, interactive explanations and a Tribal Check in each lesson.",
+      "summary_simple": "Learn how to work with data by exploring the votes, tribes and twists on Survivor.",
+      "skills": [
+        "visualization",
+        "communication",
+        "javascript",
+        "d3",
+        "sql"
+      ],
+      "rows": [
+        "education"
+      ],
+      "github": "https://github.com/mianiela22/Data_Science_For_Everyone",
+      "demo": null,
+      "image": "images/survivor-course.webp",
+      "metrics": [],
+      "case_study": {
+        "problem": "Make introductory data science approachable for learners who are new to the subject.",
+        "data": "The course uses real Survivor data to connect concepts to a familiar setting.",
+        "method": "Pair short explanations with interactive examples and a quick check for understanding.",
+        "result": "Day One and the history of data science are available in the source repository.",
+        "next": "Build the planned lessons on relational databases, SQL and gradient descent."
+      },
+      "writeup": "https://github.com/mianiela22/Data_Science_For_Everyone#readme"
+    },
+    {
+      "id": "bible-nlp",
+      "title": "Bible NLP Analysis",
+      "year": 2026,
+      "date_added": "2026-12-07",
+      "category": "nlp",
+      "featured": 1,
+      "role": null,
+      "hook": "Explore the King James Bible with Python and R",
+      "summary": "A natural language processing analysis of the King James Bible using Python and R.",
+      "summary_simple": "Use code to look for patterns in the words of the King James Bible.",
+      "skills": [
+        "python",
+        "r",
+        "nlp"
+      ],
+      "rows": [],
+      "github": "https://github.com/mianiela22/bible-nlp-analysis",
+      "demo": null,
+      "image": "images/bible-nlp.webp",
+      "metrics": [],
+      "case_study": null
+    },
+    {
+      "id": "rice-ai-workshops",
+      "title": "Rice AI Workshops",
+      "year": null,
+      "date_added": "2026-12-07",
+      "category": "teaching",
+      "featured": 0,
+      "role": null,
+      "hook": "Teaching the environmental impact of AI and how to run models locally",
+      "summary": "Workshops on AI’s environmental impact and local AI for the Rice community.",
+      "summary_simple": "I help people understand what using AI costs and show them how AI can run on their own computers.",
+      "skills": [
+        "communication",
+        "teaching",
+        "ai"
+      ],
+      "rows": [],
+      "github": null,
+      "demo": null,
+      "image": "images/rice-ai-workshops.webp",
+      "metrics": [],
+      "case_study": null
+    },
+    {
+      "id": "miscio-chatbot",
+      "title": "Miscio Student-Inquiry Chatbot",
+      "year": null,
+      "date_added": "2026-12-07",
+      "category": "ml",
+      "featured": 0,
+      "role": null,
+      "hook": "A chatbot for student inquiries",
+      "summary": "Chatbot work with Miscio focused on student questions.",
+      "summary_simple": "A chatbot that helps students ask questions and find answers.",
+      "skills": [
+        "machine learning",
+        "nlp"
+      ],
+      "rows": [
+        "partners",
+        "education"
+      ],
+      "github": null,
+      "demo": null,
+      "image": "images/miscio-chatbot.webp",
+      "metrics": [],
+      "case_study": null
+    },
+    {
+      "id": "onehope-localization",
+      "title": "OneHope AI Localization",
+      "year": null,
+      "date_added": "2026-12-07",
+      "category": "nlp",
+      "featured": 0,
+      "role": null,
+      "hook": "Exploring AI for localization",
+      "summary": "AI localization work with OneHope.",
+      "summary_simple": "Working with AI to adapt content for people in different places.",
+      "skills": [
+        "nlp",
+        "communication"
+      ],
+      "rows": [
+        "partners"
+      ],
+      "github": null,
+      "demo": null,
+      "image": "images/onehope-localization.webp",
+      "metrics": [],
+      "case_study": null
+    },
+    {
+      "id": "survivor-analysis",
+      "title": "Survivor Gameplay Analysis",
+      "year": null,
+      "date_added": "2026-12-07",
+      "category": "fun",
+      "featured": 0,
+      "role": null,
+      "hook": "A closer look at how Survivor is played",
+      "summary": "An analysis of Survivor gameplay in R Markdown.",
+      "summary_simple": "Explore the game using data about how people play it.",
+      "skills": [
+        "r",
+        "statistics",
+        "visualization"
+      ],
+      "rows": [],
+      "github": null,
+      "demo": null,
+      "image": "images/survivor-analysis.webp",
+      "metrics": [],
+      "case_study": null
+    },
+    {
+      "id": "honduras-game",
+      "title": "Honduras: El Costo de la Vida",
+      "year": 2026,
+      "date_added": "2026-12-07",
+      "category": "fun",
+      "featured": 0,
+      "role": null,
+      "hook": "Explore the cost of living in Honduras",
+      "summary": "An interactive game about the cost of living in Honduras.",
+      "summary_simple": "Play through decisions about the cost of living in Honduras.",
+      "skills": [
+        "javascript",
+        "communication"
+      ],
+      "rows": [],
+      "github": "https://github.com/mianiela22/honduras-prospera",
+      "demo": null,
+      "image": "images/honduras-game.webp",
+      "metrics": [],
+      "case_study": null
+    },
+    {
+      "id": "flashcards",
+      "title": "Study Flashcard App",
+      "year": null,
+      "date_added": "2026-12-07",
+      "category": "education",
+      "featured": 0,
+      "role": null,
+      "hook": "A flashcard app for studying",
+      "summary": "A study app built around flashcards.",
+      "summary_simple": "Practice remembering what you’re studying with flashcards.",
+      "skills": [
+        "app development"
+      ],
+      "rows": [
+        "education"
+      ],
+      "github": null,
+      "demo": null,
+      "image": "images/flashcards.webp",
+      "metrics": [],
+      "case_study": null
+    },
+    {
+      "id": "smart-todo",
+      "title": "Smart To-Do App",
+      "year": null,
+      "date_added": "2026-12-07",
+      "category": "app",
+      "featured": 0,
+      "role": null,
+      "hook": "An app for organizing tasks",
+      "summary": "A to-do app for keeping track of tasks.",
+      "summary_simple": "Keep the things you need to do in one place.",
+      "skills": [
+        "app development"
+      ],
+      "rows": [
+        "fun"
+      ],
+      "github": null,
+      "demo": null,
+      "image": "images/smart-todo.webp",
+      "metrics": [],
+      "case_study": null
+    }
+  ],
+  "experience": [
+    {
+      "org": "Miscio",
+      "role": null,
+      "start_year": null,
+      "end_year": null,
+      "place": null
+    },
+    {
+      "org": "OneHope",
+      "role": null,
+      "start_year": null,
+      "end_year": null,
+      "place": null
+    },
+    {
+      "org": "Rice University",
+      "role": "Graduate consultant",
+      "start_year": null,
+      "end_year": null,
+      "place": null
+    },
+    {
+      "org": "University of Miami",
+      "role": "B.S. student, Data Science and Mathematics",
+      "start_year": null,
+      "end_year": null,
+      "place": null
+    }
+  ],
+  "profile": {
+    "github": "https://github.com/mianiela22",
+    "email": null,
+    "linkedin": null,
+    "resume": null,
+    "skill_groups": {
+      "Languages": [
+        "Python",
+        "R",
+        "SQL",
+        "JavaScript"
+      ],
+      "Methods": [
+        "Machine learning",
+        "NLP",
+        "Statistics",
+        "SHAP"
+      ],
+      "Tools": [
+        "pandas",
+        "scikit-learn",
+        "Streamlit",
+        "D3",
+        "Git"
+      ],
+      "Spoken": [
+        "English",
+        "Spanish"
+      ]
+    }
+  }
+}
