@@ -1,0 +1,1 @@
+{"kind":"image","title":"Which features drive predictions overall?","data":"images/shap.webp","note":"Global SHAP ranking from the original modeling notebook.","snippet":"shap_plot = dropout / \"figures/07_shap_bar.png\"\nassert shap_plot.is_file()"}

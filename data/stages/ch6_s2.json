@@ -1,0 +1,1 @@
+{"kind":"bars","title":"Recorded votes by recipient","data":[["Brady",9],["Linnea",8],["Lewis",8],["Eric",8],["Patt",6],["Kilby",6],["Jenna",6],["Ana",6],["Aaliyah",6],["Alexis",4],["Ori",1],["Kristin",1],["Devin",1]],"note":"","snippet":"aggregation = \"SELECT vote, COUNT(*) AS n FROM votes GROUP BY vote ORDER BY n DESC\"\ntally = connection.execute(aggregation).fetchall()"}

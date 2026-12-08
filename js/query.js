@@ -1,4 +1,4 @@
-import { element as el, link, projectURL } from './data.js';
+import { element as el, link } from './data.js';
 import { initial, presets, starter } from './presets.js';
 import { basicSetup, EditorView, HighlightStyle, keymap, sql, SQLite, syntaxHighlighting, tags } from './vendor/editor.js';
 
@@ -90,7 +90,7 @@ function showRows(target, result, dataset, seconds) {
   const headers = el('thead', {}, el('tr', {}, columns.map(column => el('th', { scope: 'col' }, column))));
   const body = el('tbody', {}, rows.map(row => el('tr', {}, row.map(value => {
     const project = typeof value === 'string' && byTitle.get(value);
-    return el('td', {}, project ? link(value, projectURL(project), 'result-link') : String(value ?? 'NULL'));
+    return el('td', {}, project?.github ? link(value, project.github, 'result-link') : String(value ?? 'NULL'));
   }))));
   const count = columns.findIndex(column => /^(n|count|count\s*\(.*\))$/i.test(column));
   const chart = el('div', { class: 'query-chart', hidden: '', 'aria-label': 'Result counts' });
@@ -184,7 +184,12 @@ export async function renderQuery(container, dataset) {
     setLanguage(currentLanguage);
   }
 
-  const chips = presets.map(preset => {
+  const claimPresets = [
+    { label: 'Verify model metrics', sql: 'SELECT label, value FROM metrics ORDER BY label;' },
+    { label: 'Claims and evidence', sql: 'SELECT c.title, e.concept, e.project FROM claims c JOIN evidence e ON e.claim_id = c.id;' },
+    { label: 'Survivor votes', sql: 'SELECT vote, COUNT(*) AS n FROM votes GROUP BY vote ORDER BY n DESC;' },
+  ];
+  const chips = [...claimPresets, ...presets].map(preset => {
     const button = el('button', { class: 'tag', type: 'button' }, preset.label);
     button.onclick = () => { select(preset); execute(); };
     return button;
@@ -210,7 +215,7 @@ export async function renderQuery(container, dataset) {
     if (normalized === 'drop table projects') return showError('Permission denied. Nice try.', true);
     if (normalized === 'select count(*) from coffee') return showError('ERROR: integer overflow');
     if (normalized === "select * from mirla where origin = 'honduras'") {
-      document.querySelector('#about').scrollIntoView();
+      document.querySelector('#main').scrollIntoView();
       return;
     }
     if (normalized === 'select * from internships') {
@@ -239,6 +244,16 @@ export async function renderQuery(container, dataset) {
     }
   }
 
+  let externalRun = Promise.resolve();
+  function runSql(sqlText) {
+    externalRun = externalRun.then(async () => {
+      select({ sql: sqlText });
+      setLanguage('sql');
+      await execute();
+    });
+    return externalRun;
+  }
+
   runButton.onclick = execute;
   reset.onclick = () => { resetQuery(); results.replaceChildren(); editor.focus(); };
   container.replaceChildren(el('div', { class: 'query-shell' }, schemaPanel,
@@ -248,4 +263,5 @@ export async function renderQuery(container, dataset) {
       el('div', { class: 'run-bar' }, runButton, shortcut, reset),
       el('div', { class: 'switcher language-switch', role: 'group', 'aria-label': 'Query language' }, languageButtons),
       results)));
+  return { runSql };
 }

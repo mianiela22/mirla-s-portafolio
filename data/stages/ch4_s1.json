@@ -1,0 +1,1 @@
+{"kind":"model","title":"What pushes this prediction up or down?","data":{"mode":"local"},"note":"","snippet":"contributions = standardized * estimator.coef_[0]\nlogits = contributions.sum(axis=1) + estimator.intercept_[0]"}

@@ -1,13 +1,13 @@
-# Mirla Irias · Data Science Portfolio
+# Mirla Irias · Why should you hire me?
 
-A static portfolio with a project browser and a SQL console powered by SQLite in WebAssembly.
+A scroll-through portfolio with seven claims demonstrated on real data. The public site is hosted on GitHub Pages with plain HTML, CSS and JavaScript.
 
-## Preview locally
+## Preview
 
-Run `python3 -m http.server 3000` from the repository and visit `http://localhost:3000/`. The site works as-is on GitHub Pages. It needs no build step.
+Run `python3 -m http.server 3000` and open `http://localhost:3000/`. No build step is required to serve the committed files.
 
-## Add or update a project
+## Update the evidence
 
-Edit [data/projects.json](data/projects.json). Use a unique ID for each project, and add any thumbnail under `images/`. Include a category, an ISO date (`YYYY-MM-DD`), skill tags, and both summaries. Set `featured` to `1` for featured work. Both Browse and the SQL console load the same data. Use `rows` when a project belongs in additional Browse rows.
+The site uses three sibling repositories: `student-dropout-prediction`, `bible-nlp-analysis`, and `Data_Science_For_Everyone`. With pandas, NumPy, scikit-learn and Pillow installed, run `python tools/build_stages.py` to regenerate the exhibits. Its timing models must reproduce the published AUCs and first-semester recall before the script exports model data. The student dataset is from [UCI](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success), CC BY 4.0. The Bible and Survivor exhibits use the source projects' published data and analysis.
 
-The `profile` object in that file also stores the email address, LinkedIn URL, and résumé path. Add those values to show the corresponding controls. Only use public assets and links on a published portfolio.
+Edit `data/claims.json` for claim and step copy. Edit `data/profile.json` to add public contact information. Run `python tools/build_page.py` after either change to regenerate the accessible static HTML. Regenerate both when editing the stage sequence.

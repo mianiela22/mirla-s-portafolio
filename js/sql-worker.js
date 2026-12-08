@@ -5,7 +5,11 @@ const schemas = {
   projects: 'id TEXT PRIMARY KEY, title TEXT, year INTEGER, category TEXT, featured INTEGER, hook TEXT, summary TEXT, summary_simple TEXT, github TEXT, demo TEXT, image TEXT, skills TEXT, date_added TEXT',
   skills: 'project_id TEXT, skill TEXT',
   experience: 'org TEXT, role TEXT, start_year INTEGER, end_year INTEGER, place TEXT',
-  metrics: 'project_id TEXT, label TEXT, value TEXT',
+  metrics: 'project_id TEXT, label TEXT, value REAL, numerator INTEGER, denominator INTEGER',
+  claims: 'id INTEGER PRIMARY KEY, title TEXT, area TEXT',
+  evidence: 'claim_id INTEGER, step INTEGER, concept TEXT, project TEXT',
+  castaways: 'id TEXT, name TEXT, tribe TEXT',
+  votes: 'voter_id TEXT, vote TEXT, eliminated_id TEXT',
 };
 
 async function init(dataset) {
@@ -17,11 +21,24 @@ async function init(dataset) {
     database.run('INSERT INTO projects VALUES (' + projectFields.map(() => '?').join(',') + ')',
       projectFields.map(field => field === 'skills' ? project.skills.join(', ') : project[field] ?? null));
     for (const skill of project.skills) database.run('INSERT INTO skills VALUES (?,?)', [project.id, skill]);
-    for (const metric of project.metrics ?? []) database.run('INSERT INTO metrics VALUES (?,?,?)', [project.id, metric.label, metric.value]);
   }
   for (const item of dataset.experience) {
     database.run('INSERT INTO experience VALUES (?,?,?,?,?)',
       [item.org, item.role, item.start_year, item.end_year, item.place].map(value => value ?? null));
+  }
+  for (const { label, value, numerator, denominator } of dataset.verification.metrics) {
+    database.run('INSERT INTO metrics VALUES (?,?,?,?,?)', ['dropout-prediction', label, value, numerator, denominator]);
+  }
+  for (const [index, claim] of dataset.claims.entries()) {
+    database.run('INSERT INTO claims VALUES (?,?,?)', [index + 1, claim.title, claim.area]);
+    claim.steps.forEach(([concept, , , , project], step) =>
+      database.run('INSERT INTO evidence VALUES (?,?,?,?)', [index + 1, step + 1, concept, project]));
+  }
+  for (const row of dataset.verification.tables.castaways) {
+    database.run('INSERT INTO castaways VALUES (?,?,?)', [row.id, row.name, row.tribe]);
+  }
+  for (const row of dataset.verification.tables.votes) {
+    database.run('INSERT INTO votes VALUES (?,?,?)', [row.voter_id, row.vote, row.eliminated_id]);
   }
   database.run('PRAGMA query_only = ON');
   return Object.fromEntries(Object.entries(schemas).map(([table, columns]) => [

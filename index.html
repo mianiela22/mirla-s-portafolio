@@ -1,74 +1,179 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0f1222">
-<meta name="description" content="Mirla Irias, M.S. Data Science at Rice University. Browse her projects or explore them with SQL.">
-<title>Mirla Irias · Data Science Portfolio</title>
+<meta name="description" content="Mirla Irias, M.S. Data Science at Rice University, seeking a summer 2027 data science internship. Explore seven claims on real data.">
+<meta property="og:title" content="Mirla Irias · Why should you hire me?">
+<meta property="og:image" content="https://mianiela22.github.io/mirla-s-portafolio/images/roc.png">
+<title>Mirla Irias · Why should you hire me?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/browse.css">
 <link rel="stylesheet" href="css/query.css">
-<script type="module" src="js/views.js"></script>
+<script type="module" src="js/main.js"></script>
 </head>
 <body>
-<a class="skip button" href="#main">Skip to content</a>
-<header class="masthead">
-  <div class="shell header-inner">
-    <a class="wordmark" href="./"><span class="mark" aria-hidden="true">MI</span> Mirla Irias</a>
-    <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-    <button id="theme" class="icon-button" type="button" aria-label="Switch to light mode" title="Switch to light mode">☼</button>
-  </div>
-</header>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="shell header-content"><a class="wordmark" href="#main">Mirla Irias</a>
+<nav aria-label="Main navigation"><a href="#claims">Claims</a><a href="#contact">Contact</a></nav></div></header>
+<nav class="rail" aria-label="Chapter progress"><a data-discipline="data-science" href="#claim-1" aria-label="I can turn messy data into something you can analyze." title="I can turn messy data into something you can analyze."><span></span></a><a data-discipline="mathematics" href="#claim-2" aria-label="I can make a chart people read correctly." title="I can make a chart people read correctly."><span></span></a><a data-discipline="mathematics" href="#claim-3" aria-label="I can tell when results are too good to be true." title="I can tell when results are too good to be true."><span></span></a><a data-discipline="ai" href="#claim-4" aria-label="I can explain why a model made its decision." title="I can explain why a model made its decision."><span></span></a><a data-discipline="ai" href="#claim-5" aria-label="I can find structure in a pile of text." title="I can find structure in a pile of text."><span></span></a><a data-discipline="data-science" href="#claim-6" aria-label="I can get answers out of a database." title="I can get answers out of a database."><span></span></a><a data-discipline="data-science" href="#claim-7" aria-label="I can explain all of this to people who aren&#x27;t data scientists." title="I can explain all of this to people who aren&#x27;t data scientists."><span></span></a></nav><div class="mobile-progress" aria-hidden="true"><span></span></div>
 <main id="main" class="shell">
-  <section class="intro" aria-labelledby="name">
-    <div><h1 id="name">Mirla Irias<span>.</span></h1><p class="role">Data Science · Rice MS</p></div>
-    <p>I build models, teach data science, and make complex ideas easier to explore.</p>
-  </section>
-  <section id="work" aria-label="Projects">
-    <div class="view-bar">
-      <div class="switcher" role="group" aria-label="Project view">
-        <button type="button" data-view="browse" aria-pressed="true" aria-controls="browse"><span aria-hidden="true">▦</span> Browse</button>
-        <button type="button" data-view="query" aria-pressed="false" aria-controls="query"><span aria-hidden="true">&gt;_</span> SQL Console</button>
-      </div>
-      <span class="view-caption"><span aria-hidden="true"></span><span id="dataset-count"></span></span>
-    </div>
-    <p id="load-error" role="alert" hidden></p>
-    <div id="browse"></div>
-    <div id="query" hidden></div>
-  </section>
-  <section class="section-block" id="matrix" aria-labelledby="matrix-title">
-    <div class="section-top"><div><p class="eyebrow">THE HIRING DECISION</p><h2 id="matrix-title">A hiring confusion matrix</h2></div><p>Four possible outcomes when you bring a data scientist onto the team.</p></div>
-    <div class="matrix-wrap">
-      <table class="matrix">
-        <thead><tr><th scope="col">Your decision</th><th scope="col">Good fit</th><th scope="col">Poor fit</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Hire</th><td class="positive"><strong>True positive</strong><p>You get a teammate who can build a model and teach someone else how it works.</p></td><td class="warning"><strong>False positive</strong><p>The fit looks good on paper. A project walkthrough is a better test.</p></td></tr>
-          <tr><th scope="row">Pass</th><td class="warning"><strong>False negative</strong><p>You miss someone who enjoys the modeling and the explaining.</p></td><td class="positive"><strong>True negative</strong><p>We both get to keep looking for the right match.</p></td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-  <section class="section-block about" id="about" aria-labelledby="about-title">
-    <div class="about-photo"><img src="images/mirla.png" width="320" height="320" alt="Mirla Irias’s GitHub avatar" loading="lazy"></div>
-    <div>
-      <p class="eyebrow">ABOUT</p><h2 id="about-title">Hi, I’m Mirla.</h2>
-      <p>I’m from Honduras. It’s also the setting for one of my projects, a game about the cost of living.</p>
-      <p>I earned my B.S. in Data Science and Mathematics at the University of Miami.</p>
-      <p>I’m pursuing my M.S. in Data Science at Rice University, where I teach AI workshops as a graduate consultant.</p>
-      <div id="skill-groups" class="skill-groups"></div>
-      <div id="resume"></div>
-    </div>
-  </section>
-  <section class="contact section-block" id="contact" aria-labelledby="contact-title">
-    <div><p class="eyebrow">CONTACT</p><h2 id="contact-title">Let’s talk.</h2><p>Looking for a data science internship for summer 2027.</p></div>
-    <div id="contact-actions" class="actions" aria-label="Contact links"></div>
-  </section>
+<section class="opening" aria-labelledby="page-title">
+<div class="opening-copy"><h1 id="page-title">Why should<br> you hire me?</h1>
+<p class="identity">Mirla Irias · M.S. in Data Science, Rice University · B.S. in Mathematics and B.S. in Data Science and AI, University of Miami · from Honduras · looking for a summer 2027 data science internship.</p>
+<div class="actions"><a class="button contact-primary" href="mailto:mirla.irias@gmail.com">Email <span aria-hidden="true">↗</span></a><a class="button" href="https://www.linkedin.com/in/mirla-irias-carbajal-917168295/">LinkedIn <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/mianiela22">GitHub <span aria-hidden="true">↗</span></a></div>
+<p class="promise">Seven things I can do. For each one, scroll and watch me do it on real data.</p>
+<a class="start" href="#claim-1">Start exploring <span aria-hidden="true">↓</span></a></div>
+<div class="index" id="claims">
+<div class="opening-result"><p class="kicker">Featured result</p>
+<p>My first-semester model caught <strong>89%</strong> of at-risk students in the held-out test set (253 of 284).</p>
+<a href="#step-3-1">See how I measured it <span aria-hidden="true">↗</span></a></div>
+<h2 class="kicker">Explore by discipline</h2><div class="discipline-tabs" hidden><button type="button" id="tab-mathematics" data-discipline-tab="mathematics" aria-controls="panel-mathematics">Mathematics</button><button type="button" id="tab-data-science" data-discipline-tab="data-science" aria-controls="panel-data-science">Data Science</button><button type="button" id="tab-ai" data-discipline-tab="ai" aria-controls="panel-ai">AI</button></div>
+<ol aria-label="Portfolio claims"><li data-discipline="data-science"><a href="#claim-1"><span class="index-number">01</span><span>I can turn messy data into something you can analyze.</span><span class="index-arrow" aria-hidden="true">↗</span></a></li><li data-discipline="mathematics"><a href="#claim-2"><span class="index-number">02</span><span>I can make a chart people read correctly.</span><span class="index-arrow" aria-hidden="true">↗</span></a></li><li data-discipline="mathematics"><a href="#claim-3"><span class="index-number">03</span><span>I can tell when results are too good to be true.</span><span class="index-arrow" aria-hidden="true">↗</span></a></li><li data-discipline="ai"><a href="#claim-4"><span class="index-number">04</span><span>I can explain why a model made its decision.</span><span class="index-arrow" aria-hidden="true">↗</span></a></li><li data-discipline="ai"><a href="#claim-5"><span class="index-number">05</span><span>I can find structure in a pile of text.</span><span class="index-arrow" aria-hidden="true">↗</span></a></li><li data-discipline="data-science"><a href="#claim-6"><span class="index-number">06</span><span>I can get answers out of a database.</span><span class="index-arrow" aria-hidden="true">↗</span></a></li><li data-discipline="data-science"><a href="#claim-7"><span class="index-number">07</span><span>I can explain all of this to people who aren&#x27;t data scientists.</span><span class="index-arrow" aria-hidden="true">↗</span></a></li></ol><a class="index-footer" href="#evidence">Evidence &amp; contact <span aria-hidden="true">↘</span></a></div>
+</section>
+<div id="panel-mathematics" data-discipline-panel="mathematics"><section class="chapter" id="claim-2" data-chapter="2" data-stage-label="Original" aria-labelledby="claim-title-2">
+<div class="chapter-grid"><div class="pin">
+<p class="kicker">Claim 02 / 07 <span>· Data visualization</span></p>
+<h2 id="claim-title-2">I can make a chart people read correctly.</h2><p class="chapter-understanding" aria-live="polite">The data is real. The clutter is intentional.</p>
+<figure class="specimen" data-exhibit><figcaption>The data is real. The clutter is intentional.</figcaption></figure>
+</div><div class="steps"><article id="step-2-1" class="step-card" data-step="1" data-stage-label="Outcome colors">
+<p class="kicker">Step 01</p><h3>Color that encodes meaning</h3>
+<p class="understanding">I understand color should carry one variable, so I color by what the reader needs.</p>
+<p><strong>What's wrong?</strong> Program colors make it hard to see which students graduated or dropped out.</p><p><strong>The fix.</strong> Use blue for Graduate and vermillion for Dropout.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/figures/01_target_distribution.png" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a></p></article><article id="step-2-2" class="step-card" data-step="2" data-stage-label="Show density">
+<p class="kicker">Step 02</p><h3>Overplotting</h3>
+<p class="understanding">I understand overlapping points hide density, so I make overlap visible.</p>
+<p><strong>What's wrong?</strong> Opaque dots hide the students behind them.</p><p><strong>The fix.</strong> Make the points smaller and more transparent so dense areas read darker.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/notebooks/01_eda.ipynb#4-demographic-factors" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a></p></article><article id="step-2-3" class="step-card" data-step="3" data-stage-label="Label axes">
+<p class="kicker">Step 03</p><h3>Labels and units</h3>
+<p class="understanding">I understand a chart without units isn&#x27;t evidence, so every axis says what it measures.</p>
+<p><strong>What's wrong?</strong> The axes don&#x27;t tell us what the points measure.</p><p><strong>The fix.</strong> Name both axes and move the outcome legend outside the plotting area.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/bible-nlp-analysis/blob/main/website/src/tabs/WordFrequencyTab.jsx" target="_blank" rel="noopener noreferrer">Bible NLP Analysis <span aria-hidden="true">↗</span></a></p></article><article id="step-2-4" class="step-card" data-step="4" data-stage-label="Less clutter">
+<p class="kicker">Step 04</p><h3>Removing chart clutter</h3>
+<p class="understanding">I understand decoration competes with data, so I remove anything that doesn&#x27;t inform.</p>
+<p><strong>What's wrong?</strong> A heavy grid and shadow pull attention away from the points.</p><p><strong>The fix.</strong> Retain a light grid for reading values.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/Data_Science_For_Everyone/blob/survivor-data-module/assets/js/ch01-a.js#L7-L20" target="_blank" rel="noopener noreferrer">Data Science Through Survivor <span aria-hidden="true">↗</span></a></p></article></div></div>
+<aside class="proof-strip"><p class="takeaway">A reader can see where students cluster and compare outcomes without decoding program colors.</p><h3>Project evidence</h3><ul><li><a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/figures/01_target_distribution.png" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a><p>Color that encodes meaning</p></li><li><a href="https://github.com/mianiela22/bible-nlp-analysis/blob/main/website/src/tabs/WordFrequencyTab.jsx" target="_blank" rel="noopener noreferrer">Bible NLP Analysis <span aria-hidden="true">↗</span></a><p>Labels and units</p></li><li><a href="https://github.com/mianiela22/Data_Science_For_Everyone/blob/survivor-data-module/assets/js/ch01-a.js#L7-L20" target="_blank" rel="noopener noreferrer">Data Science Through Survivor <span aria-hidden="true">↗</span></a><p>Removing chart clutter</p></li></ul></aside></section><section class="chapter" id="claim-3" data-chapter="3" data-stage-label="Accuracy only" aria-labelledby="claim-title-3">
+<div class="chapter-grid"><div class="pin">
+<p class="kicker">Claim 03 / 07 <span>· Statistics and model evaluation</span></p>
+<h2 id="claim-title-3">I can tell when results are too good to be true.</h2><p class="chapter-understanding" aria-live="polite">An accuracy score doesn&#x27;t tell us what the model missed or when it can help.</p>
+<figure class="specimen" data-exhibit><figcaption>An accuracy score doesn&#x27;t tell us what the model missed or when it can help.</figcaption></figure>
+</div><div class="steps"><article id="step-3-1" class="step-card" data-step="1" data-stage-label="Baseline and recall">
+<p class="kicker">Step 01</p><h3>Class imbalance and the right metrics</h3>
+<p class="understanding">I understand class imbalance, so accuracy can&#x27;t fool me.</p>
+<p><strong>What's wrong?</strong> Guessing the most common outcome already gets many answers right.</p><p><strong>The fix.</strong> Compare with the majority baseline and report precision, recall and AUC.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/README.md#model-comparison-full-feature-set" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a></p></article><article id="step-3-2" class="step-card" data-step="2" data-stage-label="Timing">
+<p class="kicker">Step 02</p><h3>Data leakage and timing</h3>
+<p class="understanding">I understand data leakage, so I only use information available when the decision is made.</p>
+<p><strong>What's wrong?</strong> A model that sees second-semester results can&#x27;t advise students after their first.</p><p><strong>The fix.</strong> Compare three models trained with the information available at each intervention point.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/README.md#when-can-we-actually-intervene" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a></p></article><article id="step-3-3" class="step-card" data-step="3" data-stage-label="Cross-validation">
+<p class="kicker">Step 03</p><h3>Cross-validation and model comparison</h3>
+<p class="understanding">I understand one train-test split can mislead, so I compare models with cross-validation.</p>
+<p><strong>What's wrong?</strong> One split can make a single model look unusually strong.</p><p><strong>The fix.</strong> Compare mean F1 for logistic regression, random forest and XGBoost across the same stratified folds.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/notebooks/02_modeling.ipynb#2-model-training--cross-validation" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a></p></article></div></div>
+<aside class="proof-strip"><p class="takeaway">An advisor can see how many at-risk students the model catches after the first semester, while there is still time to reach out.</p><h3>Project evidence</h3><ul><li><a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/README.md#model-comparison-full-feature-set" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a><p>Class imbalance and the right metrics</p></li></ul></aside></section></div><div id="panel-data-science" data-discipline-panel="data-science"><section class="chapter" id="claim-1" data-chapter="1" data-stage-label="Raw data" aria-labelledby="claim-title-1">
+<div class="chapter-grid"><div class="pin">
+<p class="kicker">Claim 01 / 07 <span>· Data preparation</span></p>
+<h2 id="claim-title-1">I can turn messy data into something you can analyze.</h2><p class="chapter-understanding" aria-live="polite">A student record can have an unknown outcome, and its columns can measure very different things.</p>
+<figure class="specimen" data-exhibit><figcaption>A student record can have an unknown outcome, and its columns can measure very different things.</figcaption></figure>
+</div><div class="steps"><article id="step-1-1" class="step-card" data-step="1" data-stage-label="Known outcomes">
+<p class="kicker">Step 01</p><h3>Defining the target</h3>
+<p class="understanding">I understand a model can&#x27;t learn from rows whose answer is unknown, so I define the target first.</p>
+<p><strong>What's wrong?</strong> Students still enrolled have no observed final outcome.</p><p><strong>The fix.</strong> Keep Dropout and Graduate for this binary prediction task.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/README.md#dataset" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a></p></article><article id="step-1-2" class="step-card" data-step="2" data-stage-label="Scaled features">
+<p class="kicker">Step 02</p><h3>Feature scaling</h3>
+<p class="understanding">I understand features on different scales distort regularized models, so I standardize them.</p>
+<p><strong>What's wrong?</strong> Admission grades and course counts use different scales.</p><p><strong>The fix.</strong> Center and scale the numeric columns so their units are comparable in the model.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/notebooks/02_modeling.ipynb#1-data-preparation" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a></p></article></div></div>
+<aside class="proof-strip"><p class="takeaway">For the analyst, the model now learns from known outcomes, and the numeric features use comparable scales.</p><h3>Project evidence</h3><ul><li><a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/README.md#dataset" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a><p>Defining the target</p></li></ul></aside></section><section class="chapter" id="claim-6" data-chapter="6" data-stage-label="Source tables" aria-labelledby="claim-title-6">
+<div class="chapter-grid"><div class="pin">
+<p class="kicker">Claim 06 / 07 <span>· SQL and relational data</span></p>
+<h2 id="claim-title-6">I can get answers out of a database.</h2><p class="chapter-understanding" aria-live="polite">Survivor castaways and recorded votes live in separate tables.</p>
+<figure class="specimen" data-exhibit><figcaption>Survivor castaways and recorded votes live in separate tables.</figcaption></figure>
+</div><div class="steps"><article id="step-6-1" class="step-card" data-step="1" data-stage-label="Join rows">
+<p class="kicker">Step 01</p><h3>Keys and joins</h3>
+<p class="understanding">I understand keys and joins, so I can combine data that lives in different tables.</p>
+<p><strong>What's wrong?</strong> The vote table doesn&#x27;t say which tribe each voter started in.</p><p><strong>The fix.</strong> Join voter IDs to castaway IDs to recover the castaway name and tribe.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/Data_Science_For_Everyone/blob/survivor-data-module/data/raw/vote_history.json" target="_blank" rel="noopener noreferrer">Data Science Through Survivor <span aria-hidden="true">↗</span></a></p></article><article id="step-6-2" class="step-card" data-step="2" data-stage-label="Count votes">
+<p class="kicker">Step 02</p><h3>Aggregation</h3>
+<p class="understanding">I understand GROUP BY, so I can turn rows into answers.</p>
+<p><strong>What's wrong?</strong> Individual ballots don&#x27;t summarize who received the most votes.</p><p><strong>The fix.</strong> Group the recorded votes by recipient and count them.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/mirla-s-portafolio/blob/main/tools/build_stages.py" target="_blank" rel="noopener noreferrer">This portfolio <span aria-hidden="true">↗</span></a></p></article><article id="step-6-3" class="step-card" data-step="3" data-stage-label="Run SQL">
+<p class="kicker">Step 03</p><h3>Verifiable results</h3>
+<p class="understanding">I understand claims need evidence, so the data behind my claims is queryable.</p>
+<p><strong>What's wrong?</strong> A statistic should have a source you can inspect.</p><p><strong>The fix.</strong> Run SQL against the published metrics, projects, claims and evidence.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/mirla-s-portafolio/blob/main/tools/build_stages.py" target="_blank" rel="noopener noreferrer">This portfolio <span aria-hidden="true">↗</span></a></p></article></div></div>
+<aside class="proof-strip"><p class="takeaway">A reviewer can run the same SQL to see how the vote counts were calculated.</p><h3>Project evidence</h3><ul><li><a href="https://github.com/mianiela22/Data_Science_For_Everyone/blob/survivor-data-module/data/raw/vote_history.json" target="_blank" rel="noopener noreferrer">Data Science Through Survivor <span aria-hidden="true">↗</span></a><p>Keys and joins</p></li><li><a href="https://github.com/mianiela22/mirla-s-portafolio/blob/main/tools/build_stages.py" target="_blank" rel="noopener noreferrer">This portfolio <span aria-hidden="true">↗</span></a><p>Aggregation</p></li></ul></aside></section><section class="chapter" id="claim-7" data-chapter="7" data-stage-label="Technical result" aria-labelledby="claim-title-7">
+<div class="chapter-grid"><div class="pin">
+<p class="kicker">Claim 07 / 07 <span>· Communication and teaching</span></p>
+<h2 id="claim-title-7">I can explain all of this to people who aren&#x27;t data scientists.</h2><p class="chapter-understanding" aria-live="polite">A technically correct result still needs to answer the reader&#x27;s question.</p>
+<figure class="specimen" data-exhibit><figcaption>A technically correct result still needs to answer the reader&#x27;s question.</figcaption></figure>
+</div><div class="steps"><article id="step-7-1" class="step-card" data-step="1" data-stage-label="Plain language">
+<p class="kicker">Step 01</p><h3>Plain-language findings</h3>
+<p class="understanding">I understand a result only matters if someone can act on it, so I say it plainly.</p>
+<p><strong>What's wrong?</strong> An advisor shouldn&#x27;t have to read an ROC curve to understand when the model can help.</p><p><strong>The fix.</strong> Explain how many at-risk students it catches early enough for an intervention.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/README.md#when-can-we-actually-intervene" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a></p></article><article id="step-7-2" class="step-card" data-step="2" data-stage-label="Tribal Check">
+<p class="kicker">Step 02</p><h3>Teaching with interactives</h3>
+<p class="understanding">I understand people learn by doing, so I teach with things they can touch.</p>
+<p><strong>What's wrong?</strong> A single explanation gives learners no way to check their understanding.</p><p><strong>The fix.</strong> Use short Survivor episodes with interactive examples and Tribal Checks.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/Data_Science_For_Everyone/blob/survivor-data-module/chapters/00-day-one.html#L43-L55" target="_blank" rel="noopener noreferrer">Data Science Through Survivor <span aria-hidden="true">↗</span></a></p></article><article id="step-7-3" class="step-card" data-step="3" data-stage-label="Workshops">
+<p class="kicker">Step 03</p><h3>Workshops for researchers</h3>
+<p class="understanding">I understand how to teach technical tools to experts in other fields.</p>
+<p><strong>What's wrong?</strong> Researchers arrive with different goals and levels of familiarity with AI.</p><p><strong>The fix.</strong> Teach the practical decisions behind running models locally and evaluating AI&#x27;s environmental impact.</p>
+<div class="step-code"></div><p class="proof">Where I did this · Rice AI workshops</p></article></div></div>
+<aside class="proof-strip"><p class="takeaway">An advisor gets a usable takeaway, and learners get a way to try the idea and check their understanding.</p><h3>Project evidence</h3><ul><li><a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/README.md#when-can-we-actually-intervene" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a><p>Plain-language findings</p></li><li><a href="https://github.com/mianiela22/Data_Science_For_Everyone/blob/survivor-data-module/chapters/00-day-one.html#L43-L55" target="_blank" rel="noopener noreferrer">Data Science Through Survivor <span aria-hidden="true">↗</span></a><p>Teaching with interactives</p></li><li>Rice AI workshops<p>Workshops for researchers</p></li></ul></aside></section></div><div id="panel-ai" data-discipline-panel="ai"><section class="chapter" id="claim-4" data-chapter="4" data-stage-label="Risk score" aria-labelledby="claim-title-4">
+<div class="chapter-grid"><div class="pin">
+<p class="kicker">Claim 04 / 07 <span>· Machine learning and interpretability</span></p>
+<h2 id="claim-title-4">I can explain why a model made its decision.</h2><p class="chapter-understanding" aria-live="polite">A risk score gives a prediction. An advisor also needs to know which inputs drove it.</p>
+<figure class="specimen" data-exhibit><figcaption>A risk score gives a prediction. An advisor also needs to know which inputs drove it.</figcaption></figure>
+</div><div class="steps"><article id="step-4-1" class="step-card" data-step="1" data-stage-label="Score breakdown">
+<p class="kicker">Step 01</p><h3>Explaining one prediction</h3>
+<p class="understanding">I understand how a linear model adds up evidence, so I can show the exact reasons for one prediction.</p>
+<p><strong>What's wrong?</strong> A score on its own gives no reasons.</p><p><strong>The fix.</strong> Break the log-odds into the intercept and features. Try changing a course outcome or scholarship status.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/app.py#L126-L145" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a></p></article><article id="step-4-2" class="step-card" data-step="2" data-stage-label="Global SHAP">
+<p class="kicker">Step 02</p><h3>SHAP values</h3>
+<p class="understanding">I understand SHAP values, so I can rank what drives a model across everyone.</p>
+<p><strong>What's wrong?</strong> One student&#x27;s explanation doesn&#x27;t describe the model overall.</p><p><strong>The fix.</strong> Show the source project&#x27;s global SHAP ranking.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/figures/07_shap_bar.png" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a></p></article><article id="step-4-3" class="step-card" data-step="3" data-stage-label="Compare timing">
+<p class="kicker">Step 03</p><h3>Accuracy vs. actionability</h3>
+<p class="understanding">I understand the most accurate model isn&#x27;t always the most useful, so I choose for the decision.</p>
+<p><strong>What's wrong?</strong> The later score arrives with less time to intervene.</p><p><strong>The fix.</strong> Switch between semester-one and full models for the same test-set student.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/README.md#when-can-we-actually-intervene" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a></p></article></div></div>
+<aside class="proof-strip"><p class="takeaway">An advisor can inspect what pushed an individual score higher and see how its timing affects the decision.</p><h3>Project evidence</h3><ul><li><a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/app.py#L126-L145" target="_blank" rel="noopener noreferrer">Student Dropout Prediction <span aria-hidden="true">↗</span></a><p>Explaining one prediction</p></li></ul></aside></section><section class="chapter" id="claim-5" data-chapter="5" data-stage-label="Raw text" aria-labelledby="claim-title-5">
+<div class="chapter-grid"><div class="pin">
+<p class="kicker">Claim 05 / 07 <span>· Natural language processing</span></p>
+<h2 id="claim-title-5">I can find structure in a pile of text.</h2><p class="chapter-understanding" aria-live="polite">A plain-text file contains a license, headings, punctuation and verses. Those pieces need to be separated before analysis.</p>
+<figure class="specimen" data-exhibit><figcaption>A plain-text file contains a license, headings, punctuation and verses. Those pieces need to be separated before analysis.</figcaption></figure>
+</div><div class="steps"><article id="step-5-1" class="step-card" data-step="1" data-stage-label="Parsed verses">
+<p class="kicker">Step 01</p><h3>Parsing raw text</h3>
+<p class="understanding">I understand text needs structure before analysis, so I parse it into books, chapters and verses.</p>
+<p><strong>What's wrong?</strong> The raw download mixes metadata and prose.</p><p><strong>The fix.</strong> Read the structured verse table produced by the Bible NLP project.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/bible-nlp-analysis/blob/main/scripts/step1_parse_bible.py" target="_blank" rel="noopener noreferrer">Bible NLP Analysis <span aria-hidden="true">↗</span></a></p></article><article id="step-5-2" class="step-card" data-step="2" data-stage-label="Word counts">
+<p class="kicker">Step 02</p><h3>Tokenization and stop words</h3>
+<p class="understanding">I understand which words carry no meaning, so I remove them before counting.</p>
+<p><strong>What's wrong?</strong> Common grammatical words dominate the raw frequency list.</p><p><strong>The fix.</strong> Use the source project&#x27;s regex tokens and custom stop-word list to surface more informative terms.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/bible-nlp-analysis/blob/main/scripts/step2_word_frequency.py#L74-L95" target="_blank" rel="noopener noreferrer">Bible NLP Analysis <span aria-hidden="true">↗</span></a></p></article><article id="step-5-3" class="step-card" data-step="3" data-stage-label="Topics">
+<p class="kicker">Step 03</p><h3>Topic modeling (LDA)</h3>
+<p class="understanding">I understand topic models, so I can find themes no one labeled.</p>
+<p><strong>What's wrong?</strong> Word counts don&#x27;t show which terms tend to occur together.</p><p><strong>The fix.</strong> Explore the book-level mixtures from CountVectorizer and LDA. Labels show each topic&#x27;s strongest terms.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/bible-nlp-analysis/blob/main/scripts/step8_topic_modeling.py#L170-L214" target="_blank" rel="noopener noreferrer">Bible NLP Analysis <span aria-hidden="true">↗</span></a></p></article><article id="step-5-4" class="step-card" data-step="4" data-stage-label="Sentiment">
+<p class="kicker">Step 04</p><h3>Sentiment analysis</h3>
+<p class="understanding">I understand lexicon-based sentiment, so I can measure tone across a corpus.</p>
+<p><strong>What's wrong?</strong> Topic mixtures don&#x27;t capture sentiment.</p><p><strong>The fix.</strong> Plot the published book-level averages from VADER. The lexicon assigns a score to the text.</p>
+<div class="step-code"></div><p class="proof">Where I did this · <a href="https://github.com/mianiela22/bible-nlp-analysis/blob/main/scripts/step3_sentiment_analysis.py#L33-L60" target="_blank" rel="noopener noreferrer">Bible NLP Analysis <span aria-hidden="true">↗</span></a></p></article></div></div>
+<aside class="proof-strip"><p class="takeaway">A reader can check which books drive a word pattern and explore how topics and sentiment vary across the collection.</p><h3>Project evidence</h3><ul><li><a href="https://github.com/mianiela22/bible-nlp-analysis/blob/main/scripts/step1_parse_bible.py" target="_blank" rel="noopener noreferrer">Bible NLP Analysis <span aria-hidden="true">↗</span></a><p>Parsing raw text</p></li></ul></aside></section></div>
+<section class="closing" id="evidence"><p class="kicker">The evidence</p><h2>Where I did the work.</h2>
+<div class="matrix-wrap" tabindex="0" role="region" aria-label="Evidence matrix"><table class="evidence-table">
+<thead><tr><th scope="col">Claim</th><th scope="col">Student Dropout Prediction</th><th scope="col">Bible NLP Analysis</th><th scope="col">Data Science Through Survivor</th><th scope="col">This portfolio</th><th scope="col">Rice AI workshops</th></tr></thead><tbody><tr><th scope="row"><a href="#claim-1">Clean data</a></th><td><a href="#step-1-1" aria-label="Student Dropout Prediction evidence">●</a></td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#claim-2">Charts</a></th><td><a href="#step-2-1" aria-label="Student Dropout Prediction evidence">●</a></td><td><a href="#step-2-3" aria-label="Bible NLP Analysis evidence">●</a></td><td><a href="#step-2-4" aria-label="Data Science Through Survivor evidence">●</a></td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#claim-3">Evaluation</a></th><td><a href="#step-3-1" aria-label="Student Dropout Prediction evidence">●</a></td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#claim-4">Explain models</a></th><td><a href="#step-4-1" aria-label="Student Dropout Prediction evidence">●</a></td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#claim-5">Text</a></th><td>—</td><td><a href="#step-5-1" aria-label="Bible NLP Analysis evidence">●</a></td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row"><a href="#claim-6">Databases</a></th><td>—</td><td>—</td><td><a href="#step-6-1" aria-label="Data Science Through Survivor evidence">●</a></td><td><a href="#step-6-2" aria-label="This portfolio evidence">●</a></td><td>—</td></tr><tr><th scope="row"><a href="#claim-7">Explain to people</a></th><td><a href="#step-7-1" aria-label="Student Dropout Prediction evidence">●</a></td><td>—</td><td><a href="#step-7-2" aria-label="Data Science Through Survivor evidence">●</a></td><td>—</td><td><a href="#step-7-3" aria-label="Rice AI workshops evidence">●</a></td></tr></tbody></table></div>
+<h3>More work</h3>
+<ul class="more-work"><li>OneHope AI localization · Technical co-lead on an assistant for culturally adapting children's books.</li>
+<li>Miscio student-inquiry chatbot · Tuned tone and length using ranked staff feedback.</li>
+<li><a href="https://github.com/mianiela22/honduras-prospera">Honduras: El Costo de la Vida</a> · A browser game about raising a family on a Honduran budget.</li>
+<li>Study flashcard app</li><li>Smart to-do app</li></ul>
+<h3>What I'm learning next</h3><p>Things I haven&#x27;t shown here yet: deep learning, cloud deployment and A/B testing. They&#x27;re next.</p></section>
+<section class="contact" id="contact"><p class="kicker">Contact</p><h2>If any of this is useful to your team, I'd like to talk.</h2><div class="actions"><a class="button contact-primary" href="mailto:mirla.irias@gmail.com">Email <span aria-hidden="true">↗</span></a><a class="button" href="https://www.linkedin.com/in/mirla-irias-carbajal-917168295/">LinkedIn <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/mianiela22">GitHub <span aria-hidden="true">↗</span></a></div></section>
 </main>
-<footer class="shell footer"><span>Built with HTML, D3 and sql.js <span id="updated"></span></span><a href="https://github.com/mianiela22/mirla-s-portafolio">View source ↗</a></footer>
-<dialog id="project-dialog" aria-labelledby="project-title"></dialog>
-</body>
-</html>
+<footer class="shell footer"><span>Built with HTML, D3 and sql.js. Every number on this page comes from code in my repos.</span><a href="https://github.com/mianiela22/mirla-s-portafolio">View source ↗</a></footer>
+</body></html>

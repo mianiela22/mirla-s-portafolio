@@ -1,0 +1,1 @@
+{"kind":"model","title":"Compare the same student at different times","data":{"mode":"compare","options":["After semester 1","After semester 2"]},"note":"","snippet":"model_options = [name for name in models if name != \"Enrollment\"]"}

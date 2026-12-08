@@ -1,0 +1,1 @@
+{"kind":"console","title":"Verify the evidence","data":"SELECT label, value FROM metrics ORDER BY label","note":"","snippet":"verify_sql = \"SELECT label, value FROM metrics ORDER BY label\""}

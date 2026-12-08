@@ -8,8 +8,8 @@
       "category": "education",
       "featured": 1,
       "role": "Solo project",
-      "hook": "Flags 89% of at-risk students after one semester",
-      "summary": "I compared logistic regression, random forest and XGBoost on 4,424 student records and used SHAP to explain predictions.",
+      "hook": "Identify students who may need early support",
+      "summary": "Logistic regression, random forest and XGBoost, with SHAP for interpretation.",
       "summary_simple": "I taught a computer to spot students who might quit college early, so schools can help them in time.",
       "skills": [
         "python",
@@ -23,21 +23,6 @@
       ],
       "github": "https://github.com/mianiela22/student-dropout-prediction",
       "demo": "https://student-dropout-prediction-mianiela22.streamlit.app",
-      "image": "images/dropout-prediction.webp",
-      "metrics": [
-        {
-          "label": "AUC after semester 1",
-          "value": "0.948"
-        },
-        {
-          "label": "At-risk students caught",
-          "value": "89%"
-        },
-        {
-          "label": "Students in dataset",
-          "value": "4,424"
-        }
-      ],
       "case_study": {
         "problem": "Identify students who may need additional support early enough for a school to reach out.",
         "data": "The UCI Predict Students’ Dropout and Academic Success dataset contains 4,424 records and 36 features. The model compares dropouts with graduates and excludes students whose outcome is still unknown.",
@@ -71,8 +56,6 @@
       ],
       "github": "https://github.com/mianiela22/Data_Science_For_Everyone",
       "demo": null,
-      "image": "images/survivor-course.webp",
-      "metrics": [],
       "case_study": {
         "problem": "Make introductory data science approachable for learners who are new to the subject.",
         "data": "The course uses real Survivor data to connect concepts to a familiar setting.",
@@ -101,8 +84,6 @@
       "rows": [],
       "github": "https://github.com/mianiela22/bible-nlp-analysis",
       "demo": null,
-      "image": "images/bible-nlp.webp",
-      "metrics": [],
       "case_study": null
     },
     {
@@ -124,8 +105,6 @@
       "rows": [],
       "github": null,
       "demo": null,
-      "image": "images/rice-ai-workshops.webp",
-      "metrics": [],
       "case_study": null
     },
     {
@@ -149,8 +128,6 @@
       ],
       "github": null,
       "demo": null,
-      "image": "images/miscio-chatbot.webp",
-      "metrics": [],
       "case_study": null
     },
     {
@@ -173,8 +150,6 @@
       ],
       "github": null,
       "demo": null,
-      "image": "images/onehope-localization.webp",
-      "metrics": [],
       "case_study": null
     },
     {
@@ -196,8 +171,6 @@
       "rows": [],
       "github": null,
       "demo": null,
-      "image": "images/survivor-analysis.webp",
-      "metrics": [],
       "case_study": null
     },
     {
@@ -218,8 +191,6 @@
       "rows": [],
       "github": "https://github.com/mianiela22/honduras-prospera",
       "demo": null,
-      "image": "images/honduras-game.webp",
-      "metrics": [],
       "case_study": null
     },
     {
@@ -241,8 +212,6 @@
       ],
       "github": null,
       "demo": null,
-      "image": "images/flashcards.webp",
-      "metrics": [],
       "case_study": null
     },
     {
@@ -264,8 +233,6 @@
       ],
       "github": null,
       "demo": null,
-      "image": "images/smart-todo.webp",
-      "metrics": [],
       "case_study": null
     }
   ],
