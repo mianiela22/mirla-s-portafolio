@@ -1,5 +1,6 @@
 """Generate the mathematics exhibits from the public UCI data and seeded simulations."""
 import argparse
+import json
 from math import ceil, comb, log2
 
 import numpy as np
@@ -25,8 +26,11 @@ approved = known["Curricular units 1st sem (approved)"].to_numpy()
 def xy(x, y):
     return np.column_stack((x, y)).round(7).tolist()
 
-def trace(name, x, y, style="line"):
-    return dict(name=name, points=xy(x, y), style=style)
+def trace(name, x, y, style="line", ids=None):
+    series = dict(name=name, points=xy(x, y), style=style)
+    if ids is not None:
+        series["ids"] = ids.tolist()
+    return series
 
 def chart(series, x="", y="", stats=None, band=None, ranges=None):
     return dict(series=series, x=x, y=y, stats=stats or {}, band=band, ranges=ranges)
@@ -78,6 +82,23 @@ stage(2, 0, "math-chart", "One sample from a skewed variable", chart(
     [hist(values, column), trace("One sample", sample, np.zeros(len(sample)), "points")], column, "Density",
     {"Sample mean": float(sample.mean()), "Sample size": len(sample)}))
 means = {n: rng.choice(values, (1000,n)).mean(axis=1) for n in (5,10,30,100)}
+recall = next(row for row in json.loads((ROOT / "data/verification.json").read_text())["metrics"]
+              if row["label"] == "After semester 1 recall")
+opening_n = 100
+opening_means = means[opening_n][:recall["denominator"]]
+opening_bins = 19
+_, edges = np.histogram(opening_means, bins=opening_bins)
+curve_x = np.linspace(edges[0], edges[-1], 64)
+curve_y = stats.norm.pdf(curve_x, opening_means.mean(), opening_means.std(ddof=1)) * len(opening_means) * (edges[1] - edges[0])
+normal_curve = xy((curve_x - edges[0]) / (edges[-1] - edges[0]), curve_y)
+opening = {
+    "bins": opening_bins,
+    "observations": np.minimum(np.searchsorted(edges, opening_means, side="right")-1, opening_bins-1).tolist(),
+    "normalCurve": normal_curve,
+    "sampleSize": opening_n,
+    "variable": column,
+}
+(ROOT / "data/math/opening.json").write_text(json.dumps(opening, separators=(",", ":")) + "\n", encoding="utf-8")
 stage(2, 1, "math-chart", "A distribution of sample means",
       chart([hist(means[5], "Sample means")], column, "Density", {"Samples": len(means[5]), "Sample size": 5}),
       code="means = rng.choice(values, (1000, n)).mean(axis=1)")
@@ -172,23 +193,23 @@ centered = paired - paired.mean(axis=0)
 cov = np.cov(centered,rowvar=False)
 eigenvalues,eigenvectors = np.linalg.eigh(cov)
 sample = rng.choice(len(grade),420,replace=False)
-stage(5, 0, "math-chart", "Two features on their original axes", chart([trace("Student observations",approved[sample],grade[sample],"points")],"Units approved","Average grade"))
+stage(5, 0, "math-chart", "Two features on their original axes", chart([trace("Student observations",approved[sample],grade[sample],"points",sample)],"Units approved","Average grade"))
 rotated = centered @ eigenvectors[:,::-1]
 angles = np.linspace(0,2*np.pi,90)
 ellipse = np.column_stack((np.cos(angles),np.sin(angles))) * 2*np.sqrt(eigenvalues[::-1])
 stage(5, 1, "chart-options", "Rotate into covariance directions", [
-    dict(label="Original axes",chart=chart([trace("Centered observations",*centered[sample].T,"points"),
+    dict(label="Original axes",chart=chart([trace("Centered observations",*centered[sample].T,"points",sample),
     trace("Covariance ellipse",*(ellipse @ eigenvectors[:,::-1].T).T),
     *[trace(f"Eigenvector {i+1}",[-v[0],v[0]],[-v[1],v[1]]) for i,v in enumerate((eigenvectors[:,::-1]*np.sqrt(eigenvalues[::-1])*2).T)]],
     "Centered units","Centered grade",{"Leading variance fraction":float(eigenvalues[-1]/eigenvalues.sum())})),
-    dict(label="Principal axes",chart=chart([trace("Rotated observations",*rotated[sample].T,"points"),trace("Covariance ellipse",*ellipse.T)],
+    dict(label="Principal axes",chart=chart([trace("Rotated observations",*rotated[sample].T,"points",sample),trace("Covariance ellipse",*ellipse.T)],
     "First component","Second component",{"Leading variance fraction":float(eigenvalues[-1]/eigenvalues.sum())}))],
     code="eigenvalues,eigenvectors = np.linalg.eigh(cov)\nrotated = centered @ eigenvectors[:,::-1]")
 coef = np.linalg.lstsq(design,grade,rcond=None)[0]
 fit_x = np.linspace(approved.min(),approved.max(),100)
 residuals=[trace("Residual",[approved[i],approved[i]],[grade[i],design[i]@coef]) for i in sample[:16]]
 stage(5, 2, "math-chart", "Least squares minimizes squared residuals",
-      chart([trace("Student observations",approved[sample],grade[sample],"points"),
+      chart([trace("Student observations",approved[sample],grade[sample],"points",sample),
              trace("Least-squares fit",fit_x,coef[0]+coef[1]*fit_x),*residuals],
             "Units approved","Average grade",{"Slope":float(coef[1])}),
       code="coef = np.linalg.lstsq(design,grade,rcond=None)[0]")

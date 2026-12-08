@@ -46,6 +46,12 @@ for tab, total in (("ai", 5), ("math", 6)):
                     assert not proof["project"], proof
                 if proof["project"]:
                     assert proof["project"][0] in {"dropout","bible","course"}, proof
+verification = read(data / "verification.json")
+recall = next(metric for metric in verification["metrics"] if metric["label"] == "After semester 1 recall")
+ai_opening = read(data / "ai/opening.json")
+math_opening = read(data / "math/opening.json")
+assert len(ai_opening["points"]) == len(math_opening["observations"]) == recall["denominator"]
+assert ai_opening["grid"] and all(0 <= bin_id < math_opening["bins"] for bin_id in math_opening["observations"])
 chart = read(data / "math/ch2_s3.json")
 assert 90 <= chart["data"]["stats"]["Intervals containing the true mean"] <= 99
 ucs, greedy, astar = (read(data / f"ai/ch3_s{step}.json")["data"] for step in (2,3,4))

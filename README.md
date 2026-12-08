@@ -25,4 +25,4 @@ python tools/build_page.py
 python -B tools/check_site.py
 ```
 
-The AI script accepts `--training PATH` for an actual neural-network lab export. An export contains six chart stages, each with a `series` array and optional `images` records with `src`, `label`, and `prediction`. Without a lab export, the chapter displays its in-progress state. Course metadata lives in `data/courses.json`. The responsible-LLM walkthrough uses illustrative copy from `data/llm_chapter.json`.
+The AI script accepts `--training PATH` for an actual neural-network lab export. An export contains six chart stages, each with a `series` array and optional `images` records with `src`, `label`, and `prediction`. The page generator omits the training chapter until a lab export is available. Course metadata lives in `data/courses.json`. The responsible-LLM walkthrough uses illustrative copy from `data/llm_chapter.json`.

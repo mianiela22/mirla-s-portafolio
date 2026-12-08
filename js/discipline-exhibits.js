@@ -1,4 +1,5 @@
 import { element as el, link } from './data.js';
+import { keepPoints } from './point-motion.js';
 
 const svgNS = 'http://www.w3.org/2000/svg';
 const palette = ['#0072b2', '#d55e00', '#6750a4', '#475569', '#087f71'];
@@ -20,31 +21,47 @@ const line = (x1, y1, x2, y2, color = '#d9dee4', extra = {}) => svg('line', { x1
 const text = (x, y, label, extra = {}) => svg('text', { x, y, fill: '#435064', 'font-size': 11, ...extra }, label);
 const figure = (label, viewBox = '0 0 540 285') => svg('svg', { viewBox, role: 'img', 'aria-label': label, class: 'discipline-chart' });
 
+function chartAxis(domain, probability, courseUnits) {
+  const [initialMin, initialMax] = domain;
+  if (probability && initialMin >= 0 && initialMax <= 1.1) {
+    return { bounds: [0, 1], ticks: [0, .25, .5, .75, 1] };
+  }
+  const magnitude = 10 ** Math.floor(Math.log10((initialMax - initialMin || 1) / 4));
+  const increment = courseUnits ? 5 : ([1, 2, 2.5, 5, 10].find(value => value * magnitude >= (initialMax - initialMin) / 4) ?? 10) * magnitude;
+  const start = courseUnits ? 0 : Math.floor(initialMin / increment) * increment;
+  const max = courseUnits ? Math.max(25, initialMax) : Math.ceil(initialMax / increment) * increment;
+  const end = max === start ? start + increment : max;
+  const ticks = Array.from({length: Math.floor((end - start) / increment + 1e-8) + 1}, (_, i) => start + i * increment);
+  return { bounds: [start, end], ticks };
+}
+
 function chart(data) {
   const points = data.series.flatMap(series => series.points);
-  const bounds = data.ranges ?? [0,1].map(axis => [
+  const raw = data.ranges ? data.ranges.map(range => [...range]) : [0,1].map(axis => [
     Math.min(...points.map(point => point[axis])),
     Math.max(...points.map(point => point[axis])),
   ]);
-  if (!data.ranges) {
-    if (data.series.some(series => series.style === 'bars')) bounds[1][0] = 0;
-    if (data.band) {
-      bounds[0][0] = Math.min(bounds[0][0], data.band[0]);
-      bounds[0][1] = Math.max(bounds[0][1], data.band[1]);
-    }
+  if (data.series.some(series => series.style === 'bars')) raw[1][0] = 0;
+  if (data.band) {
+    raw[0][0] = Math.min(raw[0][0], data.band[0]);
+    raw[0][1] = Math.max(raw[0][1], data.band[1]);
   }
-  const scale = axis => (value) => (value - bounds[axis][0])/(bounds[axis][1]-bounds[axis][0] || 1);
-  const x = value => 58 + 458*scale(0)(value);
-  const y = value => 237 - 206*scale(1)(value);
+  const probability = label => /^(dropout probability|fitted probability|relative likelihood)$/i.test(label);
+  const xAxis = chartAxis(raw[0], probability(data.x), /^(first-semester units approved)$/i.test(data.x));
+  const yAxis = chartAxis(raw[1], probability(data.y) || (!data.y && probability(data.x)), false);
+  const x = value => 58 + 458*(value - xAxis.bounds[0])/(xAxis.bounds[1]-xAxis.bounds[0]);
+  const y = value => 237 - 206*(value - yAxis.bounds[0])/(yAxis.bounds[1]-yAxis.bounds[0]);
   const surface = figure('Chart of ' + (data.y || 'observations') + ' by ' + (data.x || 'parameter'));
   if (data.band) surface.append(svg('rect', {x:x(data.band[0]),y:31,width:x(data.band[1])-x(data.band[0]),height:206,fill:'#e9f4fb'}));
-  for (let i = 0; i < 5; i++) {
-    const t = i / 4;
-    const horizontal = 58+458*t;
-    const vertical = 237-206*t;
-    surface.append(line(58,vertical,516,vertical), line(horizontal,31,horizontal,237));
-    surface.append(text(horizontal,254,format.format(bounds[0][0]+t*(bounds[0][1]-bounds[0][0])),{'text-anchor':'middle'}));
-    surface.append(text(50,vertical+4,format.format(bounds[1][0]+t*(bounds[1][1]-bounds[1][0])),{'text-anchor':'end'}));
+  for (const tick of xAxis.ticks) {
+    const horizontal = x(tick);
+    surface.append(line(horizontal,31,horizontal,237));
+    surface.append(text(horizontal,254,format.format(tick || 0),{'text-anchor':'middle'}));
+  }
+  for (const tick of yAxis.ticks) {
+    const vertical = y(tick);
+    surface.append(line(58,vertical,516,vertical));
+    surface.append(text(50,vertical+4,format.format(tick || 0),{'text-anchor':'end'}));
   }
   if (data.x) surface.append(text(284,275,data.x,{'text-anchor':'middle'}));
   if (data.y) surface.append(text(16,134,data.y,{'text-anchor':'middle',transform:'rotate(-90 16 134)'}));
@@ -56,7 +73,11 @@ function chart(data) {
       serie.points.forEach(([a,b])=> surface.append(svg('rect',{x:Math.max(58,Math.min(516-barWidth,x(a)-barWidth/2)),y:y(b),width:barWidth,height:Math.max(0,237-y(b)),fill:color,opacity:.48})));
     } else if (serie.style === 'points') {
       const single = serie.points.length === 1;
-      serie.points.forEach(([a,b])=>surface.append(svg('circle',{cx:x(a),cy:y(b),r:single?4.9:2.45,fill:single?'white':color,stroke:color,'stroke-width':single?2:0,opacity:single?1:.48})));
+      serie.points.forEach(([a,b],index)=>{
+        const dot=svg('circle',{cx:x(a),cy:y(b),r:single?4.9:2.45,fill:single?'white':color,stroke:color,'stroke-width':single?2:0,opacity:single?1:.48});
+        if (serie.ids) dot.dataset.point='pca-'+serie.ids[index];
+        surface.append(dot);
+      });
     } else {
       surface.append(svg('polyline',{points:serie.points.map(([a,b])=>x(a)+','+y(b)).join(' '),fill:'none',stroke:color,'stroke-width':1.9,
         'stroke-dasharray': names.indexOf(serie.name)===1?'5 3':''}));
@@ -79,7 +100,10 @@ function options(items) {
     const item=items[Number(slider.value)];
     value.textContent=item.label;
     slider.setAttribute('aria-valuetext',item.label);
-    target.replaceChildren(chart(item.chart));
+    const next = chart(item.chart);
+    const finish = keepPoints(target.querySelector('svg'), next.querySelector('svg'));
+    target.replaceChildren(next);
+    finish();
   };
   return el('div',{},el('label',{class:'range-control'},'Exhibit setting ',value,slider),target);
 }
@@ -210,7 +234,7 @@ function graph(data) {
     const [x,y]=point(name);
     const node=svg('circle',{cx:x,cy:y,r:4.5,stroke:'#435064','stroke-width':1.5});
     nodes.set(name,node);
-    surface.append(node,text(x+7,y-5,name,{'font-size':9,stroke:'#fff','stroke-width':2.4,'paint-order':'stroke'}));
+    surface.append(node,text(x+7,y-5,name,{class:'map-city'+(['Arad','Bucharest'].includes(name)?' map-endpoint':''),'font-size':9,stroke:'#fff','stroke-width':2.4,'paint-order':'stroke'}));
   }
   const controls=el('div',{class:'chart-controls'});
   if(data.frames){

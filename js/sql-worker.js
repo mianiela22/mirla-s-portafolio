@@ -40,13 +40,12 @@ async function init(dataset) {
   }
   const names = { dropout: 'Student Dropout Prediction', bible: 'Bible NLP Analysis', course: 'Data Science Through Survivor' };
   for (const [tab, chapters] of Object.entries(dataset.otherClaims)) {
-    chapters.forEach((chapter, index) => chapter.steps.forEach(step => {
+    chapters.forEach((chapter, index) => chapter?.steps.forEach(step => {
       const insert = (type, label) => database.run('INSERT INTO steps VALUES (?,?,?,?,?)',
         [tab, index + 1, step.concept, type, label]);
       if (step.project) insert('project', names[step.project[0]]);
       for (const code of step.courses) insert('course', [code, ...dataset.courses[code]].filter(Boolean).join(' · '));
-      if (tab !== 'AI' || index !== 1) insert('demo', 'Built for this page');
-      else if (!step.courses.length) insert('pending', 'Course details pending');
+      insert('demo', 'Built for this page');
     }));
   }
   for (const row of dataset.verification.tables.castaways) {

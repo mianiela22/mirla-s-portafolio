@@ -91,7 +91,7 @@ function scatter(data, title) {
     : Object.entries(data.colors);
   return chart(title, data.clutter, data.labels, xTicks, yTicks, (svg, x, y) => {
     for (const point of data.points) {
-      const circle = svgNode('circle', { 'data-point': point.id, cx: x((point['Admission grade'] - minGrade) / (maxGrade - minGrade)),
+      const circle = svgNode('circle', { 'data-point': 'student-' + point.id, cx: x((point['Admission grade'] - minGrade) / (maxGrade - minGrade)),
         cy: y(point['Curricular units 1st sem (approved)'] / maxApproved), r: data.radius, fill: color(point), opacity: data.opacity });
       svg.append(circle);
     }
@@ -220,7 +220,7 @@ export async function renderExhibit(stage) {
     case 'tables': return el('div', {}, data.map((rows, index) => el('section', {},
       el('p', { class: 'exhibit-note' }, index ? 'Vote history' : 'Castaways'), table(rows))));
     case 'scatter': return scatter(data, title);
-    case 'metrics': return el('div', { class: 'metric-grid' }, Object.entries(data).map(([label, metric]) =>
+    case 'metrics': return el('div', { class: Object.keys(data).length === 1 ? 'metric-grid metric-feature' : 'metric-grid' }, Object.entries(data).map(([label, metric]) =>
       el('button', { class: 'mini-button metric-card', type: 'button', 'data-metric': metric.label },
         el('span', {}, label),
         el('strong', {}, label === 'AUC' ? metric.value.toFixed(3) : percent(metric.value)),
@@ -229,7 +229,7 @@ export async function renderExhibit(stage) {
     case 'roc': return roc(data, title);
     case 'bars': return bars(data);
     case 'model': return model(data);
-    case 'image': return el('img', { src: data, alt: 'Mean absolute SHAP values from the student dropout model' });
+    case 'shap': return el('div', { class: 'shap-chart' }, bars(data), el('p', { class: 'exhibit-note' }, 'Mean absolute SHAP value'));
     case 'text': return el('pre', {}, data);
     case 'topics': return topics(data);
     case 'series': return el('div', {}, seriesChart(data, title, 'Average sentiment'), wordSearch());

@@ -1,6 +1,8 @@
 import { data as projects, element as el } from './data.js';
 import { renderExhibit } from './exhibits.js';
 import { initDisciplines, revealDiscipline } from './disciplines.js';
+import { annotatedPlot, stepEvidence } from './annotations.js';
+import { keepPoints, markNoise } from './point-motion.js';
 
 const load = async path => {
   const response = await fetch(path);
@@ -8,10 +10,8 @@ const load = async path => {
   return response.json();
 };
 const sections = [...document.querySelectorAll('.chapter')].sort((a, b) => Number(a.dataset.chapter) - Number(b.dataset.chapter));
-const rail = [...document.querySelectorAll('.rail a')];
 const cached = new Map();
 let disciplineExhibits;
-const progress = document.querySelector('.mobile-progress span');
 const steps = sections.map(section => [...section.querySelectorAll('.step-card')]);
 const active = sections.map(() => -1);
 const consoleHost = el('div');
@@ -35,9 +35,7 @@ function stageAt(chapter, step) {
   return cached.get(key);
 }
 
-function codeBox(card, snippet) {
-  const target = card.querySelector('.step-code');
-  if (target.children.length || !snippet) return;
+function copyCode(snippet) {
   const copy = el('button', { type: 'button', 'aria-label': 'Copy code' }, 'Copy');
   copy.onclick = async () => {
     try {
@@ -45,41 +43,30 @@ function codeBox(card, snippet) {
       copy.textContent = 'Copied';
     } catch {
       const range = new Range();
-      range.selectNodeContents(target.querySelector('pre'));
+      range.selectNodeContents(copy.previousElementSibling);
       const selection = getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
       copy.textContent = 'Selected';
     }
   };
-  target.append(el('div', { class: 'snippet' }, el('pre', {}, el('code', {}, snippet)), copy));
+  return copy;
 }
 
 function jump(chapter, step) {
   const target = step ? steps[chapter][step - 1] : sections[chapter];
   if (location.hash !== '#' + target.id) history.pushState(null, '', '#' + target.id);
-  target.scrollIntoView();
-  target.setAttribute('tabindex', '-1');
-  target.focus({ preventScroll: true });
-  update(chapter, step);
+  update(chapter, step).then(() => {
+    if (location.hash !== '#' + target.id) return;
+    target.scrollIntoView({ behavior: 'instant' });
+    focusTitle(chapter);
+  });
 }
 
-function stageControls(chapter, step) {
-  const buttons = [0, ...steps[chapter].map((_, i) => i + 1)].map(index => {
-    const label = index ? steps[chapter][index - 1].dataset.stageLabel : sections[chapter].dataset.stageLabel;
-    const button = el('button', { type: 'button', 'aria-pressed': String(step === index) }, label);
-    button.onclick = () => jump(chapter, index);
-    return button;
-  });
-  const problems = steps[chapter].slice(step).map((card, index) => {
-    const title = card.querySelector('h3').textContent;
-    const button = el('button', { type: 'button', title: card.querySelector('.understanding').textContent }, title);
-    button.onclick = () => jump(chapter, step + index + 1);
-    return el('li', {}, button);
-  });
-  return [el('div', { class: 'stage-controls' }, el('div', { class: 'stage-numbers', role: 'group', 'aria-label': 'Exhibit stages' }, buttons)),
-    problems.length ? el('details', { class: 'problem-list' },
-      el('summary', {}, 'Show all problems'), el('ul', {}, problems)) : null];
+function focusTitle(chapter) {
+  const title = sections[chapter].querySelector('.pin h2');
+  title.tabIndex = -1;
+  title.focus({ preventScroll: true });
 }
 
 async function update(chapter, step) {
@@ -90,7 +77,9 @@ async function update(chapter, step) {
   const line = section.querySelector('.chapter-understanding');
   const card = steps[chapter][step - 1];
   const intro = figure.dataset.intro;
-  steps[chapter].forEach((item, index) => item.classList.toggle('active', index === step - 1));
+  const left = steps[chapter].length - step;
+  section.querySelector('.problem-count').textContent = left ? left + (left === 1 ? ' problem left' : ' problems left') : '✓ Fixed';
+  section.querySelector('.problem-count').classList.toggle('is-fixed', !left);
   line.textContent = card?.querySelector('.understanding').textContent ?? intro;
   try {
     const stage = await stageAt(chapter, step);
@@ -98,33 +87,28 @@ async function update(chapter, step) {
       ? await (disciplineExhibits ??= import('./discipline-exhibits.js')).then(module => module.renderDisciplineExhibit(stage))
       : await renderExhibit(stage);
     if (active[chapter] !== step) return;
-    if (card) codeBox(card, stage.snippet);
-    const previous = figure.querySelector('svg');
-    const next = visual.querySelector('svg');
-    if (stage.kind === 'scatter' && previous?.querySelector('[data-point]')) {
-      const points = new Map([...previous.querySelectorAll('[data-point]')].map(point => [point.dataset.point, point]));
-      for (const point of next.querySelectorAll('[data-point]')) {
-        const existing = points.get(point.dataset.point);
-        if (!existing) continue;
-        for (const attribute of point.attributes) existing.setAttribute(attribute.name, attribute.value);
-        point.replaceWith(existing);
-      }
-    }
+    const finishPoints = keepPoints(
+      figure.querySelector('.exhibit-visual svg:has(circle[data-point])'),
+      visual.querySelector('svg:has(circle[data-point])'),
+    );
     const legend = visual.matches('.chart') ? visual.querySelector(':scope > .chart-key') : null;
     legend?.remove();
+    const plot = annotatedPlot(section, steps[chapter], step, visual, nextStep => jump(chapter, nextStep));
     figure.replaceChildren(el('div', { class: 'exhibit-panel' },
       el('div', { class: 'exhibit-heading' }, el('h3', {}, stage.title)),
-      el('div', { class: 'exhibit-visual' }, visual),
+      plot,
       legend,
       stage.note ? el('p', { class: 'exhibit-note' }, stage.note) : null,
-      stageControls(chapter, step)));
+      stepEvidence(card, stage.snippet, copyCode)));
+    finishPoints();
+    markNoise(figure, plot, visual, left);
   } catch {
     if (active[chapter] !== step) return;
     const retry = el('button', { class: 'mini-button', type: 'button' }, 'Retry exhibit');
     retry.onclick = () => { active[chapter] = -1; update(chapter, step); };
     figure.replaceChildren(el('div', { class: 'exhibit-panel' },
-      el('p', {}, 'The data exhibit could not load. The explanation and proof links are available in the step cards.'), retry,
-      stageControls(chapter, step)));
+      el('p', {}, 'The data exhibit could not load.'), retry,
+      stepEvidence(card, '', copyCode)));
   }
 }
 
@@ -134,17 +118,12 @@ function stepAt(chapter, lineY) {
 
 function sync() {
   raf = null;
-  const mobile = matchMedia('(max-width: 639px)').matches;
-  const threshold = innerHeight * (mobile ? .74 : .56);
-  const header = document.querySelector('.header').offsetHeight;
-  let current = -1;
+  const threshold = innerHeight * .7;
   sections.forEach((section, chapter) => {
     if (section.closest('[hidden]')) return;
     const rect = section.getBoundingClientRect();
-    if (rect.top < threshold && rect.bottom >= threshold) current = chapter;
     if (rect.top < innerHeight * 2 && rect.bottom >= 0) {
-      const linkedStep = mobile && steps[chapter].some(card => location.hash === '#' + card.id);
-      const displayed = rect.top >= header + 10 && !linkedStep ? 0 : stepAt(chapter, threshold);
+      const displayed = stepAt(chapter, threshold);
       update(chapter, displayed);
       const step = Math.min(steps[chapter].length, displayed + 1);
       stageAt(chapter, step).catch(() => {});
@@ -152,9 +131,7 @@ function sync() {
       update(chapter, 0);
     }
   });
-  rail.forEach((item, index) => index === current ? item.setAttribute('aria-current', 'true') : item.removeAttribute('aria-current'));
-  const visible = rail.filter(item => !item.hidden);
-  progress.style.width = (visible.indexOf(rail[current]) + 1) / visible.length * 100 + '%';
+
 }
 
 function schedule() {
@@ -167,7 +144,8 @@ async function startConsole() {
     sqlSetup = Promise.all([projects, load('data/verification.json'), readingClaims, import('./query.js')])
       .then(async ([dataset, verification, claims, module]) => {
         const [ai, math, courses] = await Promise.all([load('data/ai/claims.json'), load('data/math/claims.json'), load('data/courses.json')]);
-        sqlModule = await module.renderQuery(consoleHost, { ...dataset, verification, claims, courses, otherClaims: { AI: ai, Mathematics: math } });
+        const publishedAI = ai.map((claim, index) => document.getElementById('ai/ch' + (index + 1)) ? claim : null);
+        sqlModule = await module.renderQuery(consoleHost, { ...dataset, verification, claims, courses, otherClaims: { AI: publishedAI, Mathematics: math } });
         if (!pendingMetric) await sqlModule.runSql('SELECT label, value FROM metrics ORDER BY label;');
       })
       .catch(() => {
@@ -202,28 +180,22 @@ document.addEventListener('click', event => {
   consoleDetails.querySelector('summary').focus({ preventScroll: true });
   startConsole();
 });
-sections.forEach((section, chapter) => {
+for (const section of sections) {
   const figure = section.querySelector('[data-exhibit]');
   figure.dataset.intro = figure.querySelector('figcaption').textContent;
-  const observer = new IntersectionObserver(entries => {
-    entries.filter(entry => entry.isIntersecting).forEach(entry => {
-      const current = Number(entry.target.dataset.step);
-      stageAt(chapter, current).then(stage => codeBox(entry.target, stage.snippet)).catch(() => {});
-      observer.unobserve(entry.target);
-    });
-  }, { rootMargin: '80% 0px' });
-  steps[chapter].forEach(card => observer.observe(card));
-});
+  section.classList.add('has-scroll-exhibit');
+}
 
 readingClaims = load('data/claims.json');
 async function alignStepLink() {
   const hash = location.hash;
   const target = document.getElementById(hash.slice(1));
   if (!target?.matches('.step-card')) return;
-  const chapter = Number(target.closest('.chapter').dataset.chapter) - 1;
+  const chapter = sections.indexOf(target.closest('.chapter'));
   await update(chapter, Number(target.dataset.step));
   if (location.hash !== hash) return;
   target.scrollIntoView({ behavior: 'instant' });
+  focusTitle(chapter);
   schedule();
 }
 

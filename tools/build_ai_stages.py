@@ -61,6 +61,16 @@ for k,score in zip(search.cv_results_["param_n_neighbors"],search.cv_results_["m
 # Pack the selected boundary first. Additional slider frames are fetched with this stage.
 extras=ROOT/"data/ai/ch1_k.json"
 extras.write_text(json.dumps(options,separators=(",",":"))+"\n")
+recall = next(row for row in json.loads((ROOT / "data/verification.json").read_text())["metrics"]
+              if row["label"] == "After semester 1 recall")
+opening_model = options[list(search.cv_results_["param_n_neighbors"]).index(search.best_params_["n_neighbors"])]
+opening = {
+    "points": [[x, y, label] for x, y, label, _ in sample[:recall["denominator"]]],
+    "grid": opening_model["grid"],
+    "size": opening_model["size"],
+    "model": opening_model["label"],
+}
+(ROOT / "data/ai/opening.json").write_text(json.dumps(opening, separators=(",", ":")) + "\n")
 export_boundary(2,"Choose K on validation data",[options[0]],
     "Choose the number of neighbors using cross-validation on the training split.",
     "search = GridSearchCV(KNeighborsClassifier(), {'n_neighbors':[1,5,11,19,31]}, cv=5)",split=True,

@@ -12,6 +12,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, precision_score, recall_score, roc_auc_score, roc_curve
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
+from sklearn.utils import shuffle
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
@@ -183,15 +184,25 @@ write(output / "model.json", models)
 write(output / "students.json", students)
 stage(4, 0, "model", "What does this score tell us?", dict(mode="score"))
 stage(4, 1, "model", "What pushes this prediction up or down?", dict(mode="local"))
+# Interventional SHAP for a linear model is w_i × (x_i − E[X_i]).
+full_model = models["After semester 2"]
+fields = full_model["fields"]
+scale = np.asarray(full_model["scale"])
+background = shuffle(X_train[fields].to_numpy(), n_samples=100, random_state=0)
 # --- ch4_s2 ---
-shap_plot = dropout / "figures/07_shap_bar.png"
-assert shap_plot.is_file()
+centered = (X_test[fields].to_numpy() - background.mean(axis=0)) / scale
+mean_abs_shap = np.abs(centered * full_model["weights"]).mean(axis=0)
 # --- end ---
-from PIL import Image
-with Image.open(shap_plot) as plot:
-    plot.thumbnail((1100, 820))
-    plot.save(ROOT / "images/shap.webp", quality=90)
-stage(4, 2, "image", "Which features drive predictions overall?", "images/shap.webp", "Global SHAP ranking from the original modeling notebook.")
+ranked = sorted(zip(fields, mean_abs_shap), key=lambda row: -row[1])[:10]
+
+def short_feature(name):
+    return (name.replace("Curricular units 1st sem", "Semester 1")
+                .replace("Curricular units 2nd sem", "Semester 2")
+                .replace(" (", " ").replace(")", ""))
+
+stage(4, 2, "shap", "Which features drive predictions overall?",
+      [[short_feature(name), float(value)] for name, value in ranked],
+      "Mean absolute SHAP value in log-odds. Recomputed on the held-out data for the full-feature logistic model.")
 # --- ch4_s3 ---
 model_options = [name for name in models if name != "Enrollment"]
 # --- end ---

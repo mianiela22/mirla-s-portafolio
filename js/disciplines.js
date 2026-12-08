@@ -1,3 +1,6 @@
+import { createOpeningMotion } from './opening-motion.js';
+
+const setOpening = createOpeningMotion();
 const list = document.querySelector('.discipline-tabs');
 const tabs = [...list.querySelectorAll('[data-discipline-tab]')];
 const panels = [...document.querySelectorAll('[data-discipline-panel]')];
@@ -19,8 +22,10 @@ function show(discipline) {
   for (const panel of panels) panel.hidden = panel.dataset.disciplinePanel !== selected;
   for (const item of indexedClaims) item.hidden = item.dataset.discipline !== selected;
   for (const opening of openings) opening.hidden = opening.dataset.disciplineOpening !== selected;
+  document.querySelector('.opening').setAttribute('aria-labelledby', selected === fallback ? 'page-title' : 'opening-' + selected + '-title');
   const route = routes[selected];
   evidence.href = route ? '#' + route + '-evidence' : '#evidence';
+  setOpening(selected);
 }
 
 function targetAt(hash) {
@@ -56,6 +61,7 @@ export function initDisciplines(onChange) {
     url.hash = routes[discipline] ?? '';
     history.pushState(null, '', url);
     show(discipline);
+    document.querySelector('.opening').scrollIntoView({ behavior: 'instant' });
     onChange();
   }
 
