@@ -1,0 +1,1 @@
+{"kind":"proof","title":"Induction makes the pattern general","data":{"math":["a_0=0=\\frac{0\\cdot1}{2}","a_k=\\frac{k(k+1)}{2}","a_{k+1}=a_k+(k+1)=\\frac{(k+1)(k+2)}{2}"],"lines":["Base case","Induction hypothesis","Inductive step"]},"note":"","snippet":"recurrence.append(recurrence[-1]+n)"}

@@ -10,6 +10,7 @@ const load = async path => {
 const sections = [...document.querySelectorAll('.chapter')].sort((a, b) => Number(a.dataset.chapter) - Number(b.dataset.chapter));
 const rail = [...document.querySelectorAll('.rail a')];
 const cached = new Map();
+let disciplineExhibits;
 const progress = document.querySelector('.mobile-progress span');
 const steps = sections.map(section => [...section.querySelectorAll('.step-card')]);
 const active = sections.map(() => -1);
@@ -22,9 +23,11 @@ let readingClaims;
 let raf;
 
 function stageAt(chapter, step) {
-  const key = 'ch' + (chapter + 1) + '_s' + step;
+  const section = sections[chapter];
+  const folder = section.dataset.stageFolder ?? 'stages';
+  const key = folder + '/ch' + (section.dataset.localChapter ?? (chapter + 1)) + '_s' + step;
   if (!cached.has(key)) {
-    cached.set(key, load('data/stages/' + key + '.json').catch(error => {
+    cached.set(key, load('data/' + key + '.json').catch(error => {
       cached.delete(key);
       throw error;
     }));
@@ -91,7 +94,9 @@ async function update(chapter, step) {
   line.textContent = card?.querySelector('.understanding').textContent ?? intro;
   try {
     const stage = await stageAt(chapter, step);
-    const visual = await renderExhibit(stage);
+    const visual = section.dataset.stageFolder
+      ? await (disciplineExhibits ??= import('./discipline-exhibits.js')).then(module => module.renderDisciplineExhibit(stage))
+      : await renderExhibit(stage);
     if (active[chapter] !== step) return;
     if (card) codeBox(card, stage.snippet);
     const previous = figure.querySelector('svg');
@@ -130,7 +135,8 @@ function stepAt(chapter, lineY) {
 function sync() {
   raf = null;
   const mobile = matchMedia('(max-width: 639px)').matches;
-  const threshold = innerHeight * (mobile ? .69 : .56);
+  const threshold = innerHeight * (mobile ? .74 : .56);
+  const header = document.querySelector('.header').offsetHeight;
   let current = -1;
   sections.forEach((section, chapter) => {
     if (section.closest('[hidden]')) return;
@@ -138,7 +144,7 @@ function sync() {
     if (rect.top < threshold && rect.bottom >= threshold) current = chapter;
     if (rect.top < innerHeight * 2 && rect.bottom >= 0) {
       const linkedStep = mobile && steps[chapter].some(card => location.hash === '#' + card.id);
-      const displayed = rect.top >= 66 && !linkedStep ? 0 : stepAt(chapter, threshold);
+      const displayed = rect.top >= header + 10 && !linkedStep ? 0 : stepAt(chapter, threshold);
       update(chapter, displayed);
       const step = Math.min(steps[chapter].length, displayed + 1);
       stageAt(chapter, step).catch(() => {});
@@ -160,7 +166,8 @@ async function startConsole() {
     consoleHost.textContent = 'Loading the SQL console…';
     sqlSetup = Promise.all([projects, load('data/verification.json'), readingClaims, import('./query.js')])
       .then(async ([dataset, verification, claims, module]) => {
-        sqlModule = await module.renderQuery(consoleHost, { ...dataset, verification, claims });
+        const [ai, math, courses] = await Promise.all([load('data/ai/claims.json'), load('data/math/claims.json'), load('data/courses.json')]);
+        sqlModule = await module.renderQuery(consoleHost, { ...dataset, verification, claims, courses, otherClaims: { AI: ai, Mathematics: math } });
         if (!pendingMetric) await sqlModule.runSql('SELECT label, value FROM metrics ORDER BY label;');
       })
       .catch(() => {

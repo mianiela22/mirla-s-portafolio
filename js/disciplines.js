@@ -2,7 +2,10 @@ const list = document.querySelector('.discipline-tabs');
 const tabs = [...list.querySelectorAll('[data-discipline-tab]')];
 const panels = [...document.querySelectorAll('[data-discipline-panel]')];
 const indexedClaims = [...document.querySelectorAll('[data-discipline]')];
-const start = document.querySelector('.start');
+const openings = [...document.querySelectorAll('[data-discipline-opening]')];
+const evidence = document.querySelector('[data-evidence-link]');
+const routes = { ai: 'ai', mathematics: 'math' };
+const legacy = { ai: 'ai', mathematics: 'mathematics', 'data-science': 'data-science' };
 const fallback = 'data-science';
 let selected;
 
@@ -15,11 +18,19 @@ function show(discipline) {
   }
   for (const panel of panels) panel.hidden = panel.dataset.disciplinePanel !== selected;
   for (const item of indexedClaims) item.hidden = item.dataset.discipline !== selected;
-  start.href = document.querySelector('#claims li:not([hidden]) a').hash;
+  for (const opening of openings) opening.hidden = opening.dataset.disciplineOpening !== selected;
+  const route = routes[selected];
+  evidence.href = route ? '#' + route + '-evidence' : '#evidence';
 }
 
 function targetAt(hash) {
   return hash ? document.getElementById(hash.slice(1)) : null;
+}
+
+function routeDiscipline(hash) {
+  if (/^#ai(?:\/|$)/.test(hash)) return 'ai';
+  if (/^#math(?:\/|$)/.test(hash)) return 'mathematics';
+  return targetAt(hash)?.closest('[data-discipline-panel]')?.dataset.disciplinePanel;
 }
 
 export function revealDiscipline(target) {
@@ -38,12 +49,13 @@ export function initDisciplines(onChange) {
   }
 
   function select(tab) {
-    if (tab.dataset.disciplineTab === selected) return;
+    const discipline = tab.dataset.disciplineTab;
+    if (discipline === selected) return;
     const url = new URL(location.href);
-    url.searchParams.set('discipline', tab.dataset.disciplineTab);
-    url.hash = '';
+    url.searchParams.delete('discipline');
+    url.hash = routes[discipline] ?? '';
     history.pushState(null, '', url);
-    show(tab.dataset.disciplineTab);
+    show(discipline);
     onChange();
   }
 
@@ -66,23 +78,34 @@ export function initDisciplines(onChange) {
     select(tabs[destination]);
   });
 
-  function restore(scrollToTarget) {
+  function restore(fromHistory) {
     const target = targetAt(location.hash);
     const previous = selected;
-    if (!revealDiscipline(target) && !target?.closest('[data-discipline-panel]')) {
-      show(new URLSearchParams(location.search).get('discipline'));
-    }
-    if (scrollToTarget && target && selected !== previous) target.scrollIntoView();
+    const rootHash = Object.values(routes).some(route => '#' + route === location.hash);
+    const requested = routeDiscipline(location.hash) ?? legacy[new URLSearchParams(location.search).get('discipline')];
+    if (requested || !location.hash || !selected) show(requested);
+    if (fromHistory && target && selected !== previous) target.scrollIntoView();
+    if (fromHistory && rootHash && selected !== previous) document.querySelector('.opening').scrollIntoView();
     onChange();
   }
 
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
-    if (revealDiscipline(targetAt(link.hash))) onChange();
+    const discipline = routeDiscipline(link.hash);
+    if (!discipline) return;
+    if (targetAt(link.hash)) {
+      if (revealDiscipline(targetAt(link.hash))) onChange();
+      return;
+    }
+    event.preventDefault();
+    const tab = tabs.find(item => item.dataset.disciplineTab === discipline);
+    select(tab);
+    document.querySelector('.opening').scrollIntoView();
   });
   window.addEventListener('popstate', () => restore(true));
   window.addEventListener('hashchange', () => restore(true));
   restore(true);
+  document.documentElement.classList.add('has-discipline-tabs');
   list.hidden = false;
 }

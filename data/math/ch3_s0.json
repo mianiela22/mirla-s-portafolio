@@ -1,0 +1,1 @@
+{"kind":"math-chart","title":"A guessed dropout rate","data":{"series":[{"name":"Guess","points":[[0.5,1.0]],"style":"points"}],"x":"Dropout probability","y":"","stats":{"Guessed probability":0.5},"band":null,"ranges":[[0,1],[0,1.1]]},"note":"","snippet":""}

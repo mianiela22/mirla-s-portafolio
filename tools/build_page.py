@@ -35,6 +35,13 @@ def contacts():
         for title, url in buttons if url) + '</div>'
 
 disciplines = {"mathematics": "Mathematics", "data-science": "Data Science", "ai": "AI"}
+tab_sources = {"ai": "ai", "mathematics": "math"}
+tab_claims = {key: json.loads((data / directory / "claims.json").read_text()) for key, directory in tab_sources.items()}
+courses = json.loads((data / "courses.json").read_text())
+promises = {
+    "ai": "Five things I understand about how AI works. For each one, scroll and watch a broken model get fixed.",
+    "mathematics": "The math behind the models. Six chapters, each one a wrong answer made right.",
+}
 series = []
 chapters = {discipline: [] for discipline in disciplines}
 tab_buttons = "".join(
@@ -44,7 +51,7 @@ tab_buttons = "".join(
 rail = []
 total = len(claims)
 for n, chapter in enumerate(claims, 1):
-    discipline = chapter["discipline"]
+    discipline = "data-science"
     title = escape(chapter["title"])
     area = escape(chapter["area"])
     series.append(f'<li data-discipline="{discipline}"><a href="#claim-{n}"><span class="index-number">{n:02}</span><span>{title}</span><span class="index-arrow" aria-hidden="true">↗</span></a></li>')
@@ -66,9 +73,67 @@ for n, chapter in enumerate(claims, 1):
 <figure class="specimen" data-exhibit><figcaption>{escape(chapter["intro"])}</figcaption></figure>
 </div><div class="steps">{''.join(cards)}</div></div>
 <aside class="proof-strip"><p class="takeaway">{escape(chapter["takeaway"])}</p><h3>Project evidence</h3><ul>{strip}</ul></aside></section>''')
+def badge(kind, label):
+    return f'<span class="proof-badge proof-{kind}">{kind.capitalize()}</span> {label}'
+
+def render_new_tab(discipline, entries, offset):
+    folder = tab_sources[discipline]
+    title = disciplines[discipline]
+    rows = []
+    for n, chapter in enumerate(entries, 1):
+        slug = f"{folder}/ch{n}"
+        claim_title = escape(chapter["title"])
+        series.append(f'<li data-discipline="{discipline}"><a href="#{slug}"><span class="index-number">{n:02}</span><span>{claim_title}</span><span class="index-arrow" aria-hidden="true">↗</span></a></li>')
+        rail.append(f'<a data-discipline="{discipline}" href="#{slug}" aria-label="{claim_title}" title="{claim_title}"><span></span></a>')
+        cards = []
+        evidence = {}
+        code_url = f"tools/build_{folder}_stages.py"
+        for i, step in enumerate(chapter["steps"],1):
+            url = f"#{slug}_s{i}"
+            badges = []
+            if step["project"]:
+                key, path = step["project"]
+                badges.append(badge("project",proof(key,path)))
+                evidence.setdefault("Project",url)
+            for course in step["courses"]:
+                label = " · ".join(item for item in [course,*courses[course]] if item)
+                badges.append(badge("course", escape(label)))
+                evidence.setdefault("Course",url)
+            if folder != "ai" or n != 2:
+                badges.append(badge("demo",f'<a href="{code_url}">Built for this page</a>'))
+                evidence.setdefault("Demo",url)
+            # Training has no demo proof until measured results exist.
+            if not badges:
+                badges.append('<span class="proof-pending">Course details pending</span>')
+            also = f'<p class="also-in">Also in <a href="{step["also"][0]}">{escape(step["also"][1])}</a></p>' if step["also"] else ""
+            cards.append(f"""<article id="{slug}_s{i}" class="step-card" data-step="{i}" data-stage-label="{escape(chapter["stage_labels"][i], quote=True)}">
+            <p class="kicker">Step {i:02}</p><h3>{escape(step["concept"])}</h3>
+            <p class="understanding">{escape(step["line"])}</p>
+            <p><strong>What's wrong?</strong> {escape(step["flaw"])}</p><p><strong>The fix.</strong> {escape(step["fix"])}</p>
+            <div class="step-code"></div><div class="proof-lines">{"".join(f'<p class="proof">{item}</p>' for item in badges)}</div>{also}</article>""")
+        cells = "".join(f'<td><a href="{evidence[kind]}">View step</a></td>' if kind in evidence else '<td>—</td>' for kind in ("Project","Course","Demo"))
+        rows.append(f'<tr><th scope="row"><a href="#{slug}">{claim_title}</a></th>{cells}</tr>')
+        chapters[discipline].append(f"""<section class="chapter" id="{slug}" data-chapter="{offset+n}" data-local-chapter="{n}"
+        data-stage-folder="{folder}" data-stage-label="{escape(chapter["stage_labels"][0],quote=True)}" aria-labelledby="{slug}-title">
+        <div class="chapter-grid"><div class="pin"><p class="kicker">{title} · Claim {n} of {len(entries)} <span>· {escape(chapter["area"])}</span></p>
+        <h2 id="{slug}-title">{claim_title}</h2><p class="chapter-understanding" aria-live="polite">{escape(chapter["intro"])}</p>
+        <figure class="specimen" data-exhibit><figcaption>{escape(chapter["intro"])}</figcaption></figure>
+        </div><div class="steps">{"".join(cards)}</div></div>
+        <aside class="proof-strip"><p class="takeaway">{escape(chapter["takeaway"])}</p></aside></section>""")
+    chapters[discipline].append(f"""<section class="closing" aria-labelledby="{folder}-evidence-title" id="{folder}-evidence">
+    <p class="kicker">The evidence</p><h2 id="{folder}-evidence-title">{title} evidence</h2>
+    <div class="matrix-wrap" tabindex="0" role="region" aria-label="{title} evidence matrix"><table class="evidence-table">
+    <thead><tr><th scope="col">Claim</th><th scope="col">Project</th><th scope="col">Course</th><th scope="col">Demo</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+    {contacts()}</section>""")
+
+offset = len(claims)
+for discipline, entries in tab_claims.items():
+    render_new_tab(discipline, entries, offset)
+    offset += len(entries)
+
 panels = "".join(
     f'<div id="panel-{key}" data-discipline-panel="{key}">{"".join(chapters[key])}</div>'
-    for key in disciplines
+    for key in ("data-science", "ai", "mathematics")
 )
 matrix = []
 for n, chapter in enumerate(claims, 1):
@@ -98,24 +163,26 @@ page = f'''<!doctype html>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="shell header-content"><a class="wordmark" href="#main">Mirla Irias</a>
+<div class="discipline-tabs" hidden>{tab_buttons}</div>
 <nav aria-label="Main navigation"><a href="#claims">Claims</a><a href="#contact">Contact</a>{resume}</nav></div></header>
 <nav class="rail" aria-label="Chapter progress">{''.join(rail)}</nav><div class="mobile-progress" aria-hidden="true"><span></span></div>
 <main id="main" class="shell">
 <section class="opening" aria-labelledby="page-title">
-<div class="opening-copy"><h1 id="page-title">Why should<br> you hire me?</h1>
+<div class="opening-copy" data-discipline-opening="data-science"><h1 id="page-title">Why should<br> you hire me?</h1>
 <p class="identity">Mirla Irias · M.S. in Data Science, Rice University · B.S. in Mathematics and B.S. in Data Science and AI, University of Miami · from Honduras · looking for a summer 2027 data science internship.</p>
 {contacts()}
 <p class="promise">Seven things I can do. For each one, scroll and watch me do it on real data.</p>
 <a class="start" href="#claim-1">Start exploring <span aria-hidden="true">↓</span></a></div>
+{"".join(f'<div class="opening-copy" data-discipline-opening="{key}" hidden><h1>{disciplines[key]}</h1><p class="promise">{escape(promises[key])}</p>{contacts()}<a class="start" href="#{tab_sources[key]}/ch1">Start exploring <span aria-hidden="true">↓</span></a></div>' for key in tab_sources)}
 <div class="index" id="claims">
-<div class="opening-result"><p class="kicker">Featured result</p>
+<div class="opening-result" data-discipline-opening="data-science"><p class="kicker">Featured result</p>
 <p>My first-semester model caught <strong>{recall_percent}</strong> of at-risk students in the held-out test set ({recall_count}).</p>
 <a href="#step-3-1">See how I measured it <span aria-hidden="true">↗</span></a></div>
-<h2 class="kicker">Explore by discipline</h2><div class="discipline-tabs" hidden>{tab_buttons}</div>
-<ol aria-label="Portfolio claims">{''.join(series)}</ol><a class="index-footer" href="#evidence">Evidence &amp; contact <span aria-hidden="true">↘</span></a></div>
+<h2 class="kicker">Claims</h2>
+<ol aria-label="Portfolio claims">{''.join(series)}</ol><a class="index-footer" href="#evidence" data-evidence-link>Evidence &amp; contact <span aria-hidden="true">↘</span></a></div>
 </section>
 {panels}
-<section class="closing" id="evidence"><p class="kicker">The evidence</p><h2>Where I did the work.</h2>
+<section class="closing" id="evidence" data-discipline-opening="data-science"><p class="kicker">The evidence</p><h2>Where I did the work.</h2>
 <div class="matrix-wrap" tabindex="0" role="region" aria-label="Evidence matrix"><table class="evidence-table">
 <thead><tr><th scope="col">Claim</th>{headers}</tr></thead><tbody>{''.join(matrix)}</tbody></table></div>
 <h3>More work</h3>
@@ -123,6 +190,7 @@ page = f'''<!doctype html>
 <li>Miscio student-inquiry chatbot · Tuned tone and length using ranked staff feedback.</li>
 <li><a href="https://github.com/mianiela22/honduras-prospera">Honduras: El Costo de la Vida</a> · A browser game about raising a family on a Honduran budget.</li>
 <li>Study flashcard app</li><li>Smart to-do app</li></ul>
+<p class="deeper">Want to go deeper? See the <a href="#ai">AI</a> and <a href="#math">Mathematics</a> tabs.</p>
 <h3>What I'm learning next</h3><p>{escape(profile["learning"])}</p></section>
 <section class="contact" id="contact"><p class="kicker">Contact</p><h2>If any of this is useful to your team, I'd like to talk.</h2>{contacts()}</section>
 </main>

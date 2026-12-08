@@ -1,0 +1,1 @@
+{"kind":"math-chart","title":"A small simulation","data":{"series":[{"name":"Observed proportion","points":[[0.0,0.2],[1.0,0.5],[2.0,0.2],[3.0,0.1]],"style":"bars"}],"x":"Blue balls drawn","y":"Probability","stats":{"Blue balls":4,"Vermillion balls":6,"Draws without replacement":3,"Trials":10},"band":null,"ranges":null},"note":"","snippet":""}

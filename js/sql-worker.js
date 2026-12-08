@@ -6,6 +6,7 @@ const schemas = {
   skills: 'project_id TEXT, skill TEXT',
   experience: 'org TEXT, role TEXT, start_year INTEGER, end_year INTEGER, place TEXT',
   metrics: 'project_id TEXT, label TEXT, value REAL, numerator INTEGER, denominator INTEGER',
+  steps: 'tab TEXT, chapter INTEGER, concept TEXT, proof_type TEXT, proof_label TEXT',
   claims: 'id INTEGER PRIMARY KEY, title TEXT, area TEXT',
   evidence: 'claim_id INTEGER, step INTEGER, concept TEXT, project TEXT',
   castaways: 'id TEXT, name TEXT, tribe TEXT',
@@ -31,8 +32,22 @@ async function init(dataset) {
   }
   for (const [index, claim] of dataset.claims.entries()) {
     database.run('INSERT INTO claims VALUES (?,?,?)', [index + 1, claim.title, claim.area]);
-    claim.steps.forEach(([concept, , , , project], step) =>
-      database.run('INSERT INTO evidence VALUES (?,?,?,?)', [index + 1, step + 1, concept, project]));
+    claim.steps.forEach(([concept, , , , project], step) => {
+      database.run('INSERT INTO evidence VALUES (?,?,?,?)', [index + 1, step + 1, concept, project]);
+      database.run('INSERT INTO steps VALUES (?,?,?,?,?)',
+        ['Why hire me', index + 1, concept, project === 'rice' ? 'experience' : 'project', project]);
+    });
+  }
+  const names = { dropout: 'Student Dropout Prediction', bible: 'Bible NLP Analysis', course: 'Data Science Through Survivor' };
+  for (const [tab, chapters] of Object.entries(dataset.otherClaims)) {
+    chapters.forEach((chapter, index) => chapter.steps.forEach(step => {
+      const insert = (type, label) => database.run('INSERT INTO steps VALUES (?,?,?,?,?)',
+        [tab, index + 1, step.concept, type, label]);
+      if (step.project) insert('project', names[step.project[0]]);
+      for (const code of step.courses) insert('course', [code, ...dataset.courses[code]].filter(Boolean).join(' · '));
+      if (tab !== 'AI' || index !== 1) insert('demo', 'Built for this page');
+      else if (!step.courses.length) insert('pending', 'Course details pending');
+    }));
   }
   for (const row of dataset.verification.tables.castaways) {
     database.run('INSERT INTO castaways VALUES (?,?,?)', [row.id, row.name, row.tribe]);

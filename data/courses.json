@@ -1,0 +1,57 @@
+{
+  "CSC 546": [
+    "Intro to Machine Learning",
+    "University of Miami",
+    "Spring 2025"
+  ],
+  "CSC 345": [
+    "Intro AI",
+    "University of Miami",
+    "Spring 2026"
+  ],
+  "MTH 224": [
+    "Probability",
+    "University of Miami",
+    ""
+  ],
+  "MTH 525": [
+    "Mathematical Statistics",
+    "University of Miami",
+    "Spring 2026"
+  ],
+  "MTH 542": [
+    "Statistical Analysis",
+    "University of Miami",
+    "Fall 2025"
+  ],
+  "APY 313": [
+    "",
+    "University of Miami",
+    "Spring 2025"
+  ],
+  "CSC 113": [
+    "",
+    "University of Miami",
+    "Fall 2024"
+  ],
+  "MTH 210": [
+    "Linear Algebra",
+    "University of Miami",
+    ""
+  ],
+  "MTH 310": [
+    "Multivariable Calculus",
+    "University of Miami",
+    ""
+  ],
+  "MTH 309": [
+    "Discrete Math",
+    "University of Miami",
+    ""
+  ],
+  "MTH 433": [
+    "Advanced Calculus",
+    "University of Miami",
+    ""
+  ]
+}

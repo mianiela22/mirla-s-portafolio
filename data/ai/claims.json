@@ -1,0 +1,324 @@
+[
+  {
+    "title": "I can build a model that learns the pattern, not the noise.",
+    "area": "Validation and ensembles",
+    "intro": "A flexible classifier can trace the training points and still miss the pattern.",
+    "takeaway": "Use validation to choose the model. Keep the test set for the final comparison.",
+    "stage_labels": [
+      "One neighbor",
+      "Holdout split",
+      "Tune K",
+      "Random forest",
+      "Boosting"
+    ],
+    "steps": [
+      {
+        "concept": "Overfitting and train/test splits",
+        "line": "I understand overfitting, so I judge a model on data it hasn't seen.",
+        "flaw": "Near-perfect training classification can hide errors on new examples.",
+        "fix": "Inspect held-out errors separately from training errors.",
+        "courses": [
+          "CSC 345"
+        ],
+        "project": [
+          "dropout",
+          "notebooks/02_modeling.ipynb#1-data-preparation"
+        ],
+        "also": [
+          "#step-3-1",
+          "Why hire me, chapter 3"
+        ]
+      },
+      {
+        "concept": "Choosing hyperparameters with validation",
+        "line": "I understand the bias–variance tradeoff, so I tune on validation data.",
+        "flaw": "The boundary depends on the number of neighbors.",
+        "fix": "Compare validation accuracy as K changes, then inspect the selected boundary.",
+        "courses": [
+          "CSC 345",
+          "CSC 546"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Bagging and random forests",
+        "line": "I understand why averaging different trees cancels their errors.",
+        "flaw": "A single deep tree can make unstable decisions.",
+        "fix": "Compare a single tree and the random forest, including the disagreement between trees.",
+        "courses": [],
+        "project": [
+          "dropout",
+          "README.md#model-comparison-full-feature-set"
+        ],
+        "also": null
+      },
+      {
+        "concept": "Boosting",
+        "line": "I understand boosting, so I can focus a model on what it gets wrong.",
+        "flaw": "Some cases remain difficult for the first weak learner.",
+        "fix": "Advance the round selector and watch which examples remain misclassified.",
+        "courses": [
+          "CSC 546"
+        ],
+        "project": [
+          "dropout",
+          "README.md#model-comparison-full-feature-set"
+        ],
+        "also": null
+      }
+    ]
+  },
+  {
+    "title": "I can make a neural network actually train.",
+    "area": "Neural networks",
+    "intro": "Small choices about input scale, optimization and stopping can change how a model learns.",
+    "takeaway": "Compare learning curves and predictions once the Fashion-MNIST lab results are available.",
+    "stage_labels": [
+      "Training lab",
+      "Input scale",
+      "Optimizers",
+      "Stopping",
+      "Convolution",
+      "Gradients"
+    ],
+    "steps": [
+      {
+        "concept": "Input normalization",
+        "line": "I understand how input scale shapes gradients, so I normalize first.",
+        "flaw": "Large raw pixel values can make optimization unstable.",
+        "fix": "Compare normalized and raw inputs using the same split.",
+        "courses": [
+          "CSC 546"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Momentum and Adam",
+        "line": "I understand how momentum and Adam adapt each step, so I choose optimizers on purpose.",
+        "flaw": "Plain gradient descent can move slowly.",
+        "fix": "Compare trajectories and training curves under a shared setup.",
+        "courses": [],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Early stopping",
+        "line": "I understand when a network starts memorizing, so I keep the best validation epoch.",
+        "flaw": "A falling training loss can hide worsening validation performance.",
+        "fix": "Use the validation curve to choose the checkpoint.",
+        "courses": [
+          "CSC 546"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Convolutional networks",
+        "line": "I understand convolution, so I let the model see shapes, not just pixels.",
+        "flaw": "A flat input representation discards the local layout of pixels.",
+        "fix": "Compare an MLP and CNN on the same held-out images.",
+        "courses": [
+          "CSC 546"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Backpropagation and softmax",
+        "line": "I understand backpropagation, so I can reason about why training fails.",
+        "flaw": "The final loss gives little insight into where gradients vanish or grow.",
+        "fix": "Inspect the forward probabilities and trace the gradients layer by layer.",
+        "courses": [
+          "CSC 546",
+          "CSC 345"
+        ],
+        "project": null,
+        "also": [
+          "#math/ch5_s3",
+          "Mathematics, chapter 5"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "I can find the best path, not just a path.",
+    "area": "Graph search",
+    "intro": "Travel from Arad to Bucharest. The algorithm decides which city to examine next.",
+    "takeaway": "Pick a search strategy that matches the cost you actually care about.",
+    "stage_labels": [
+      "Depth-first",
+      "Breadth-first",
+      "Uniform cost",
+      "Greedy",
+      "A*"
+    ],
+    "steps": [
+      {
+        "concept": "Breadth-first search",
+        "line": "I understand BFS, so I can find the route with the fewest steps.",
+        "flaw": "The first depth-first solution may take unnecessary roads.",
+        "fix": "Expand the frontier in order of depth.",
+        "courses": [
+          "CSC 345"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Uniform-cost search",
+        "line": "I understand uniform-cost search, so I optimize for what actually costs.",
+        "flaw": "Roads have different lengths.",
+        "fix": "Expand the lowest accumulated distance first.",
+        "courses": [
+          "CSC 345"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Heuristics",
+        "line": "I understand heuristics, so I know when a shortcut can mislead.",
+        "flaw": "A city that looks close to the destination can lead to an expensive detour.",
+        "fix": "Compare straight-line estimates with the actual road distance.",
+        "courses": [
+          "CSC 345"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "A* with an admissible heuristic",
+        "line": "I understand A*, so I can get the optimal path while expanding fewer nodes.",
+        "flaw": "Accumulated cost alone ignores useful information about the goal.",
+        "fix": "Combine accumulated distance and a lower-bound distance estimate.",
+        "courses": [
+          "CSC 345"
+        ],
+        "project": null,
+        "also": [
+          "#math/ch6_s3",
+          "Mathematics, chapter 6"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "I can turn text into structure a machine can use.",
+    "area": "Language and graphs",
+    "intro": "Start with a short King James Bible excerpt, then move from words to connections.",
+    "takeaway": "Frequency tells one story. Context, entities and their connections answer different questions.",
+    "stage_labels": [
+      "Raw verses",
+      "TF-IDF",
+      "Tags and entities",
+      "Graph",
+      "Shortest path"
+    ],
+    "steps": [
+      {
+        "concept": "TF-IDF",
+        "line": "I understand TF-IDF, so I can find words that are distinctive, not just frequent.",
+        "flaw": "Raw counts can make common terms dominate.",
+        "fix": "Change the testament selector and inspect how term weights change.",
+        "courses": [],
+        "project": [
+          "bible",
+          "scripts/step11_cross_testament.py#L203-L220"
+        ],
+        "also": [
+          "#step-5-2",
+          "Why hire me, chapter 5"
+        ]
+      },
+      {
+        "concept": "Part-of-speech tags and named entities",
+        "line": "I understand tagging, so I can tell people and places from everything else.",
+        "flaw": "A word count has no grammatical roles or entity spans.",
+        "fix": "Show the predicted part of speech and named-entity tag on each token.",
+        "courses": [
+          "CSC 345"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Knowledge graphs",
+        "line": "I understand knowledge graphs, so I can connect who appears with whom.",
+        "flaw": "Entity names alone don't show which names share a verse.",
+        "fix": "Link the entities observed in the same verse.",
+        "courses": [
+          "CSC 345"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Shortest paths on graphs",
+        "line": "I understand Dijkstra’s algorithm, so I can measure how closely two figures are linked.",
+        "flaw": "A graph without a path query can be hard to interpret.",
+        "fix": "Pick two entities to find their shortest co-occurrence path.",
+        "courses": [
+          "CSC 345"
+        ],
+        "project": null,
+        "also": [
+          "#ai/ch3_s2",
+          "AI, chapter 3"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "I can use large language models responsibly.",
+    "area": "LLM design and evaluation",
+    "intro": "Walk through an illustrative application-support answer, from a generic reply to a smaller, verifiable workflow.",
+    "takeaway": "Evaluate accuracy, privacy and cost for the intended task before deploying an assistant.",
+    "stage_labels": [
+      "Generic answer",
+      "Prompt design",
+      "Grounding",
+      "Run locally",
+      "Reduce load"
+    ],
+    "steps": [
+      {
+        "concept": "Prompt design with measured feedback",
+        "line": "I understand prompts are design decisions, so I test them with the people they serve.",
+        "flaw": "The reply is longer than needed and speculates about timing.",
+        "fix": "Ask for the next action and compare variants with staff feedback.",
+        "courses": [],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Retrieval-augmented generation",
+        "line": "I understand RAG, so I ground answers in sources the team trusts.",
+        "flaw": "A confident answer can lack supporting material.",
+        "fix": "Attach a relevant source and flag claims the source cannot establish.",
+        "courses": [],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Local and open-weight models",
+        "line": "I understand when a local model is the safer choice, and what it needs to run.",
+        "flaw": "Sending private details off-device can be unnecessary.",
+        "fix": "Consider local inference and check the rest of the data flow.",
+        "courses": [],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Efficient prompting",
+        "line": "I understand AI has an energy cost, so I choose the smallest tool that works.",
+        "flaw": "Long inputs and large models can be wasteful for simple tasks.",
+        "fix": "Limit the context and output, then measure quality and cost on the actual workload.",
+        "courses": [],
+        "project": null,
+        "also": null
+      }
+    ]
+  }
+]

@@ -1,0 +1,1 @@
+{"kind":"math-chart","title":"Let the observations set the estimate","data":{"series":[{"name":"Sample proportion","points":[[0.3914601,1.0]],"style":"points"}],"x":"Dropout probability","y":"","stats":{"Sample proportion":0.39146005509641874,"Known outcomes":3630},"band":null,"ranges":[[0,1],[0,1.1]]},"note":"","snippet":"observed = float(y.mean())"}

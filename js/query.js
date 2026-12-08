@@ -185,6 +185,7 @@ export async function renderQuery(container, dataset) {
   }
 
   const claimPresets = [
+    { label: 'Which concepts have project proof?', sql: "SELECT tab, concept, proof_label FROM steps WHERE proof_type = 'project' ORDER BY tab, chapter;" },
     { label: 'Verify model metrics', sql: 'SELECT label, value FROM metrics ORDER BY label;' },
     { label: 'Claims and evidence', sql: 'SELECT c.title, e.concept, e.project FROM claims c JOIN evidence e ON e.claim_id = c.id;' },
     { label: 'Survivor votes', sql: 'SELECT vote, COUNT(*) AS n FROM votes GROUP BY vote ORDER BY n DESC;' },

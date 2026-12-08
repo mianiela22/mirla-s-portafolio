@@ -203,3 +203,38 @@ pre {margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .73rem/1.55 v
  .discipline-tabs {gap:4px}
  .discipline-tabs button {min-height:34px;padding-inline:9px}
 }
+.discipline-chart {width:100%;max-height:36vh}
+.exhibit-visual canvas {display:block;width:100%;height:auto;max-height:36vh;object-fit:contain;background:white}
+.range-control {display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px;font-size:.76rem;color:var(--quiet)}
+.range-control input {grid-column:1/-1;width:100%;accent-color:var(--good)}
+.proof-badge {border:1px solid var(--rule);border-radius:3px;padding:2px 4px;font:400 .65rem var(--mono);margin-right:3px;color:var(--quiet)}
+.proof-project {background:var(--soft-blue);color:#005988}
+.proof-demo {background:var(--wash)}
+.marked-verses {display:grid;gap:8px;font-size:.83rem}
+.entity-token {text-decoration:underline;color:#005f91}
+.marked-verses small {font-size:.53rem;color:var(--quiet);letter-spacing:.025em}
+.proof-math {margin:0;padding-left:22px}
+.proof-math li {margin-bottom:7px}
+.equation {display:block;font:400 .85rem var(--mono);overflow-wrap:anywhere}
+.chat-exhibit {display:grid;gap:6px;font-size:.81rem}
+.chat-exhibit>p {padding:8px;background:white;border:1px solid var(--rule);border-radius:5px}
+.chat-exhibit strong {display:block;color:var(--quiet);font-size:.7rem}
+.chat-exhibit dl {display:grid;grid-template-columns:auto 1fr;gap:3px 8px;margin:4px 0;font-size:.72rem}
+.chat-exhibit dd {margin:0}
+.deeper {margin-top:19px}
+@media(max-width:639px) {
+ .discipline-chart,.exhibit-visual canvas {max-height:22vh}
+}
+.header .discipline-tabs {margin:0}
+@media(max-width:639px) {
+ .has-discipline-tabs {scroll-padding-top:106px}
+ .has-discipline-tabs .header {height:94px}
+ .has-discipline-tabs .header-content {display:grid;grid-template-columns:1fr auto;grid-template-rows:49px 39px}
+ .header .discipline-tabs {grid-row:2;grid-column:1/-1;justify-content:flex-start}
+ .has-discipline-tabs .header nav {grid-row:1;grid-column:2}
+ .has-discipline-tabs .pin {top:97px}
+ .has-discipline-tabs .mobile-progress {top:93px}
+}
+.urn {display:flex;gap:5px;align-items:center;padding:6px 0}
+.urn i {width:10px;height:10px;border-radius:50%;background:var(--good)}
+.urn .urn-vermillion {background:var(--flaw);border-radius:2px;transform:rotate(45deg);scale:.75}

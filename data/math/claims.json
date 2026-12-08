@@ -1,0 +1,363 @@
+[
+  {
+    "title": "I can turn uncertainty into numbers.",
+    "area": "Probability",
+    "intro": "Draw blue and vermillion balls from an urn without replacement.",
+    "takeaway": "Use an exact distribution when it is available and simulation to check the result.",
+    "stage_labels": [
+      "Small sample",
+      "Exact probability",
+      "Mean and variance",
+      "Transform",
+      "Joint density"
+    ],
+    "steps": [
+      {
+        "concept": "Probability mass functions",
+        "line": "I understand pmfs, so I can compute exactly what simulation only estimates.",
+        "flaw": "A handful of simulated trials is noisy.",
+        "fix": "Overlay the exact hypergeometric probabilities and increase the simulated trial count.",
+        "courses": [
+          "MTH 224"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Expectation and variance",
+        "line": "I understand expectation and variance, so I can describe a whole distribution in two numbers.",
+        "flaw": "Individual bars can obscure a distribution’s center and spread.",
+        "fix": "Show the exact mean, variance and a standard-deviation band.",
+        "courses": [
+          "MTH 224"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Transformations",
+        "line": "I understand how distributions transform, so I can derive a new one instead of guessing.",
+        "flaw": "Squaring values changes their distribution.",
+        "fix": "Use the CDF method and compare the resulting density to a simulation.",
+        "courses": [],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Joint densities and independence",
+        "line": "I understand joint densities, so I can reason about variables together.",
+        "flaw": "Two separate marginals don't describe dependence.",
+        "fix": "Show how a joint density can concentrate along a diagonal.",
+        "courses": [
+          "MTH 310"
+        ],
+        "project": null,
+        "also": null
+      }
+    ]
+  },
+  {
+    "title": "I know why averages behave, and when they don't.",
+    "area": "Sampling and uncertainty",
+    "intro": "Use a skewed numeric variable from the student dataset and compare repeated samples.",
+    "takeaway": "Report how an estimate varies across samples, and check the assumptions behind its interval.",
+    "stage_labels": [
+      "One sample",
+      "Repeated samples",
+      "Change n",
+      "Coverage",
+      "Bootstrap"
+    ],
+    "steps": [
+      {
+        "concept": "Sampling distributions",
+        "line": "I understand sampling distributions, so I know a statistic varies from sample to sample.",
+        "flaw": "One sample mean can be unrepresentative.",
+        "fix": "Simulate repeated samples from the empirical population.",
+        "courses": [
+          "CSC 113",
+          "MTH 525"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Central Limit Theorem",
+        "line": "I understand the CLT, so I know when averages become normal.",
+        "flaw": "A very small average from a skewed distribution need not look normal.",
+        "fix": "Switch sample sizes and compare the distribution and spread of their means.",
+        "courses": [
+          "CSC 113"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Confidence interval coverage",
+        "line": "I understand what 95% confidence means, so I can check it.",
+        "flaw": "One interval cannot show a procedure’s coverage.",
+        "fix": "Repeat the construction and count how many intervals contain the population mean.",
+        "courses": [
+          "MTH 525"
+        ],
+        "project": null,
+        "also": [
+          "#math/ch4_s3",
+          "Mathematics, chapter 4"
+        ]
+      },
+      {
+        "concept": "The bootstrap",
+        "line": "I understand the bootstrap, so I can measure uncertainty without assuming normality.",
+        "flaw": "A normal-based approximation can be questionable for skewed observations.",
+        "fix": "Resample from the sample and compute a percentile interval.",
+        "courses": [
+          "CSC 113",
+          "MTH 525"
+        ],
+        "project": null,
+        "also": null
+      }
+    ]
+  },
+  {
+    "title": "I can estimate a parameter and say how sure I am.",
+    "area": "Likelihood and regression",
+    "intro": "Start with a guessed dropout probability, then fit a parameter and examine what the model misses.",
+    "takeaway": "An estimate is useful when its uncertainty, assumptions and diagnostics are visible.",
+    "stage_labels": [
+      "Guess",
+      "Moments",
+      "Likelihood",
+      "Information",
+      "Logistic fit",
+      "Diagnostics"
+    ],
+    "steps": [
+      {
+        "concept": "Method of moments",
+        "line": "I understand the method of moments, so I can build an estimator from first principles.",
+        "flaw": "A guessed rate ignores the observed outcomes.",
+        "fix": "Match the expected Bernoulli outcome to the sample mean.",
+        "courses": [
+          "MTH 525"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Likelihood and MLE",
+        "line": "I understand likelihood, so I can find the parameter that best explains the data.",
+        "flaw": "A point estimate hides other plausible values.",
+        "fix": "Plot the relative likelihood across candidate dropout probabilities.",
+        "courses": [
+          "MTH 525",
+          "CSC 546"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Fisher information",
+        "line": "I understand Fisher information, so I can turn a curve's sharpness into a standard error.",
+        "flaw": "The point estimate alone doesn't quantify uncertainty.",
+        "fix": "Use the curvature and compare standard errors at different sample sizes.",
+        "courses": [
+          "MTH 525"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Logistic regression is MLE",
+        "line": "I understand logistic regression as maximum likelihood, so I know what its coefficients mean.",
+        "flaw": "A single probability treats every student alike.",
+        "fix": "Fit an original logistic model using courses approved and report an odds ratio.",
+        "courses": [
+          "APY 313"
+        ],
+        "project": [
+          "dropout",
+          "README.md#when-can-we-actually-intervene"
+        ],
+        "also": [
+          "#step-4-1",
+          "Why hire me, chapter 4"
+        ]
+      },
+      {
+        "concept": "Regression diagnostics",
+        "line": "I understand diagnostics, so I don't trust a fit I haven't checked.",
+        "flaw": "Coefficients can hide an influential observation.",
+        "fix": "Plot Pearson residuals and identify the observation with the largest Cook's distance.",
+        "courses": [
+          "APY 313",
+          "MTH 542"
+        ],
+        "project": null,
+        "also": null
+      }
+    ]
+  },
+  {
+    "title": "I can update what I believe when new data arrives.",
+    "area": "Bayesian updating",
+    "intro": "Compare a small subgroup's dropout rate with a prior centered on the overall rate.",
+    "takeaway": "State exactly where the prior came from and what each interval can tell you.",
+    "stage_labels": [
+      "Subgroup",
+      "Prior",
+      "Update",
+      "Intervals"
+    ],
+    "steps": [
+      {
+        "concept": "Priors",
+        "line": "I understand priors, so I can bring in what the whole population already tells us.",
+        "flaw": "A small subgroup’s observed rate can vary substantially.",
+        "fix": "Specify the prior center and its effective sample size.",
+        "courses": [
+          "MTH 525"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Conjugate updating",
+        "line": "I understand conjugate priors, so I can update beliefs in closed form.",
+        "flaw": "A prior and observed outcomes need a rule for combining them.",
+        "fix": "Add dropout and non-dropout counts to the Beta parameters.",
+        "courses": [
+          "MTH 525"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Credible vs. confidence intervals",
+        "line": "I understand the difference, so I can say exactly what each interval claims.",
+        "flaw": "Intervals with similar endpoints can answer different questions.",
+        "fix": "Compare a posterior credible interval with a Wilson confidence interval.",
+        "courses": [
+          "MTH 525"
+        ],
+        "project": null,
+        "also": [
+          "#math/ch2_s3",
+          "Mathematics, chapter 2"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "I can make the math inside a model work.",
+    "area": "Linear algebra and optimization",
+    "intro": "Start with correlated features, then look at projection, fitted lines and constrained optima.",
+    "takeaway": "Use geometry to make model behavior and optimization choices easier to explain.",
+    "stage_labels": [
+      "Raw axes",
+      "PCA",
+      "Projection",
+      "Gradient descent",
+      "Constraint"
+    ],
+    "steps": [
+      {
+        "concept": "Covariance and eigenvectors",
+        "line": "I understand eigenvectors, so I can find the directions data actually varies in.",
+        "flaw": "The original axes hide the strongest direction of variation.",
+        "fix": "Draw a covariance ellipse and rotate the cloud into principal components.",
+        "courses": [
+          "MTH 210",
+          "CSC 546"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Least squares as projection",
+        "line": "I understand least squares, so I can solve for the best line exactly.",
+        "flaw": "A line drawn by eye doesn't minimize a defined loss.",
+        "fix": "Solve least squares and show residuals to the fitted line.",
+        "courses": [
+          "MTH 542"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Gradient descent on a convex loss",
+        "line": "I understand convexity, so I know when gradient descent can find the best answer.",
+        "flaw": "An iterative solution needs a reason to head toward the global optimum.",
+        "fix": "Show the descent path and check that the Hessian has positive eigenvalues.",
+        "courses": [
+          "CSC 546"
+        ],
+        "project": null,
+        "also": [
+          "#ai/ch2_s2",
+          "AI, chapter 2"
+        ]
+      },
+      {
+        "concept": "Lagrange multipliers",
+        "line": "I understand Lagrange multipliers, so I can optimize under constraints.",
+        "flaw": "The unconstrained minimum can be infeasible.",
+        "fix": "Find the point where the feasible line touches a loss contour.",
+        "courses": [
+          "CSC 546"
+        ],
+        "project": null,
+        "also": null
+      }
+    ]
+  },
+  {
+    "title": "I can prove why it works, not just check that it does.",
+    "area": "Proof and complexity",
+    "intro": "Use a triangular-number recurrence as a short example of turning a pattern into a proof.",
+    "takeaway": "Also completed: modern algebra (MTH 461) and real analysis (MTH 433).",
+    "stage_labels": [
+      "Recurrence",
+      "Induction",
+      "Epsilon–delta",
+      "Growth"
+    ],
+    "steps": [
+      {
+        "concept": "Proof by induction",
+        "line": "I understand induction, so I can show a pattern holds for every n.",
+        "flaw": "Matching the first values does not establish a universal result.",
+        "fix": "Show the base case, induction hypothesis and inductive step.",
+        "courses": [
+          "MTH 309"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Epsilon–delta reasoning",
+        "line": "I understand limits rigorously, so I know the guarantees behind convergence.",
+        "flaw": "A smooth-looking graph is not a proof of a limit.",
+        "fix": "Choose a delta that places all allowed inputs inside the epsilon tolerance.",
+        "courses": [
+          "MTH 433"
+        ],
+        "project": null,
+        "also": null
+      },
+      {
+        "concept": "Algorithm analysis",
+        "line": "I understand Big-O, so I can predict how code scales before running it.",
+        "flaw": "Small examples can conceal the difference between linear and logarithmic growth.",
+        "fix": "Compare worst-case searches as input size grows.",
+        "courses": [],
+        "project": null,
+        "also": [
+          "#ai/ch3_s4",
+          "AI, chapter 3"
+        ]
+      }
+    ]
+  }
+]
