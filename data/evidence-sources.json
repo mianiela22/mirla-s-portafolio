@@ -1,0 +1,22 @@
+{
+  "dropout": {
+    "label": "Student Dropout Prediction",
+    "public": true
+  },
+  "bible": {
+    "label": "Bible NLP Analysis",
+    "public": true
+  },
+  "course": {
+    "label": "Data Science Through Survivor",
+    "public": true
+  },
+  "site": {
+    "label": "This portfolio",
+    "public": true
+  },
+  "rice": {
+    "label": "Rice AI workshops",
+    "public": false
+  }
+}

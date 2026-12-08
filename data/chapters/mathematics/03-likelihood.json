@@ -1,0 +1,82 @@
+{
+  "number": 3,
+  "order": 30,
+  "published": true,
+  "title": "I can estimate a parameter and say how sure I am.",
+  "area": "Likelihood and regression",
+  "intro": "Start with a guessed dropout probability, then fit a parameter and examine what the model misses.",
+  "takeaway": "An estimate is useful when its uncertainty, assumptions and diagnostics are visible.",
+  "stage_labels": [
+    "Guess",
+    "Moments",
+    "Likelihood",
+    "Information",
+    "Logistic fit",
+    "Diagnostics"
+  ],
+  "steps": [
+    {
+      "concept": "Method of moments",
+      "line": "I understand the method of moments, so I can build an estimator from first principles.",
+      "flaw": "A guessed rate ignores the observed outcomes.",
+      "fix": "Match the expected Bernoulli outcome to the sample mean.",
+      "courses": [
+        "MTH 525"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Likelihood and MLE",
+      "line": "I understand likelihood, so I can find the parameter that best explains the data.",
+      "flaw": "A point estimate hides other plausible values.",
+      "fix": "Plot the relative likelihood across candidate dropout probabilities.",
+      "courses": [
+        "MTH 525",
+        "CSC 546"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Fisher information",
+      "line": "I understand Fisher information, so I can turn a curve's sharpness into a standard error.",
+      "flaw": "The point estimate alone doesn't quantify uncertainty.",
+      "fix": "Use the curvature and compare standard errors at different sample sizes.",
+      "courses": [
+        "MTH 525"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Logistic regression is MLE",
+      "line": "I understand logistic regression as maximum likelihood, so I know what its coefficients mean.",
+      "flaw": "A single probability treats every student alike.",
+      "fix": "Fit an original logistic model using courses approved and report an odds ratio.",
+      "courses": [
+        "APY 313"
+      ],
+      "project": [
+        "dropout",
+        "README.md#when-can-we-actually-intervene"
+      ],
+      "also": [
+        "#step-4-1",
+        "Why hire me, chapter 4"
+      ]
+    },
+    {
+      "concept": "Regression diagnostics",
+      "line": "I understand diagnostics, so I don't trust a fit I haven't checked.",
+      "flaw": "Coefficients can hide an influential observation.",
+      "fix": "Plot Pearson residuals and identify the observation with the largest Cook's distance.",
+      "courses": [
+        "APY 313",
+        "MTH 542"
+      ],
+      "project": null,
+      "also": null
+    }
+  ]
+}

@@ -330,3 +330,15 @@ pre {margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .73rem/1.55 v
 }
 .plot-frame>.annotation-leader {z-index:2}
 .exhibit-visual :is(svg, canvas, .shap-chart) {filter:var(--exhibit-blur,none)}
+.best-work-cta {margin:0 9px 8px 0;min-height:44px}
+.best-work {padding:22px 0 28px;border-top:1px solid var(--rule)}
+.best-work h2 {font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:12px}
+.best-work>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.best-work article {border-top:2px solid var(--good);padding:10px 0 0}
+.best-work h3 {font-size:1.18rem;margin-bottom:5px}
+.best-work article>p {font-size:.84rem;color:var(--quiet)}
+.best-work article>.best-work-result {color:#005988;font-size:.84rem;font-weight:600;margin-bottom:4px}
+.best-work-links {display:flex;flex-wrap:wrap;gap:0 11px;margin-top:7px}
+.best-work-links a {display:inline-flex;align-items:center;gap:3px;min-height:40px}
+@media(max-width:720px) {.best-work>div {grid-template-columns:1fr;gap:9px}.best-work-links a {min-height:44px}}
+.best-work-links a span[aria-hidden] {font-family:var(--mono)}

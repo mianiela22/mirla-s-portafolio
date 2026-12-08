@@ -1,0 +1,51 @@
+{
+  "number": 6,
+  "order": 60,
+  "published": true,
+  "title": "I can prove why it works, not just check that it does.",
+  "area": "Proof and complexity",
+  "intro": "Use a triangular-number recurrence as a short example of turning a pattern into a proof.",
+  "takeaway": "Also completed: modern algebra (MTH 461) and real analysis (MTH 433).",
+  "stage_labels": [
+    "Recurrence",
+    "Induction",
+    "Epsilon–delta",
+    "Growth"
+  ],
+  "steps": [
+    {
+      "concept": "Proof by induction",
+      "line": "I understand induction, so I can show a pattern holds for every n.",
+      "flaw": "Matching the first values does not establish a universal result.",
+      "fix": "Show the base case, induction hypothesis and inductive step.",
+      "courses": [
+        "MTH 309"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Epsilon–delta reasoning",
+      "line": "I understand limits rigorously, so I know the guarantees behind convergence.",
+      "flaw": "A smooth-looking graph is not a proof of a limit.",
+      "fix": "Choose a delta that places all allowed inputs inside the epsilon tolerance.",
+      "courses": [
+        "MTH 433"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Algorithm analysis",
+      "line": "I understand Big-O, so I can predict how code scales before running it.",
+      "flaw": "Small examples can conceal the difference between linear and logarithmic growth.",
+      "fix": "Compare worst-case searches as input size grows.",
+      "courses": [],
+      "project": null,
+      "also": [
+        "#ai/ch3_s4",
+        "AI, chapter 3"
+      ]
+    }
+  ]
+}

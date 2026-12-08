@@ -1,0 +1,69 @@
+{
+  "number": 4,
+  "order": 40,
+  "published": true,
+  "title": "I can turn text into structure a machine can use.",
+  "area": "Language and graphs",
+  "intro": "Start with a short King James Bible excerpt, then move from words to connections.",
+  "takeaway": "Frequency tells one story. Context, entities and their connections answer different questions.",
+  "stage_labels": [
+    "Raw verses",
+    "TF-IDF",
+    "Tags and entities",
+    "Graph",
+    "Shortest path"
+  ],
+  "steps": [
+    {
+      "concept": "TF-IDF",
+      "line": "I understand TF-IDF, so I can find words that are distinctive, not just frequent.",
+      "flaw": "Raw counts can make common terms dominate.",
+      "fix": "Change the testament selector and inspect how term weights change.",
+      "courses": [],
+      "project": [
+        "bible",
+        "scripts/step11_cross_testament.py#L203-L220"
+      ],
+      "also": [
+        "#step-5-2",
+        "Why hire me, chapter 5"
+      ]
+    },
+    {
+      "concept": "Part-of-speech tags and named entities",
+      "line": "I understand tagging, so I can tell people and places from everything else.",
+      "flaw": "A word count has no grammatical roles or entity spans.",
+      "fix": "Show the predicted part of speech and named-entity tag on each token.",
+      "courses": [
+        "CSC 345"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Knowledge graphs",
+      "line": "I understand knowledge graphs, so I can connect who appears with whom.",
+      "flaw": "Entity names alone don't show which names share a verse.",
+      "fix": "Link the entities observed in the same verse.",
+      "courses": [
+        "CSC 345"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Shortest paths on graphs",
+      "line": "I understand Dijkstra’s algorithm, so I can measure how closely two figures are linked.",
+      "flaw": "A graph without a path query can be hard to interpret.",
+      "fix": "Pick two entities to find their shortest co-occurrence path.",
+      "courses": [
+        "CSC 345"
+      ],
+      "project": null,
+      "also": [
+        "#ai/ch3_s2",
+        "AI, chapter 3"
+      ]
+    }
+  ]
+}

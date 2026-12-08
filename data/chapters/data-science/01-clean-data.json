@@ -1,0 +1,41 @@
+{
+  "number": 1,
+  "order": 10,
+  "published": true,
+  "title": "I can turn messy data into something you can analyze.",
+  "short": "Clean data",
+  "area": "Data preparation",
+  "intro": "A student record can have an unknown outcome, and its columns can measure very different things.",
+  "steps": [
+    {
+      "concept": "Defining the target",
+      "line": "I understand a model can't learn from rows whose answer is unknown, so I define the target first.",
+      "flaw": "Students still enrolled have no observed final outcome.",
+      "fix": "Keep Dropout and Graduate for this binary prediction task.",
+      "project": [
+        "dropout",
+        "README.md#dataset"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "Feature scaling",
+      "line": "I understand features on different scales distort regularized models, so I standardize them.",
+      "flaw": "Admission grades and course counts use different scales.",
+      "fix": "Center and scale the numeric columns so their units are comparable in the model.",
+      "project": [
+        "dropout",
+        "notebooks/02_modeling.ipynb#1-data-preparation"
+      ],
+      "courses": [],
+      "also": null
+    }
+  ],
+  "stage_labels": [
+    "Raw data",
+    "Known outcomes",
+    "Scaled features"
+  ],
+  "takeaway": "For the analyst, the model now learns from known outcomes, and the numeric features use comparable scales."
+}

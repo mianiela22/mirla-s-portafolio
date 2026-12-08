@@ -1,0 +1,67 @@
+{
+  "number": 5,
+  "order": 50,
+  "published": true,
+  "title": "I can find structure in a pile of text.",
+  "short": "Text",
+  "area": "Natural language processing",
+  "intro": "A plain-text file contains a license, headings, punctuation and verses. Those pieces need to be separated before analysis.",
+  "steps": [
+    {
+      "concept": "Parsing raw text",
+      "line": "I understand text needs structure before analysis, so I parse it into books, chapters and verses.",
+      "flaw": "The raw download mixes metadata and prose.",
+      "fix": "Read the structured verse table produced by the Bible NLP project.",
+      "project": [
+        "bible",
+        "scripts/step1_parse_bible.py"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "Tokenization and stop words",
+      "line": "I understand which words carry no meaning, so I remove them before counting.",
+      "flaw": "Common grammatical words dominate the raw frequency list.",
+      "fix": "Use the source project's regex tokens and custom stop-word list to surface more informative terms.",
+      "project": [
+        "bible",
+        "scripts/step2_word_frequency.py#L74-L95"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "Topic modeling (LDA)",
+      "line": "I understand topic models, so I can find themes no one labeled.",
+      "flaw": "Word counts don't show which terms tend to occur together.",
+      "fix": "Explore the book-level mixtures from CountVectorizer and LDA. Labels show each topic's strongest terms.",
+      "project": [
+        "bible",
+        "scripts/step8_topic_modeling.py#L170-L214"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "Sentiment analysis",
+      "line": "I understand lexicon-based sentiment, so I can measure tone across a corpus.",
+      "flaw": "Topic mixtures don't capture sentiment.",
+      "fix": "Plot the published book-level averages from VADER. The lexicon assigns a score to the text.",
+      "project": [
+        "bible",
+        "scripts/step3_sentiment_analysis.py#L33-L60"
+      ],
+      "courses": [],
+      "also": null
+    }
+  ],
+  "stage_labels": [
+    "Raw text",
+    "Parsed verses",
+    "Word counts",
+    "Topics",
+    "Sentiment"
+  ],
+  "takeaway": "A reader can check which books drive a word pattern and explore how topics and sentiment vary across the collection."
+}

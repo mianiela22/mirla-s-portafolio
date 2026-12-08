@@ -1,28 +1,43 @@
 # Mirla Irias · Why should you hire me?
 
-A scroll-through portfolio with seven claims demonstrated on real data. The public site is hosted on GitHub Pages with plain HTML, CSS and JavaScript.
+A scroll-through portfolio on GitHub Pages with annotated Data Science, AI, and Mathematics exhibits.
 
-## Preview
+## Edit from GitHub
 
-Run `python3 -m http.server 3000` and open `http://localhost:3000/`. No build step is required to serve the committed files.
+- Edit [data/site.json](data/site.json) for your bio, contact links, résumé, tab introductions, featured result, and **Start with my best work** exhibits. For a résumé, upload the PDF to the repository and set `contact.resume` to its relative path or a public HTTPS URL.
+- Each file in [data/chapters](data/chapters/) holds one chapter's opening, notes, evidence links, and steps. Smaller `order` numbers appear first. Set `published` to `false` to hide a chapter from the site, its evidence table, and its SQL indexes. Keep the `number` stable so links and data files still match. This repository is public, so store private drafts elsewhere.
+- The generated `index.html` and `claims.json` files are build outputs. Edit their sources above. A step's project evidence lists a key from `evidence_sources` in `site.json` and an optional repository path or HTTPS link. Keep the existing step sequence when editing copy. Changing which steps use which data requires updating the corresponding stage files.
 
-## Update the evidence
+### Review and publish
 
-The site uses three sibling repositories: `student-dropout-prediction`, `bible-nlp-analysis`, and `Data_Science_For_Everyone`. With pandas, NumPy, scikit-learn and Pillow installed, run `python tools/build_stages.py` to regenerate the exhibits. Its timing models must reproduce the published AUCs and first-semester recall before the script exports model data. The student dataset is from [UCI](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success), CC BY 4.0. The Bible and Survivor exhibits use the source projects' published data and analysis.
+1. On GitHub, open an edit branch and create a pull request.
+2. Under **Checks**, open **Portfolio**. Its run summary links to the downloadable `portfolio-preview` artifact. Extract it and open `index.html` for a static review. To check the live charts locally, serve the extracted folder with `python3 -m http.server 3000` and open `http://localhost:3000/`.
+3. Merge the pull request after the checks pass. The workflow builds from the editable files and deploys the artifact from `main`.
 
-Edit `data/claims.json` for claim and step copy. Edit `data/profile.json` to add public contact information. Run `python tools/build_page.py` after either change to regenerate the accessible static HTML. Regenerate both when editing the stage sequence.
+For the first deployment with this workflow, set **Settings → Pages → Build and deployment → Source → GitHub Actions** after the workflow file is in `main`. Then open **Actions → Portfolio → Run workflow**. This is a one-time setup. The workflow checks generated links, stage files, and numerical consistency. Confirmed broken public evidence links fail the build; temporary external outages are listed in the check log.
 
-## Build the AI and Mathematics exhibits
+## Work locally
 
-The two tabs work at `#ai` and `#math`. Individual steps can be linked as `#ai/ch3_s4` or `#math/ch2_s3`.
-
-Install SciPy, statsmodels, scikit-learn, pandas, NumPy, NetworkX, and spaCy with its `en_core_web_sm` model, then run:
+Run these commands from the repository:
 
 ```sh
-python tools/build_math_stages.py
-python tools/build_ai_stages.py
-python tools/build_page.py
+python -B tools/build_page.py
+python -B tools/check_site.py
+python3 -m http.server 3000
+```
+
+Open `http://localhost:3000/`. Routine content edits use Python 3.12 and the committed exhibit data. No scientific packages or sibling repositories are needed.
+
+## Recompute model and exhibit data
+
+The generators use three sibling repositories: `student-dropout-prediction`, `bible-nlp-analysis`, and `Data_Science_For_Everyone`. Install NumPy, pandas, SciPy, scikit-learn, statsmodels, NetworkX, and spaCy with its `en_core_web_sm` model. Then run:
+
+```sh
+python -B tools/build_stages.py
+python -B tools/build_math_stages.py
+python -B tools/build_ai_stages.py
+python -B tools/build_page.py
 python -B tools/check_site.py
 ```
 
-The AI script accepts `--training PATH` for an actual neural-network lab export. An export contains six chart stages, each with a `series` array and optional `images` records with `src`, `label`, and `prediction`. The page generator omits the training chapter until a lab export is available. Course metadata lives in `data/courses.json`. The responsible-LLM walkthrough uses illustrative copy from `data/llm_chapter.json`.
+The timing models reproduce the published AUCs and first-semester recall before exporting data. The student records come from the [UCI dataset](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success), CC BY 4.0. The AI script accepts `--training PATH` for a real six-stage training lab export. The page hides the training chapter until that export is available. Course details live in `data/courses.json`, and the illustrative LLM walkthrough is in `data/llm_chapter.json`.

@@ -1,0 +1,66 @@
+{
+  "number": 5,
+  "order": 50,
+  "published": true,
+  "title": "I can make the math inside a model work.",
+  "area": "Linear algebra and optimization",
+  "intro": "Start with correlated features, then look at projection, fitted lines and constrained optima.",
+  "takeaway": "Use geometry to make model behavior and optimization choices easier to explain.",
+  "stage_labels": [
+    "Raw axes",
+    "PCA",
+    "Projection",
+    "Gradient descent",
+    "Constraint"
+  ],
+  "steps": [
+    {
+      "concept": "Covariance and eigenvectors",
+      "line": "I understand eigenvectors, so I can find the directions data actually varies in.",
+      "flaw": "The original axes hide the strongest direction of variation.",
+      "fix": "Draw a covariance ellipse and rotate the cloud into principal components.",
+      "courses": [
+        "MTH 210",
+        "CSC 546"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Least squares as projection",
+      "line": "I understand least squares, so I can solve for the best line exactly.",
+      "flaw": "A line drawn by eye doesn't minimize a defined loss.",
+      "fix": "Solve least squares and show residuals to the fitted line.",
+      "courses": [
+        "MTH 542"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Gradient descent on a convex loss",
+      "line": "I understand convexity, so I know when gradient descent can find the best answer.",
+      "flaw": "An iterative solution needs a reason to head toward the global optimum.",
+      "fix": "Show the descent path and check that the Hessian has positive eigenvalues.",
+      "courses": [
+        "CSC 546"
+      ],
+      "project": null,
+      "also": [
+        "#ai/ch2_s2",
+        "AI, chapter 2"
+      ]
+    },
+    {
+      "concept": "Lagrange multipliers",
+      "line": "I understand Lagrange multipliers, so I can optimize under constraints.",
+      "flaw": "The unconstrained minimum can be infeasible.",
+      "fix": "Find the point where the feasible line touches a loss contour.",
+      "courses": [
+        "CSC 546"
+      ],
+      "project": null,
+      "also": null
+    }
+  ]
+}

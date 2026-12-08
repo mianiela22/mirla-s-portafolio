@@ -30,22 +30,22 @@ async function init(dataset) {
   for (const { label, value, numerator, denominator } of dataset.verification.metrics) {
     database.run('INSERT INTO metrics VALUES (?,?,?,?,?)', ['dropout-prediction', label, value, numerator, denominator]);
   }
-  for (const [index, claim] of dataset.claims.entries()) {
-    database.run('INSERT INTO claims VALUES (?,?,?)', [index + 1, claim.title, claim.area]);
-    claim.steps.forEach(([concept, , , , project], step) => {
-      database.run('INSERT INTO evidence VALUES (?,?,?,?)', [index + 1, step + 1, concept, project]);
-      database.run('INSERT INTO steps VALUES (?,?,?,?,?)',
-        ['Why hire me', index + 1, concept, project === 'rice' ? 'experience' : 'project', project]);
+  for (const claim of dataset.claims) {
+    database.run('INSERT INTO claims VALUES (?,?,?)', [claim.number, claim.title, claim.area]);
+    claim.steps.forEach((step, index) => {
+      database.run('INSERT INTO evidence VALUES (?,?,?,?)',
+        [claim.number, index + 1, step.concept, step.project?.[0] ?? null]);
     });
   }
-  const names = { dropout: 'Student Dropout Prediction', bible: 'Bible NLP Analysis', course: 'Data Science Through Survivor' };
-  for (const [tab, chapters] of Object.entries(dataset.otherClaims)) {
-    chapters.forEach((chapter, index) => chapter?.steps.forEach(step => {
+  for (const [tab, chapters] of Object.entries({ 'data-science': dataset.claims, ...dataset.otherClaims })) {
+    chapters.forEach(chapter => chapter.steps.forEach(step => {
       const insert = (type, label) => database.run('INSERT INTO steps VALUES (?,?,?,?,?)',
-        [tab, index + 1, step.concept, type, label]);
-      if (step.project) insert('project', names[step.project[0]]);
+        [dataset.tabLabels[tab], chapter.number, step.concept, type, label]);
+      const project = step.project?.[0];
+      const source = dataset.evidenceSources[project];
+      if (source) insert(source.public ? 'project' : 'experience', source.label);
       for (const code of step.courses) insert('course', [code, ...dataset.courses[code]].filter(Boolean).join(' · '));
-      insert('demo', 'Built for this page');
+      if (tab !== 'data-science') insert('demo', 'Built for this page');
     }));
   }
   for (const row of dataset.verification.tables.castaways) {

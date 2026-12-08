@@ -1,0 +1,54 @@
+{
+  "number": 7,
+  "order": 70,
+  "published": true,
+  "title": "I can explain all of this to people who aren't data scientists.",
+  "short": "Explain to people",
+  "area": "Communication and teaching",
+  "intro": "A technically correct result still needs to answer the reader's question.",
+  "steps": [
+    {
+      "concept": "Plain-language findings",
+      "line": "I understand a result only matters if someone can act on it, so I say it plainly.",
+      "flaw": "An advisor shouldn't have to read an ROC curve to understand when the model can help.",
+      "fix": "Explain how many at-risk students it catches early enough for an intervention.",
+      "project": [
+        "dropout",
+        "README.md#when-can-we-actually-intervene"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "Teaching with interactives",
+      "line": "I understand people learn by doing, so I teach with things they can touch.",
+      "flaw": "A single explanation gives learners no way to check their understanding.",
+      "fix": "Use short Survivor episodes with interactive examples and Tribal Checks.",
+      "project": [
+        "course",
+        "chapters/00-day-one.html#L43-L55"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "Workshops for researchers",
+      "line": "I understand how to teach technical tools to experts in other fields.",
+      "flaw": "Researchers arrive with different goals and levels of familiarity with AI.",
+      "fix": "Teach the practical decisions behind running models locally and evaluating AI's environmental impact.",
+      "project": [
+        "rice",
+        ""
+      ],
+      "courses": [],
+      "also": null
+    }
+  ],
+  "stage_labels": [
+    "Technical result",
+    "Plain language",
+    "Tribal Check",
+    "Workshops"
+  ],
+  "takeaway": "An advisor gets a usable takeaway, and learners get a way to try the idea and check their understanding."
+}

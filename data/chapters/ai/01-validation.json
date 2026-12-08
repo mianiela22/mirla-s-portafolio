@@ -1,0 +1,73 @@
+{
+  "number": 1,
+  "order": 10,
+  "published": true,
+  "title": "I can build a model that learns the pattern, not the noise.",
+  "area": "Validation and ensembles",
+  "intro": "A flexible classifier can trace the training points and still miss the pattern.",
+  "takeaway": "Use validation to choose the model. Keep the test set for the final comparison.",
+  "stage_labels": [
+    "One neighbor",
+    "Holdout split",
+    "Tune K",
+    "Random forest",
+    "Boosting"
+  ],
+  "steps": [
+    {
+      "concept": "Overfitting and train/test splits",
+      "line": "I understand overfitting, so I judge a model on data it hasn't seen.",
+      "flaw": "Near-perfect training classification can hide errors on new examples.",
+      "fix": "Inspect held-out errors separately from training errors.",
+      "courses": [
+        "CSC 345"
+      ],
+      "project": [
+        "dropout",
+        "notebooks/02_modeling.ipynb#1-data-preparation"
+      ],
+      "also": [
+        "#step-3-1",
+        "Why hire me, chapter 3"
+      ]
+    },
+    {
+      "concept": "Choosing hyperparameters with validation",
+      "line": "I understand the bias–variance tradeoff, so I tune on validation data.",
+      "flaw": "The boundary depends on the number of neighbors.",
+      "fix": "Compare validation accuracy as K changes, then inspect the selected boundary.",
+      "courses": [
+        "CSC 345",
+        "CSC 546"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Bagging and random forests",
+      "line": "I understand why averaging different trees cancels their errors.",
+      "flaw": "A single deep tree can make unstable decisions.",
+      "fix": "Compare a single tree and the random forest, including the disagreement between trees.",
+      "courses": [],
+      "project": [
+        "dropout",
+        "README.md#model-comparison-full-feature-set"
+      ],
+      "also": null
+    },
+    {
+      "concept": "Boosting",
+      "line": "I understand boosting, so I can focus a model on what it gets wrong.",
+      "flaw": "Some cases remain difficult for the first weak learner.",
+      "fix": "Advance the round selector and watch which examples remain misclassified.",
+      "courses": [
+        "CSC 546"
+      ],
+      "project": [
+        "dropout",
+        "README.md#model-comparison-full-feature-set"
+      ],
+      "also": null
+    }
+  ]
+}

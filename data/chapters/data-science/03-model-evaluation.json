@@ -1,0 +1,54 @@
+{
+  "number": 3,
+  "order": 30,
+  "published": true,
+  "title": "I can tell when results are too good to be true.",
+  "short": "Evaluation",
+  "area": "Statistics and model evaluation",
+  "intro": "An accuracy score doesn't tell us what the model missed or when it can help.",
+  "steps": [
+    {
+      "concept": "Class imbalance and the right metrics",
+      "line": "I understand class imbalance, so accuracy can't fool me.",
+      "flaw": "Guessing the most common outcome already gets many answers right.",
+      "fix": "Compare with the majority baseline and report precision, recall and AUC.",
+      "project": [
+        "dropout",
+        "README.md#model-comparison-full-feature-set"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "Data leakage and timing",
+      "line": "I understand data leakage, so I only use information available when the decision is made.",
+      "flaw": "A model that sees second-semester results can't advise students after their first.",
+      "fix": "Compare three models trained with the information available at each intervention point.",
+      "project": [
+        "dropout",
+        "README.md#when-can-we-actually-intervene"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "Cross-validation and model comparison",
+      "line": "I understand one train-test split can mislead, so I compare models with cross-validation.",
+      "flaw": "One split can make a single model look unusually strong.",
+      "fix": "Compare mean F1 for logistic regression, random forest and XGBoost across the same stratified folds.",
+      "project": [
+        "dropout",
+        "notebooks/02_modeling.ipynb#2-model-training--cross-validation"
+      ],
+      "courses": [],
+      "also": null
+    }
+  ],
+  "stage_labels": [
+    "Accuracy only",
+    "Baseline and recall",
+    "Timing",
+    "Cross-validation"
+  ],
+  "takeaway": "An advisor can see how many at-risk students the model catches after the first semester, while there is still time to reach out."
+}

@@ -1,0 +1,65 @@
+{
+  "number": 3,
+  "order": 30,
+  "published": true,
+  "title": "I can find the best path, not just a path.",
+  "area": "Graph search",
+  "intro": "Travel from Arad to Bucharest. The algorithm decides which city to examine next.",
+  "takeaway": "Pick a search strategy that matches the cost you actually care about.",
+  "stage_labels": [
+    "Depth-first",
+    "Breadth-first",
+    "Uniform cost",
+    "Greedy",
+    "A*"
+  ],
+  "steps": [
+    {
+      "concept": "Breadth-first search",
+      "line": "I understand BFS, so I can find the route with the fewest steps.",
+      "flaw": "The first depth-first solution may take unnecessary roads.",
+      "fix": "Expand the frontier in order of depth.",
+      "courses": [
+        "CSC 345"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Uniform-cost search",
+      "line": "I understand uniform-cost search, so I optimize for what actually costs.",
+      "flaw": "Roads have different lengths.",
+      "fix": "Expand the lowest accumulated distance first.",
+      "courses": [
+        "CSC 345"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Heuristics",
+      "line": "I understand heuristics, so I know when a shortcut can mislead.",
+      "flaw": "A city that looks close to the destination can lead to an expensive detour.",
+      "fix": "Compare straight-line estimates with the actual road distance.",
+      "courses": [
+        "CSC 345"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "A* with an admissible heuristic",
+      "line": "I understand A*, so I can get the optimal path while expanding fewer nodes.",
+      "flaw": "Accumulated cost alone ignores useful information about the goal.",
+      "fix": "Combine accumulated distance and a lower-bound distance estimate.",
+      "courses": [
+        "CSC 345"
+      ],
+      "project": null,
+      "also": [
+        "#math/ch6_s3",
+        "Mathematics, chapter 6"
+      ]
+    }
+  ]
+}

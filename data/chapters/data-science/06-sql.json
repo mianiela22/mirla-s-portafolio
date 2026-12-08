@@ -1,0 +1,54 @@
+{
+  "number": 6,
+  "order": 60,
+  "published": true,
+  "title": "I can get answers out of a database.",
+  "short": "Databases",
+  "area": "SQL and relational data",
+  "intro": "Survivor castaways and recorded votes live in separate tables.",
+  "steps": [
+    {
+      "concept": "Keys and joins",
+      "line": "I understand keys and joins, so I can combine data that lives in different tables.",
+      "flaw": "The vote table doesn't say which tribe each voter started in.",
+      "fix": "Join voter IDs to castaway IDs to recover the castaway name and tribe.",
+      "project": [
+        "course",
+        "data/raw/vote_history.json"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "Aggregation",
+      "line": "I understand GROUP BY, so I can turn rows into answers.",
+      "flaw": "Individual ballots don't summarize who received the most votes.",
+      "fix": "Group the recorded votes by recipient and count them.",
+      "project": [
+        "site",
+        "tools/build_stages.py"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "Verifiable results",
+      "line": "I understand claims need evidence, so the data behind my claims is queryable.",
+      "flaw": "A statistic should have a source you can inspect.",
+      "fix": "Run SQL against the published metrics, projects, claims and evidence.",
+      "project": [
+        "site",
+        "tools/build_stages.py"
+      ],
+      "courses": [],
+      "also": null
+    }
+  ],
+  "stage_labels": [
+    "Source tables",
+    "Join rows",
+    "Count votes",
+    "Run SQL"
+  ],
+  "takeaway": "A reviewer can run the same SQL to see how the vote counts were calculated."
+}

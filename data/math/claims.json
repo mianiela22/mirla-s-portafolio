@@ -1,5 +1,8 @@
 [
   {
+    "number": 1,
+    "order": 10,
+    "published": true,
     "title": "I can turn uncertainty into numbers.",
     "area": "Probability",
     "intro": "Draw blue and vermillion balls from an urn without replacement.",
@@ -57,6 +60,9 @@
     ]
   },
   {
+    "number": 2,
+    "order": 20,
+    "published": true,
     "title": "I know why averages behave, and when they don't.",
     "area": "Sampling and uncertainty",
     "intro": "Use a skewed numeric variable from the student dataset and compare repeated samples.",
@@ -121,6 +127,9 @@
     ]
   },
   {
+    "number": 3,
+    "order": 30,
+    "published": true,
     "title": "I can estimate a parameter and say how sure I am.",
     "area": "Likelihood and regression",
     "intro": "Start with a guessed dropout probability, then fit a parameter and examine what the model misses.",
@@ -200,6 +209,9 @@
     ]
   },
   {
+    "number": 4,
+    "order": 40,
+    "published": true,
     "title": "I can update what I believe when new data arrives.",
     "area": "Bayesian updating",
     "intro": "Compare a small subgroup's dropout rate with a prior centered on the overall rate.",
@@ -250,6 +262,9 @@
     ]
   },
   {
+    "number": 5,
+    "order": 50,
+    "published": true,
     "title": "I can make the math inside a model work.",
     "area": "Linear algebra and optimization",
     "intro": "Start with correlated features, then look at projection, fitted lines and constrained optima.",
@@ -313,6 +328,9 @@
     ]
   },
   {
+    "number": 6,
+    "order": 60,
+    "published": true,
     "title": "I can prove why it works, not just check that it does.",
     "area": "Proof and complexity",
     "intro": "Use a triangular-number recurrence as a short example of turning a pattern into a proof.",

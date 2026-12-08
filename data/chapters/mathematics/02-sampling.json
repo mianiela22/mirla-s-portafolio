@@ -1,0 +1,67 @@
+{
+  "number": 2,
+  "order": 20,
+  "published": true,
+  "title": "I know why averages behave, and when they don't.",
+  "area": "Sampling and uncertainty",
+  "intro": "Use a skewed numeric variable from the student dataset and compare repeated samples.",
+  "takeaway": "Report how an estimate varies across samples, and check the assumptions behind its interval.",
+  "stage_labels": [
+    "One sample",
+    "Repeated samples",
+    "Change n",
+    "Coverage",
+    "Bootstrap"
+  ],
+  "steps": [
+    {
+      "concept": "Sampling distributions",
+      "line": "I understand sampling distributions, so I know a statistic varies from sample to sample.",
+      "flaw": "One sample mean can be unrepresentative.",
+      "fix": "Simulate repeated samples from the empirical population.",
+      "courses": [
+        "CSC 113",
+        "MTH 525"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Central Limit Theorem",
+      "line": "I understand the CLT, so I know when averages become normal.",
+      "flaw": "A very small average from a skewed distribution need not look normal.",
+      "fix": "Switch sample sizes and compare the distribution and spread of their means.",
+      "courses": [
+        "CSC 113"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Confidence interval coverage",
+      "line": "I understand what 95% confidence means, so I can check it.",
+      "flaw": "One interval cannot show a procedure’s coverage.",
+      "fix": "Repeat the construction and count how many intervals contain the population mean.",
+      "courses": [
+        "MTH 525"
+      ],
+      "project": null,
+      "also": [
+        "#math/ch4_s3",
+        "Mathematics, chapter 4"
+      ]
+    },
+    {
+      "concept": "The bootstrap",
+      "line": "I understand the bootstrap, so I can measure uncertainty without assuming normality.",
+      "flaw": "A normal-based approximation can be questionable for skewed observations.",
+      "fix": "Resample from the sample and compute a percentile interval.",
+      "courses": [
+        "CSC 113",
+        "MTH 525"
+      ],
+      "project": null,
+      "also": null
+    }
+  ]
+}

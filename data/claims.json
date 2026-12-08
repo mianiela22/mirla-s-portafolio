@@ -1,73 +1,102 @@
 [
   {
+    "number": 1,
+    "order": 10,
+    "published": true,
     "title": "I can turn messy data into something you can analyze.",
     "short": "Clean data",
     "area": "Data preparation",
     "intro": "A student record can have an unknown outcome, and its columns can measure very different things.",
     "steps": [
-      [
-        "Defining the target",
-        "I understand a model can't learn from rows whose answer is unknown, so I define the target first.",
-        "Students still enrolled have no observed final outcome.",
-        "Keep Dropout and Graduate for this binary prediction task.",
-        "dropout",
-        "README.md#dataset"
-      ],
-      [
-        "Feature scaling",
-        "I understand features on different scales distort regularized models, so I standardize them.",
-        "Admission grades and course counts use different scales.",
-        "Center and scale the numeric columns so their units are comparable in the model.",
-        "dropout",
-        "notebooks/02_modeling.ipynb#1-data-preparation"
-      ]
+      {
+        "concept": "Defining the target",
+        "line": "I understand a model can't learn from rows whose answer is unknown, so I define the target first.",
+        "flaw": "Students still enrolled have no observed final outcome.",
+        "fix": "Keep Dropout and Graduate for this binary prediction task.",
+        "project": [
+          "dropout",
+          "README.md#dataset"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "Feature scaling",
+        "line": "I understand features on different scales distort regularized models, so I standardize them.",
+        "flaw": "Admission grades and course counts use different scales.",
+        "fix": "Center and scale the numeric columns so their units are comparable in the model.",
+        "project": [
+          "dropout",
+          "notebooks/02_modeling.ipynb#1-data-preparation"
+        ],
+        "courses": [],
+        "also": null
+      }
     ],
     "stage_labels": [
       "Raw data",
       "Known outcomes",
       "Scaled features"
     ],
-    "takeaway": "For the analyst, the model now learns from known outcomes, and the numeric features use comparable scales.",
-    "discipline": "data-science"
+    "takeaway": "For the analyst, the model now learns from known outcomes, and the numeric features use comparable scales."
   },
   {
+    "number": 2,
+    "order": 20,
+    "published": true,
     "title": "I can make a chart people read correctly.",
     "short": "Charts",
     "area": "Data visualization",
     "intro": "The data is real. The clutter is intentional.",
     "steps": [
-      [
-        "Color that encodes meaning",
-        "I understand color should carry one variable, so I color by what the reader needs.",
-        "Program colors make it hard to see which students graduated or dropped out.",
-        "Use blue for Graduate and vermillion for Dropout.",
-        "dropout",
-        "figures/01_target_distribution.png"
-      ],
-      [
-        "Overplotting",
-        "I understand overlapping points hide density, so I make overlap visible.",
-        "Opaque dots hide the students behind them.",
-        "Make the points smaller and more transparent so dense areas read darker.",
-        "dropout",
-        "notebooks/01_eda.ipynb#4-demographic-factors"
-      ],
-      [
-        "Labels and units",
-        "I understand a chart without units isn't evidence, so every axis says what it measures.",
-        "The axes don't tell us what the points measure.",
-        "Name both axes and move the outcome legend outside the plotting area.",
-        "bible",
-        "website/src/tabs/WordFrequencyTab.jsx"
-      ],
-      [
-        "Removing chart clutter",
-        "I understand decoration competes with data, so I remove anything that doesn't inform.",
-        "A heavy grid and shadow pull attention away from the points.",
-        "Retain a light grid for reading values.",
-        "course",
-        "assets/js/ch01-a.js#L7-L20"
-      ]
+      {
+        "concept": "Color that encodes meaning",
+        "line": "I understand color should carry one variable, so I color by what the reader needs.",
+        "flaw": "Program colors make it hard to see which students graduated or dropped out.",
+        "fix": "Use blue for Graduate and vermillion for Dropout.",
+        "project": [
+          "dropout",
+          "figures/01_target_distribution.png"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "Overplotting",
+        "line": "I understand overlapping points hide density, so I make overlap visible.",
+        "flaw": "Opaque dots hide the students behind them.",
+        "fix": "Make the points smaller and more transparent so dense areas read darker.",
+        "project": [
+          "dropout",
+          "notebooks/01_eda.ipynb#4-demographic-factors"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "Labels and units",
+        "line": "I understand a chart without units isn't evidence, so every axis says what it measures.",
+        "flaw": "The axes don't tell us what the points measure.",
+        "fix": "Name both axes and move the outcome legend outside the plotting area.",
+        "project": [
+          "bible",
+          "website/src/tabs/WordFrequencyTab.jsx"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "Removing chart clutter",
+        "line": "I understand decoration competes with data, so I remove anything that doesn't inform.",
+        "flaw": "A heavy grid and shadow pull attention away from the points.",
+        "fix": "Retain a light grid for reading values.",
+        "project": [
+          "course",
+          "assets/js/ch01-a.js#L7-L20"
+        ],
+        "courses": [],
+        "also": null
+      }
     ],
     "stage_labels": [
       "Original",
@@ -76,39 +105,53 @@
       "Label axes",
       "Less clutter"
     ],
-    "takeaway": "A reader can see where students cluster and compare outcomes without decoding program colors.",
-    "discipline": "mathematics"
+    "takeaway": "A reader can see where students cluster and compare outcomes without decoding program colors."
   },
   {
+    "number": 3,
+    "order": 30,
+    "published": true,
     "title": "I can tell when results are too good to be true.",
     "short": "Evaluation",
     "area": "Statistics and model evaluation",
     "intro": "An accuracy score doesn't tell us what the model missed or when it can help.",
     "steps": [
-      [
-        "Class imbalance and the right metrics",
-        "I understand class imbalance, so accuracy can't fool me.",
-        "Guessing the most common outcome already gets many answers right.",
-        "Compare with the majority baseline and report precision, recall and AUC.",
-        "dropout",
-        "README.md#model-comparison-full-feature-set"
-      ],
-      [
-        "Data leakage and timing",
-        "I understand data leakage, so I only use information available when the decision is made.",
-        "A model that sees second-semester results can't advise students after their first.",
-        "Compare three models trained with the information available at each intervention point.",
-        "dropout",
-        "README.md#when-can-we-actually-intervene"
-      ],
-      [
-        "Cross-validation and model comparison",
-        "I understand one train-test split can mislead, so I compare models with cross-validation.",
-        "One split can make a single model look unusually strong.",
-        "Compare mean F1 for logistic regression, random forest and XGBoost across the same stratified folds.",
-        "dropout",
-        "notebooks/02_modeling.ipynb#2-model-training--cross-validation"
-      ]
+      {
+        "concept": "Class imbalance and the right metrics",
+        "line": "I understand class imbalance, so accuracy can't fool me.",
+        "flaw": "Guessing the most common outcome already gets many answers right.",
+        "fix": "Compare with the majority baseline and report precision, recall and AUC.",
+        "project": [
+          "dropout",
+          "README.md#model-comparison-full-feature-set"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "Data leakage and timing",
+        "line": "I understand data leakage, so I only use information available when the decision is made.",
+        "flaw": "A model that sees second-semester results can't advise students after their first.",
+        "fix": "Compare three models trained with the information available at each intervention point.",
+        "project": [
+          "dropout",
+          "README.md#when-can-we-actually-intervene"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "Cross-validation and model comparison",
+        "line": "I understand one train-test split can mislead, so I compare models with cross-validation.",
+        "flaw": "One split can make a single model look unusually strong.",
+        "fix": "Compare mean F1 for logistic regression, random forest and XGBoost across the same stratified folds.",
+        "project": [
+          "dropout",
+          "notebooks/02_modeling.ipynb#2-model-training--cross-validation"
+        ],
+        "courses": [],
+        "also": null
+      }
     ],
     "stage_labels": [
       "Accuracy only",
@@ -116,39 +159,53 @@
       "Timing",
       "Cross-validation"
     ],
-    "takeaway": "An advisor can see how many at-risk students the model catches after the first semester, while there is still time to reach out.",
-    "discipline": "mathematics"
+    "takeaway": "An advisor can see how many at-risk students the model catches after the first semester, while there is still time to reach out."
   },
   {
+    "number": 4,
+    "order": 40,
+    "published": true,
     "title": "I can explain why a model made its decision.",
     "short": "Explain models",
     "area": "Machine learning and interpretability",
     "intro": "A risk score gives a prediction. An advisor also needs to know which inputs drove it.",
     "steps": [
-      [
-        "Explaining one prediction",
-        "I understand how a linear model adds up evidence, so I can show the exact reasons for one prediction.",
-        "A score on its own gives no reasons.",
-        "Break the log-odds into the intercept and features. Try changing a course outcome or scholarship status.",
-        "dropout",
-        "app.py#L126-L145"
-      ],
-      [
-        "SHAP values",
-        "I understand SHAP values, so I can rank what drives a model across everyone.",
-        "One student's explanation doesn't describe the model overall.",
-        "Show the source project's global SHAP ranking.",
-        "dropout",
-        "figures/07_shap_bar.png"
-      ],
-      [
-        "Accuracy vs. actionability",
-        "I understand the most accurate model isn't always the most useful, so I choose for the decision.",
-        "The later score arrives with less time to intervene.",
-        "Switch between semester-one and full models for the same test-set student.",
-        "dropout",
-        "README.md#when-can-we-actually-intervene"
-      ]
+      {
+        "concept": "Explaining one prediction",
+        "line": "I understand how a linear model adds up evidence, so I can show the exact reasons for one prediction.",
+        "flaw": "A score on its own gives no reasons.",
+        "fix": "Break the log-odds into the intercept and features. Try changing a course outcome or scholarship status.",
+        "project": [
+          "dropout",
+          "app.py#L126-L145"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "SHAP values",
+        "line": "I understand SHAP values, so I can rank what drives a model across everyone.",
+        "flaw": "One student's explanation doesn't describe the model overall.",
+        "fix": "Show the source project's global SHAP ranking.",
+        "project": [
+          "dropout",
+          "figures/07_shap_bar.png"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "Accuracy vs. actionability",
+        "line": "I understand the most accurate model isn't always the most useful, so I choose for the decision.",
+        "flaw": "The later score arrives with less time to intervene.",
+        "fix": "Switch between semester-one and full models for the same test-set student.",
+        "project": [
+          "dropout",
+          "README.md#when-can-we-actually-intervene"
+        ],
+        "courses": [],
+        "also": null
+      }
     ],
     "stage_labels": [
       "Risk score",
@@ -156,47 +213,65 @@
       "Global SHAP",
       "Compare timing"
     ],
-    "takeaway": "An advisor can inspect what pushed an individual score higher and see how its timing affects the decision.",
-    "discipline": "ai"
+    "takeaway": "An advisor can inspect what pushed an individual score higher and see how its timing affects the decision."
   },
   {
+    "number": 5,
+    "order": 50,
+    "published": true,
     "title": "I can find structure in a pile of text.",
     "short": "Text",
     "area": "Natural language processing",
     "intro": "A plain-text file contains a license, headings, punctuation and verses. Those pieces need to be separated before analysis.",
     "steps": [
-      [
-        "Parsing raw text",
-        "I understand text needs structure before analysis, so I parse it into books, chapters and verses.",
-        "The raw download mixes metadata and prose.",
-        "Read the structured verse table produced by the Bible NLP project.",
-        "bible",
-        "scripts/step1_parse_bible.py"
-      ],
-      [
-        "Tokenization and stop words",
-        "I understand which words carry no meaning, so I remove them before counting.",
-        "Common grammatical words dominate the raw frequency list.",
-        "Use the source project's regex tokens and custom stop-word list to surface more informative terms.",
-        "bible",
-        "scripts/step2_word_frequency.py#L74-L95"
-      ],
-      [
-        "Topic modeling (LDA)",
-        "I understand topic models, so I can find themes no one labeled.",
-        "Word counts don't show which terms tend to occur together.",
-        "Explore the book-level mixtures from CountVectorizer and LDA. Labels show each topic's strongest terms.",
-        "bible",
-        "scripts/step8_topic_modeling.py#L170-L214"
-      ],
-      [
-        "Sentiment analysis",
-        "I understand lexicon-based sentiment, so I can measure tone across a corpus.",
-        "Topic mixtures don't capture sentiment.",
-        "Plot the published book-level averages from VADER. The lexicon assigns a score to the text.",
-        "bible",
-        "scripts/step3_sentiment_analysis.py#L33-L60"
-      ]
+      {
+        "concept": "Parsing raw text",
+        "line": "I understand text needs structure before analysis, so I parse it into books, chapters and verses.",
+        "flaw": "The raw download mixes metadata and prose.",
+        "fix": "Read the structured verse table produced by the Bible NLP project.",
+        "project": [
+          "bible",
+          "scripts/step1_parse_bible.py"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "Tokenization and stop words",
+        "line": "I understand which words carry no meaning, so I remove them before counting.",
+        "flaw": "Common grammatical words dominate the raw frequency list.",
+        "fix": "Use the source project's regex tokens and custom stop-word list to surface more informative terms.",
+        "project": [
+          "bible",
+          "scripts/step2_word_frequency.py#L74-L95"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "Topic modeling (LDA)",
+        "line": "I understand topic models, so I can find themes no one labeled.",
+        "flaw": "Word counts don't show which terms tend to occur together.",
+        "fix": "Explore the book-level mixtures from CountVectorizer and LDA. Labels show each topic's strongest terms.",
+        "project": [
+          "bible",
+          "scripts/step8_topic_modeling.py#L170-L214"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "Sentiment analysis",
+        "line": "I understand lexicon-based sentiment, so I can measure tone across a corpus.",
+        "flaw": "Topic mixtures don't capture sentiment.",
+        "fix": "Plot the published book-level averages from VADER. The lexicon assigns a score to the text.",
+        "project": [
+          "bible",
+          "scripts/step3_sentiment_analysis.py#L33-L60"
+        ],
+        "courses": [],
+        "also": null
+      }
     ],
     "stage_labels": [
       "Raw text",
@@ -205,39 +280,53 @@
       "Topics",
       "Sentiment"
     ],
-    "takeaway": "A reader can check which books drive a word pattern and explore how topics and sentiment vary across the collection.",
-    "discipline": "ai"
+    "takeaway": "A reader can check which books drive a word pattern and explore how topics and sentiment vary across the collection."
   },
   {
+    "number": 6,
+    "order": 60,
+    "published": true,
     "title": "I can get answers out of a database.",
     "short": "Databases",
     "area": "SQL and relational data",
     "intro": "Survivor castaways and recorded votes live in separate tables.",
     "steps": [
-      [
-        "Keys and joins",
-        "I understand keys and joins, so I can combine data that lives in different tables.",
-        "The vote table doesn't say which tribe each voter started in.",
-        "Join voter IDs to castaway IDs to recover the castaway name and tribe.",
-        "course",
-        "data/raw/vote_history.json"
-      ],
-      [
-        "Aggregation",
-        "I understand GROUP BY, so I can turn rows into answers.",
-        "Individual ballots don't summarize who received the most votes.",
-        "Group the recorded votes by recipient and count them.",
-        "site",
-        "tools/build_stages.py"
-      ],
-      [
-        "Verifiable results",
-        "I understand claims need evidence, so the data behind my claims is queryable.",
-        "A statistic should have a source you can inspect.",
-        "Run SQL against the published metrics, projects, claims and evidence.",
-        "site",
-        "tools/build_stages.py"
-      ]
+      {
+        "concept": "Keys and joins",
+        "line": "I understand keys and joins, so I can combine data that lives in different tables.",
+        "flaw": "The vote table doesn't say which tribe each voter started in.",
+        "fix": "Join voter IDs to castaway IDs to recover the castaway name and tribe.",
+        "project": [
+          "course",
+          "data/raw/vote_history.json"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "Aggregation",
+        "line": "I understand GROUP BY, so I can turn rows into answers.",
+        "flaw": "Individual ballots don't summarize who received the most votes.",
+        "fix": "Group the recorded votes by recipient and count them.",
+        "project": [
+          "site",
+          "tools/build_stages.py"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "Verifiable results",
+        "line": "I understand claims need evidence, so the data behind my claims is queryable.",
+        "flaw": "A statistic should have a source you can inspect.",
+        "fix": "Run SQL against the published metrics, projects, claims and evidence.",
+        "project": [
+          "site",
+          "tools/build_stages.py"
+        ],
+        "courses": [],
+        "also": null
+      }
     ],
     "stage_labels": [
       "Source tables",
@@ -245,39 +334,53 @@
       "Count votes",
       "Run SQL"
     ],
-    "takeaway": "A reviewer can run the same SQL to see how the vote counts were calculated.",
-    "discipline": "data-science"
+    "takeaway": "A reviewer can run the same SQL to see how the vote counts were calculated."
   },
   {
+    "number": 7,
+    "order": 70,
+    "published": true,
     "title": "I can explain all of this to people who aren't data scientists.",
     "short": "Explain to people",
     "area": "Communication and teaching",
     "intro": "A technically correct result still needs to answer the reader's question.",
     "steps": [
-      [
-        "Plain-language findings",
-        "I understand a result only matters if someone can act on it, so I say it plainly.",
-        "An advisor shouldn't have to read an ROC curve to understand when the model can help.",
-        "Explain how many at-risk students it catches early enough for an intervention.",
-        "dropout",
-        "README.md#when-can-we-actually-intervene"
-      ],
-      [
-        "Teaching with interactives",
-        "I understand people learn by doing, so I teach with things they can touch.",
-        "A single explanation gives learners no way to check their understanding.",
-        "Use short Survivor episodes with interactive examples and Tribal Checks.",
-        "course",
-        "chapters/00-day-one.html#L43-L55"
-      ],
-      [
-        "Workshops for researchers",
-        "I understand how to teach technical tools to experts in other fields.",
-        "Researchers arrive with different goals and levels of familiarity with AI.",
-        "Teach the practical decisions behind running models locally and evaluating AI's environmental impact.",
-        "rice",
-        ""
-      ]
+      {
+        "concept": "Plain-language findings",
+        "line": "I understand a result only matters if someone can act on it, so I say it plainly.",
+        "flaw": "An advisor shouldn't have to read an ROC curve to understand when the model can help.",
+        "fix": "Explain how many at-risk students it catches early enough for an intervention.",
+        "project": [
+          "dropout",
+          "README.md#when-can-we-actually-intervene"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "Teaching with interactives",
+        "line": "I understand people learn by doing, so I teach with things they can touch.",
+        "flaw": "A single explanation gives learners no way to check their understanding.",
+        "fix": "Use short Survivor episodes with interactive examples and Tribal Checks.",
+        "project": [
+          "course",
+          "chapters/00-day-one.html#L43-L55"
+        ],
+        "courses": [],
+        "also": null
+      },
+      {
+        "concept": "Workshops for researchers",
+        "line": "I understand how to teach technical tools to experts in other fields.",
+        "flaw": "Researchers arrive with different goals and levels of familiarity with AI.",
+        "fix": "Teach the practical decisions behind running models locally and evaluating AI's environmental impact.",
+        "project": [
+          "rice",
+          ""
+        ],
+        "courses": [],
+        "also": null
+      }
     ],
     "stage_labels": [
       "Technical result",
@@ -285,7 +388,6 @@
       "Tribal Check",
       "Workshops"
     ],
-    "takeaway": "An advisor gets a usable takeaway, and learners get a way to try the idea and check their understanding.",
-    "discipline": "data-science"
+    "takeaway": "An advisor gets a usable takeaway, and learners get a way to try the idea and check their understanding."
   }
 ]

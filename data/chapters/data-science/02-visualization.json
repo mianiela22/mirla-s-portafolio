@@ -1,0 +1,67 @@
+{
+  "number": 2,
+  "order": 20,
+  "published": true,
+  "title": "I can make a chart people read correctly.",
+  "short": "Charts",
+  "area": "Data visualization",
+  "intro": "The data is real. The clutter is intentional.",
+  "steps": [
+    {
+      "concept": "Color that encodes meaning",
+      "line": "I understand color should carry one variable, so I color by what the reader needs.",
+      "flaw": "Program colors make it hard to see which students graduated or dropped out.",
+      "fix": "Use blue for Graduate and vermillion for Dropout.",
+      "project": [
+        "dropout",
+        "figures/01_target_distribution.png"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "Overplotting",
+      "line": "I understand overlapping points hide density, so I make overlap visible.",
+      "flaw": "Opaque dots hide the students behind them.",
+      "fix": "Make the points smaller and more transparent so dense areas read darker.",
+      "project": [
+        "dropout",
+        "notebooks/01_eda.ipynb#4-demographic-factors"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "Labels and units",
+      "line": "I understand a chart without units isn't evidence, so every axis says what it measures.",
+      "flaw": "The axes don't tell us what the points measure.",
+      "fix": "Name both axes and move the outcome legend outside the plotting area.",
+      "project": [
+        "bible",
+        "website/src/tabs/WordFrequencyTab.jsx"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "Removing chart clutter",
+      "line": "I understand decoration competes with data, so I remove anything that doesn't inform.",
+      "flaw": "A heavy grid and shadow pull attention away from the points.",
+      "fix": "Retain a light grid for reading values.",
+      "project": [
+        "course",
+        "assets/js/ch01-a.js#L7-L20"
+      ],
+      "courses": [],
+      "also": null
+    }
+  ],
+  "stage_labels": [
+    "Original",
+    "Outcome colors",
+    "Show density",
+    "Label axes",
+    "Less clutter"
+  ],
+  "takeaway": "A reader can see where students cluster and compare outcomes without decoding program colors."
+}

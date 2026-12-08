@@ -1,5 +1,8 @@
 [
   {
+    "number": 1,
+    "order": 10,
+    "published": true,
     "title": "I can build a model that learns the pattern, not the noise.",
     "area": "Validation and ensembles",
     "intro": "A flexible classifier can trace the training points and still miss the pattern.",
@@ -70,79 +73,9 @@
     ]
   },
   {
-    "title": "I can make a neural network actually train.",
-    "area": "Neural networks",
-    "intro": "Small choices about input scale, optimization and stopping can change how a model learns.",
-    "takeaway": "Compare learning curves and predictions once the Fashion-MNIST lab results are available.",
-    "stage_labels": [
-      "Training lab",
-      "Input scale",
-      "Optimizers",
-      "Stopping",
-      "Convolution",
-      "Gradients"
-    ],
-    "steps": [
-      {
-        "concept": "Input normalization",
-        "line": "I understand how input scale shapes gradients, so I normalize first.",
-        "flaw": "Large raw pixel values can make optimization unstable.",
-        "fix": "Compare normalized and raw inputs using the same split.",
-        "courses": [
-          "CSC 546"
-        ],
-        "project": null,
-        "also": null
-      },
-      {
-        "concept": "Momentum and Adam",
-        "line": "I understand how momentum and Adam adapt each step, so I choose optimizers on purpose.",
-        "flaw": "Plain gradient descent can move slowly.",
-        "fix": "Compare trajectories and training curves under a shared setup.",
-        "courses": [],
-        "project": null,
-        "also": null
-      },
-      {
-        "concept": "Early stopping",
-        "line": "I understand when a network starts memorizing, so I keep the best validation epoch.",
-        "flaw": "A falling training loss can hide worsening validation performance.",
-        "fix": "Use the validation curve to choose the checkpoint.",
-        "courses": [
-          "CSC 546"
-        ],
-        "project": null,
-        "also": null
-      },
-      {
-        "concept": "Convolutional networks",
-        "line": "I understand convolution, so I let the model see shapes, not just pixels.",
-        "flaw": "A flat input representation discards the local layout of pixels.",
-        "fix": "Compare an MLP and CNN on the same held-out images.",
-        "courses": [
-          "CSC 546"
-        ],
-        "project": null,
-        "also": null
-      },
-      {
-        "concept": "Backpropagation and softmax",
-        "line": "I understand backpropagation, so I can reason about why training fails.",
-        "flaw": "The final loss gives little insight into where gradients vanish or grow.",
-        "fix": "Inspect the forward probabilities and trace the gradients layer by layer.",
-        "courses": [
-          "CSC 546",
-          "CSC 345"
-        ],
-        "project": null,
-        "also": [
-          "#math/ch5_s3",
-          "Mathematics, chapter 5"
-        ]
-      }
-    ]
-  },
-  {
+    "number": 3,
+    "order": 30,
+    "published": true,
     "title": "I can find the best path, not just a path.",
     "area": "Graph search",
     "intro": "Travel from Arad to Bucharest. The algorithm decides which city to examine next.",
@@ -205,6 +138,9 @@
     ]
   },
   {
+    "number": 4,
+    "order": 40,
+    "published": true,
     "title": "I can turn text into structure a machine can use.",
     "area": "Language and graphs",
     "intro": "Start with a short King James Bible excerpt, then move from words to connections.",
@@ -271,6 +207,9 @@
     ]
   },
   {
+    "number": 5,
+    "order": 50,
+    "published": true,
     "title": "I can use large language models responsibly.",
     "area": "LLM design and evaluation",
     "intro": "Walk through an illustrative application-support answer, from a generic reply to a smaller, verifiable workflow.",

@@ -1,0 +1,102 @@
+{
+  "name": "Mirla Irias",
+  "bio": "Mirla Irias · M.S. in Data Science, Rice University · B.S. in Mathematics and B.S. in Data Science and AI, University of Miami · from Honduras · looking for a summer 2027 data science internship.",
+  "description": "Mirla Irias, M.S. Data Science at Rice University, seeking a summer 2027 data science internship. Explore the evidence on real data.",
+  "headline": [
+    "Why should",
+    "you hire me?"
+  ],
+  "contact": {
+    "email": "mirla.irias@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/mirla-irias-carbajal-917168295/",
+    "resume": null,
+    "github": "https://github.com/mianiela22"
+  },
+  "learning": "Things I haven't shown here yet: deep learning, cloud deployment and A/B testing. They're next.",
+  "tabs": {
+    "data-science": {
+      "label": "Data Science",
+      "intro": "See how I prepare data, evaluate models, and communicate the results."
+    },
+    "ai": {
+      "label": "AI",
+      "intro": "See how I evaluate models, search for better answers, and work with language."
+    },
+    "mathematics": {
+      "label": "Mathematics",
+      "intro": "The math behind the models. Six chapters, each one a wrong answer made right."
+    }
+  },
+  "featured": {
+    "metric": "After semester 1 recall",
+    "label": "First-semester recall",
+    "caption": "My first-semester model caught {caught} of {total} at-risk students in the held-out test set.",
+    "step": "step-3-1",
+    "link_label": "See how I measured it",
+    "browse_label": "Start with my best work"
+  },
+  "best_work": [
+    {
+      "title": "Catch dropout risk early",
+      "takeaway": "I evaluated an early-warning model on a held-out test set and kept the missed cases visible.",
+      "step": "step-3-1",
+      "project": [
+        "dropout",
+        "README.md#when-can-we-actually-intervene"
+      ],
+      "data": [
+        "UCI student dropout dataset",
+        "https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success"
+      ],
+      "code": "tools/build_stages.py",
+      "result": "metric"
+    },
+    {
+      "title": "Compare search algorithms",
+      "takeaway": "I compared five algorithms using the same map, start and destination.",
+      "step": "ai/ch3_s4",
+      "project": null,
+      "data": null,
+      "code": "tools/build_ai_stages.py",
+      "result": "route"
+    },
+    {
+      "title": "Find signals in a text corpus",
+      "takeaway": "I used TF-IDF to show which words carry more weight across the Old and New Testaments.",
+      "step": "ai/ch4_s1",
+      "project": [
+        "bible",
+        "scripts/step11_cross_testament.py#L203-L220"
+      ],
+      "data": null,
+      "code": "tools/build_ai_stages.py",
+      "result": null
+    }
+  ],
+  "evidence_sources": {
+    "dropout": {
+      "label": "Student Dropout Prediction",
+      "url": "https://github.com/mianiela22/student-dropout-prediction",
+      "branch": "main"
+    },
+    "bible": {
+      "label": "Bible NLP Analysis",
+      "url": "https://github.com/mianiela22/bible-nlp-analysis",
+      "branch": "main"
+    },
+    "course": {
+      "label": "Data Science Through Survivor",
+      "url": "https://github.com/mianiela22/Data_Science_For_Everyone",
+      "branch": "survivor-data-module"
+    },
+    "site": {
+      "label": "This portfolio",
+      "url": "https://github.com/mianiela22/mirla-s-portafolio",
+      "branch": "main"
+    },
+    "rice": {
+      "label": "Rice AI workshops",
+      "url": null
+    }
+  }
+}

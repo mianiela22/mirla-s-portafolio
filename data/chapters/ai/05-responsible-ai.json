@@ -1,0 +1,54 @@
+{
+  "number": 5,
+  "order": 50,
+  "published": true,
+  "title": "I can use large language models responsibly.",
+  "area": "LLM design and evaluation",
+  "intro": "Walk through an illustrative application-support answer, from a generic reply to a smaller, verifiable workflow.",
+  "takeaway": "Evaluate accuracy, privacy and cost for the intended task before deploying an assistant.",
+  "stage_labels": [
+    "Generic answer",
+    "Prompt design",
+    "Grounding",
+    "Run locally",
+    "Reduce load"
+  ],
+  "steps": [
+    {
+      "concept": "Prompt design with measured feedback",
+      "line": "I understand prompts are design decisions, so I test them with the people they serve.",
+      "flaw": "The reply is longer than needed and speculates about timing.",
+      "fix": "Ask for the next action and compare variants with staff feedback.",
+      "courses": [],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Retrieval-augmented generation",
+      "line": "I understand RAG, so I ground answers in sources the team trusts.",
+      "flaw": "A confident answer can lack supporting material.",
+      "fix": "Attach a relevant source and flag claims the source cannot establish.",
+      "courses": [],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Local and open-weight models",
+      "line": "I understand when a local model is the safer choice, and what it needs to run.",
+      "flaw": "Sending private details off-device can be unnecessary.",
+      "fix": "Consider local inference and check the rest of the data flow.",
+      "courses": [],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Efficient prompting",
+      "line": "I understand AI has an energy cost, so I choose the smallest tool that works.",
+      "flaw": "Long inputs and large models can be wasteful for simple tasks.",
+      "fix": "Limit the context and output, then measure quality and cost on the actual workload.",
+      "courses": [],
+      "project": null,
+      "also": null
+    }
+  ]
+}

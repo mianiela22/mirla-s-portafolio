@@ -1,0 +1,53 @@
+{
+  "number": 4,
+  "order": 40,
+  "published": true,
+  "title": "I can update what I believe when new data arrives.",
+  "area": "Bayesian updating",
+  "intro": "Compare a small subgroup's dropout rate with a prior centered on the overall rate.",
+  "takeaway": "State exactly where the prior came from and what each interval can tell you.",
+  "stage_labels": [
+    "Subgroup",
+    "Prior",
+    "Update",
+    "Intervals"
+  ],
+  "steps": [
+    {
+      "concept": "Priors",
+      "line": "I understand priors, so I can bring in what the whole population already tells us.",
+      "flaw": "A small subgroup’s observed rate can vary substantially.",
+      "fix": "Specify the prior center and its effective sample size.",
+      "courses": [
+        "MTH 525"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Conjugate updating",
+      "line": "I understand conjugate priors, so I can update beliefs in closed form.",
+      "flaw": "A prior and observed outcomes need a rule for combining them.",
+      "fix": "Add dropout and non-dropout counts to the Beta parameters.",
+      "courses": [
+        "MTH 525"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Credible vs. confidence intervals",
+      "line": "I understand the difference, so I can say exactly what each interval claims.",
+      "flaw": "Intervals with similar endpoints can answer different questions.",
+      "fix": "Compare a posterior credible interval with a Wilson confidence interval.",
+      "courses": [
+        "MTH 525"
+      ],
+      "project": null,
+      "also": [
+        "#math/ch2_s3",
+        "Mathematics, chapter 2"
+      ]
+    }
+  ]
+}

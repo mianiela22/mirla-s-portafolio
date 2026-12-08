@@ -1,0 +1,54 @@
+{
+  "number": 4,
+  "order": 40,
+  "published": true,
+  "title": "I can explain why a model made its decision.",
+  "short": "Explain models",
+  "area": "Machine learning and interpretability",
+  "intro": "A risk score gives a prediction. An advisor also needs to know which inputs drove it.",
+  "steps": [
+    {
+      "concept": "Explaining one prediction",
+      "line": "I understand how a linear model adds up evidence, so I can show the exact reasons for one prediction.",
+      "flaw": "A score on its own gives no reasons.",
+      "fix": "Break the log-odds into the intercept and features. Try changing a course outcome or scholarship status.",
+      "project": [
+        "dropout",
+        "app.py#L126-L145"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "SHAP values",
+      "line": "I understand SHAP values, so I can rank what drives a model across everyone.",
+      "flaw": "One student's explanation doesn't describe the model overall.",
+      "fix": "Show the source project's global SHAP ranking.",
+      "project": [
+        "dropout",
+        "figures/07_shap_bar.png"
+      ],
+      "courses": [],
+      "also": null
+    },
+    {
+      "concept": "Accuracy vs. actionability",
+      "line": "I understand the most accurate model isn't always the most useful, so I choose for the decision.",
+      "flaw": "The later score arrives with less time to intervene.",
+      "fix": "Switch between semester-one and full models for the same test-set student.",
+      "project": [
+        "dropout",
+        "README.md#when-can-we-actually-intervene"
+      ],
+      "courses": [],
+      "also": null
+    }
+  ],
+  "stage_labels": [
+    "Risk score",
+    "Score breakdown",
+    "Global SHAP",
+    "Compare timing"
+  ],
+  "takeaway": "An advisor can inspect what pushed an individual score higher and see how its timing affects the decision."
+}

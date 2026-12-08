@@ -1,0 +1,58 @@
+name: Portfolio
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Check and build portfolio
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate site and check evidence
+        run: |
+          python -B tools/build_page.py
+          python -B tools/check_site.py --check-evidence
+      - name: Package rendered site
+        run: python -B tools/package_site.py dist
+      - uses: actions/upload-artifact@v4
+        id: preview
+        with:
+          name: portfolio-preview
+          path: dist
+      - name: Add preview to the run summary
+        env:
+          PREVIEW_URL: ${{ steps.preview.outputs.artifact-url }}
+        run: |
+          printf 'Download the [rendered portfolio preview](%s) and extract it. Open index.html for a static review, or serve the extracted folder for the interactive charts.\n' "$PREVIEW_URL" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    name: Publish to GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: true
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -9,11 +9,12 @@ const load = async path => {
   if (!response.ok) throw new Error(path);
   return response.json();
 };
-const sections = [...document.querySelectorAll('.chapter')].sort((a, b) => Number(a.dataset.chapter) - Number(b.dataset.chapter));
+const sections = [...document.querySelectorAll('.chapter')];
 const cached = new Map();
 let disciplineExhibits;
 const steps = sections.map(section => [...section.querySelectorAll('.step-card')]);
 const active = sections.map(() => -1);
+const queryChapter = document.querySelector('#claim-6');
 const consoleHost = el('div');
 const consoleDetails = el('details', { class: 'sql-section', id: 'verify' }, el('summary', {}, 'SQL console'), consoleHost);
 let sqlSetup;
@@ -143,9 +144,14 @@ async function startConsole() {
     consoleHost.textContent = 'Loading the SQL console…';
     sqlSetup = Promise.all([projects, load('data/verification.json'), readingClaims, import('./query.js')])
       .then(async ([dataset, verification, claims, module]) => {
-        const [ai, math, courses] = await Promise.all([load('data/ai/claims.json'), load('data/math/claims.json'), load('data/courses.json')]);
-        const publishedAI = ai.map((claim, index) => document.getElementById('ai/ch' + (index + 1)) ? claim : null);
-        sqlModule = await module.renderQuery(consoleHost, { ...dataset, verification, claims, courses, otherClaims: { AI: publishedAI, Mathematics: math } });
+        const [ai, math, courses, evidenceSources] = await Promise.all([
+          load('data/ai/claims.json'), load('data/math/claims.json'), load('data/courses.json'), load('data/evidence-sources.json'),
+        ]);
+        const tabLabels = Object.fromEntries([...document.querySelectorAll('[data-discipline-tab]')]
+          .map(button => [button.dataset.disciplineTab, button.textContent.trim()]));
+        sqlModule = await module.renderQuery(consoleHost, {
+          ...dataset, verification, claims, courses, evidenceSources, tabLabels, otherClaims: { ai, mathematics: math },
+        });
         if (!pendingMetric) await sqlModule.runSql('SELECT label, value FROM metrics ORDER BY label;');
       })
       .catch(() => {
@@ -164,10 +170,10 @@ async function startConsole() {
 }
 
 consoleDetails.ontoggle = () => {
-  sections[5].toggleAttribute('data-console-open', consoleDetails.open);
+  queryChapter?.toggleAttribute('data-console-open', consoleDetails.open);
   if (consoleDetails.open) startConsole();
 };
-sections[5].append(consoleDetails);
+(queryChapter ?? document.querySelector('#panel-data-science')).append(consoleDetails);
 document.addEventListener('click', event => {
   const metric = event.target.closest('[data-metric]');
   const consoleLink = event.target.closest('a[href="#verify"]');

@@ -1,0 +1,60 @@
+{
+  "number": 1,
+  "order": 10,
+  "published": true,
+  "title": "I can turn uncertainty into numbers.",
+  "area": "Probability",
+  "intro": "Draw blue and vermillion balls from an urn without replacement.",
+  "takeaway": "Use an exact distribution when it is available and simulation to check the result.",
+  "stage_labels": [
+    "Small sample",
+    "Exact probability",
+    "Mean and variance",
+    "Transform",
+    "Joint density"
+  ],
+  "steps": [
+    {
+      "concept": "Probability mass functions",
+      "line": "I understand pmfs, so I can compute exactly what simulation only estimates.",
+      "flaw": "A handful of simulated trials is noisy.",
+      "fix": "Overlay the exact hypergeometric probabilities and increase the simulated trial count.",
+      "courses": [
+        "MTH 224"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Expectation and variance",
+      "line": "I understand expectation and variance, so I can describe a whole distribution in two numbers.",
+      "flaw": "Individual bars can obscure a distribution’s center and spread.",
+      "fix": "Show the exact mean, variance and a standard-deviation band.",
+      "courses": [
+        "MTH 224"
+      ],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Transformations",
+      "line": "I understand how distributions transform, so I can derive a new one instead of guessing.",
+      "flaw": "Squaring values changes their distribution.",
+      "fix": "Use the CDF method and compare the resulting density to a simulation.",
+      "courses": [],
+      "project": null,
+      "also": null
+    },
+    {
+      "concept": "Joint densities and independence",
+      "line": "I understand joint densities, so I can reason about variables together.",
+      "flaw": "Two separate marginals don't describe dependence.",
+      "fix": "Show how a joint density can concentrate along a diagonal.",
+      "courses": [
+        "MTH 310"
+      ],
+      "project": null,
+      "also": null
+    }
+  ]
+}
