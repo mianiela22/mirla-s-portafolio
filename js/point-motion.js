@@ -44,19 +44,6 @@ export function keepPoints(previous, next) {
 }
 
 export function markNoise(figure, plot, visual, remaining) {
-  const before = Number(figure.dataset.remaining ?? remaining);
+  // Remaining problems are shown by the callout and step list; the chart itself stays sharp.
   figure.dataset.remaining = remaining;
-  const strength = count => Math.min(.85, count * .24);
-  const grain = plot.querySelector('.exhibit-grain');
-  const marks = visual.querySelectorAll('svg, canvas, .shap-chart');
-  const opacity = count => String(strength(count) * .205);
-  const blur = count => 'blur(' + strength(count).toFixed(2) + 'px)';
-  grain.style.opacity = opacity(remaining);
-  plot.style.setProperty('--exhibit-blur', remaining ? blur(remaining) : 'none');
-  if (motion.matches || before === remaining) return;
-  const timing = { duration: 500, easing: 'ease-out' };
-  grain.animate([{ opacity: opacity(before) }, { opacity: opacity(remaining) }], timing);
-  for (const mark of marks) {
-    mark.animate([{ filter: blur(before) }, { filter: blur(remaining) }], timing);
-  }
 }

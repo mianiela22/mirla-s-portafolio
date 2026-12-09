@@ -114,7 +114,7 @@ export function createOpeningMotion() {
       context.globalAlpha = alpha;
       if (background.backdrop) context.drawImage(background.backdrop, .025 * width, .04 * height, .95 * width, .92 * height);
       if (background.axis) {
-        context.strokeStyle = '#aebdca';
+        context.strokeStyle = getComputedStyle(art).getPropertyValue('--opening-axis').trim() || '#aebdca';
         context.lineWidth = Math.max(1, width / 450);
         context.beginPath();
         context.moveTo(.061 * width, .94 * height);
@@ -122,7 +122,7 @@ export function createOpeningMotion() {
         context.stroke();
       }
       if (background.curve) {
-        context.strokeStyle = '#718ba0';
+        context.strokeStyle = getComputedStyle(art).getPropertyValue('--opening-curve').trim() || '#718ba0';
         context.lineWidth = Math.max(1.25, width / 260);
         context.beginPath();
         background.curve.forEach(([x, y], index) => {

@@ -1,7 +1,7 @@
 import { element as el } from './data.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const stepDuration = 1500;
+const stepDuration = 2400;
 
 function action(label, symbol = label) {
   return el('button', { type: 'button', class: 'button', 'aria-label': label, title: label }, symbol);
@@ -13,18 +13,23 @@ export function chapterControls(section, cards, render) {
   const heading = scene.querySelector('h2');
   const previous = action('Previous problem', '←');
   const next = action('Next problem', '→');
-  const fix = action('Fix it');
-  const reset = action('Reset to the original chart', '↺');
+  const fix = action('Fix this problem', 'Fix this problem');
+  fix.classList.add('button-primary', 'fix-button');
+  const reset = action('Start over with the original chart', 'Start over');
   const replay = action('Replay');
+  reset.classList.add('button-quiet');
+  replay.classList.add('button-quiet');
   const label = el('span', { class: 'chapter-step-label', tabindex: '-1' });
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-atomic': 'true' });
   const share = action('Copy step link', 'Copy link');
+  const meter = el('span', { class: 'step-meter', 'aria-hidden': 'true' }, cards.map(() => el('i')));
   const controls = el('div', { class: 'chapter-controls', role: 'group', 'aria-label': 'Chart fixes' },
-    el('div', { class: 'chapter-step-picker' }, previous, label, next), fix);
+    el('div', { class: 'chapter-step-picker' }, previous, el('span', { class: 'step-counter' }, label, meter), next),
+    el('div', { class: 'chapter-actions' }, fix, replay, reset));
   const evidence = el('div', { class: 'chapter-evidence' });
-  const details = el('details', { class: 'chart-details' }, el('summary', {}, 'Fix details'),
-    el('div', { class: 'chapter-actions' }, reset, replay, share), evidence);
-  figure.after(controls, details, status);
+  figure.after(controls, evidence, status);
+  const stepButtons = [...section.querySelectorAll('.step-item')];
+  for (const button of stepButtons) button.onclick = () => jump(Number(button.dataset.goto) - 1, false);
   section.querySelector('.step-reference').hidden = true;
   section.classList.add('has-chapter-controls');
 
@@ -33,11 +38,26 @@ export function chapterControls(section, cards, render) {
   let playing = false;
   let timer;
   let touch;
+  let autoplayed = false;
 
   function syncControls() {
     const card = cards[step];
-    label.textContent = card ? 'Problem ' + (step + 1) + ' of ' + cards.length + ' · ' + card.querySelector('h3').textContent : '✓ All fixes applied';
+    label.textContent = card ? 'Problem ' + (step + 1) + ' of ' + cards.length : 'All ' + cards.length + ' fixed';
     label.classList.toggle('is-fixed', !card);
+    meter.querySelectorAll('i').forEach((dot, index) => {
+      dot.className = index < step ? 'is-done' : index === step ? 'is-current' : '';
+    });
+    stepButtons.forEach((button, index) => {
+      const state = index < step ? 'done' : index === step ? 'current' : 'todo';
+      button.dataset.state = state;
+      button.querySelector('.step-status').textContent = state === 'done' ? '✓' : String(index + 1);
+      if (state === 'current') button.setAttribute('aria-current', 'step');
+      else button.removeAttribute('aria-current');
+      button.setAttribute('aria-label', button.querySelector('.step-name').textContent + (state === 'done' ? ', fixed' : state === 'current' ? ', current problem' : ''));
+    });
+    fix.textContent = card ? 'Fix this problem' : 'Fixed';
+    fix.hidden = !card;
+    reset.hidden = step === 0;
     previous.setAttribute('aria-disabled', String(step === 0));
     next.setAttribute('aria-disabled', String(!card));
     fix.setAttribute('aria-disabled', String(!card));
@@ -142,8 +162,16 @@ export function chapterControls(section, cards, render) {
   syncControls();
 
   return {
-    initialize() {
+    preload() {
       if (!revision) show(reducedMotion.matches ? cards.length : 0, false);
+    },
+    initialize() {
+      if (autoplayed) return;
+      autoplayed = true;
+      if (reducedMotion.matches || step > 0) return;
+      playing = true;
+      syncControls();
+      timer = setTimeout(() => show(step + 1), stepDuration * .6);
     },
     pause() {
       if (playing) stop();
@@ -156,6 +184,7 @@ export function chapterControls(section, cards, render) {
       requestAnimationFrame(() => {
         if (hash === location.hash && ticket === revision) heading.focus({ preventScroll: true });
       });
+      section.scrollIntoView({ block: 'start' });
     },
   };
 }

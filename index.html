@@ -7,28 +7,34 @@
 <meta property="og:title" content="Mirla Irias · Why should you hire me?">
 <meta property="og:image" content="https://mianiela22.github.io/mirla-s-portafolio/images/roc.png">
 <title>Mirla Irias · Why should you hire me?</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/query.css">
 <script type="module" src="js/main.js"></script>
 </head>
-<body>
+<body data-tab="data-science">
 <a class="skip" href="#main">Skip to content</a>
-<header class="header"><div class="shell header-content"><a class="wordmark" href="#main">Mirla Irias</a>
+<header class="header"><div class="shell header-content"><a class="wordmark" href="#main"><span class="wordmark-mark" aria-hidden="true">MI</span><span>Mirla Irias</span></a>
 <div class="discipline-tabs" hidden><button type="button" id="tab-data-science" data-discipline-tab="data-science" aria-controls="panel-data-science">Data Science</button><button type="button" id="tab-ai" data-discipline-tab="ai" aria-controls="panel-ai">AI</button><button type="button" id="tab-mathematics" data-discipline-tab="mathematics" aria-controls="panel-mathematics">Mathematics</button></div>
-<nav aria-label="Main navigation"><a href="#claims">Contents</a><a href="#contact">Contact</a></nav></div></header>
+<nav aria-label="Main navigation"><a href="#claims">Contents</a><a href="#contact">Contact</a></nav></div>
+<div class="reading-progress" aria-hidden="true"><span></span></div></header>
 
 <main id="main" class="shell">
-<section class="opening book-cover" aria-labelledby="page-title">
+<section class="opening" aria-labelledby="page-title">
+<div class="opening-text">
+<p class="opening-kicker" data-discipline-opening="data-science">Portfolio · Data Science</p>
+<p class="opening-kicker" data-discipline-opening="ai" hidden>Portfolio · Artificial Intelligence</p>
+<p class="opening-kicker" data-discipline-opening="mathematics" hidden>Portfolio · Mathematics</p>
 <h1 id="page-title" data-discipline-opening="data-science">Why should<br> you hire me?</h1>
 <h1 id="opening-ai-title" data-discipline-opening="ai" hidden>AI</h1><h1 id="opening-mathematics-title" data-discipline-opening="mathematics" hidden>Mathematics</h1>
 <div class="opening-copy" data-discipline-opening="data-science">
-<p class="identity">Mirla Irias · M.S. in Data Science, Rice University · B.S. in Mathematics and B.S. in Data Science and AI, University of Miami · from Honduras · looking for a summer 2027 data science internship.</p>
 <p class="promise">See how I prepare data, evaluate models, and communicate the results.</p>
-<a class="button book-start" href="#claim-1">Read chapter one <span aria-hidden="true">→</span></a></div>
-<div class="opening-copy" data-discipline-opening="ai" hidden><p class="promise">See how I evaluate models, search for better answers, and work with language.</p><a class="button book-start" href="#ai/ch1">Read chapter one <span aria-hidden="true">→</span></a></div><div class="opening-copy" data-discipline-opening="mathematics" hidden><p class="promise">The math behind the models. Six chapters, each one a wrong answer made right.</p><a class="button book-start" href="#math/ch1">Read chapter one <span aria-hidden="true">→</span></a></div>
+<p class="identity">Mirla Irias · M.S. in Data Science, Rice University · B.S. in Mathematics and B.S. in Data Science and AI, University of Miami · from Honduras · looking for a summer 2027 data science internship.</p>
+<div class="opening-actions"><a class="button button-primary" href="#claim-1">Start chapter one <span aria-hidden="true">→</span></a><div class="actions"><a class="button" href="mailto:mirla.irias@gmail.com">Email <span aria-hidden="true">↗</span></a><a class="button" href="https://www.linkedin.com/in/mirla-irias-carbajal-917168295/">LinkedIn <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/mianiela22">GitHub <span aria-hidden="true">↗</span></a></div></div></div>
+<div class="opening-copy" data-discipline-opening="ai" hidden><p class="promise">See how I evaluate models, search for better answers, and work with language.</p><div class="opening-actions"><a class="button button-primary" href="#ai/ch1">Start chapter one <span aria-hidden="true">→</span></a></div></div><div class="opening-copy" data-discipline-opening="mathematics" hidden><p class="promise">The math behind the models. Six chapters, each one a wrong answer made right.</p><div class="opening-actions"><a class="button button-primary" href="#math/ch1">Start chapter one <span aria-hidden="true">→</span></a></div></div>
+</div>
 <figure class="opening-result">
 <div class="result-heading" data-discipline-opening="data-science"><strong>89%</strong><span>First-semester recall</span></div>
 <p class="opening-art-title" data-discipline-opening="ai" hidden>The pattern in the points</p>
@@ -46,24 +52,29 @@
 <a href="#claim-3/1" data-discipline-opening="data-science">See how I measured it <span aria-hidden="true">↗</span></a>
 <a href="#ai/ch1/2" data-discipline-opening="ai" hidden>See how I tuned the model <span aria-hidden="true">↗</span></a>
 <a href="#math/ch2/2" data-discipline-opening="mathematics" hidden>Explore the Central Limit Theorem <span aria-hidden="true">↗</span></a></figure>
-<div class="book-cover-links">
-<details class="index" id="claims"><summary>Contents</summary>
-<ol aria-label="Chapters"><li data-discipline="data-science"><a href="#claim-1"><span class="contents-number">1</span>I can turn messy data into something you can analyze.</a></li><li data-discipline="data-science"><a href="#claim-2"><span class="contents-number">2</span>I can make a chart people read correctly.</a></li><li data-discipline="data-science"><a href="#claim-3"><span class="contents-number">3</span>I can tell when results are too good to be true.</a></li><li data-discipline="data-science"><a href="#claim-4"><span class="contents-number">4</span>I can explain why a model made its decision.</a></li><li data-discipline="data-science"><a href="#claim-5"><span class="contents-number">5</span>I can find structure in a pile of text.</a></li><li data-discipline="data-science"><a href="#claim-6"><span class="contents-number">6</span>I can get answers out of a database.</a></li><li data-discipline="data-science"><a href="#claim-7"><span class="contents-number">7</span>I can explain all of this to people who aren&#x27;t data scientists.</a></li><li data-discipline="ai"><a href="#ai/ch1"><span class="contents-number">1</span>I can build a model that learns the pattern, not the noise.</a></li><li data-discipline="ai"><a href="#ai/ch3"><span class="contents-number">2</span>I can find the best path, not just a path.</a></li><li data-discipline="ai"><a href="#ai/ch4"><span class="contents-number">3</span>I can turn text into structure a machine can use.</a></li><li data-discipline="ai"><a href="#ai/ch5"><span class="contents-number">4</span>I can use large language models responsibly.</a></li><li data-discipline="mathematics"><a href="#math/ch1"><span class="contents-number">1</span>I can turn uncertainty into numbers.</a></li><li data-discipline="mathematics"><a href="#math/ch2"><span class="contents-number">2</span>I know why averages behave, and when they don&#x27;t.</a></li><li data-discipline="mathematics"><a href="#math/ch3"><span class="contents-number">3</span>I can estimate a parameter and say how sure I am.</a></li><li data-discipline="mathematics"><a href="#math/ch4"><span class="contents-number">4</span>I can update what I believe when new data arrives.</a></li><li data-discipline="mathematics"><a href="#math/ch5"><span class="contents-number">5</span>I can make the math inside a model work.</a></li><li data-discipline="mathematics"><a href="#math/ch6"><span class="contents-number">6</span>I can prove why it works, not just check that it does.</a></li></ol><a class="index-footer" href="#evidence" data-evidence-link>Evidence &amp; contact <span aria-hidden="true">↘</span></a></details>
-<details class="best-work" id="best-work" data-discipline-opening="data-science"><summary>Selected work</summary><div><article><h3>Catch dropout risk early</h3><p class="best-work-result">89% · 253 of 284 in the held-out test set</p><p class="best-work-links"><a href="#claim-3/1">Open <span aria-hidden="true">↗</span></a></p></article><article><h3>Compare search algorithms</h3><p class="best-work-result">418 km · optimal route from Arad to Bucharest</p><p class="best-work-links"><a href="#ai/ch3/4">Open <span aria-hidden="true">↗</span></a></p></article><article><h3>Find signals in a text corpus</h3><p>I used TF-IDF to show which words carry more weight across the Old and New Testaments.</p><p class="best-work-links"><a href="#ai/ch4/1">Open <span aria-hidden="true">↗</span></a></p></article></div></details><p class="book-scroll-cue">Scroll to turn the page <span aria-hidden="true">↓</span></p></div>
 </section>
+<nav class="contents" id="claims" aria-labelledby="contents-title">
+<div class="contents-heading"><h2 id="contents-title">Contents</h2><p>Each chapter is one claim. Fix the problems in its chart to see the proof, then move to the next chapter.</p></div>
+<ol class="contents-list"><li data-discipline="data-science"><a href="#claim-1"><span class="contents-number">01</span><span class="contents-title">I can turn messy data into something you can analyze.</span><span class="contents-meta"><span>Data preparation</span><span class="contents-fixes">2 fixes</span></span></a></li><li data-discipline="data-science"><a href="#claim-2"><span class="contents-number">02</span><span class="contents-title">I can make a chart people read correctly.</span><span class="contents-meta"><span>Data visualization</span><span class="contents-fixes">4 fixes</span></span></a></li><li data-discipline="data-science"><a href="#claim-3"><span class="contents-number">03</span><span class="contents-title">I can tell when results are too good to be true.</span><span class="contents-meta"><span>Statistics and model evaluation</span><span class="contents-fixes">3 fixes</span></span></a></li><li data-discipline="data-science"><a href="#claim-4"><span class="contents-number">04</span><span class="contents-title">I can explain why a model made its decision.</span><span class="contents-meta"><span>Machine learning and interpretability</span><span class="contents-fixes">3 fixes</span></span></a></li><li data-discipline="data-science"><a href="#claim-5"><span class="contents-number">05</span><span class="contents-title">I can find structure in a pile of text.</span><span class="contents-meta"><span>Natural language processing</span><span class="contents-fixes">4 fixes</span></span></a></li><li data-discipline="data-science"><a href="#claim-6"><span class="contents-number">06</span><span class="contents-title">I can get answers out of a database.</span><span class="contents-meta"><span>SQL and relational data</span><span class="contents-fixes">3 fixes</span></span></a></li><li data-discipline="data-science"><a href="#claim-7"><span class="contents-number">07</span><span class="contents-title">I can explain all of this to people who aren&#x27;t data scientists.</span><span class="contents-meta"><span>Communication and teaching</span><span class="contents-fixes">3 fixes</span></span></a></li><li data-discipline="ai"><a href="#ai/ch1"><span class="contents-number">01</span><span class="contents-title">I can build a model that learns the pattern, not the noise.</span><span class="contents-meta"><span>Validation and ensembles</span><span class="contents-fixes">4 fixes</span></span></a></li><li data-discipline="ai"><a href="#ai/ch3"><span class="contents-number">02</span><span class="contents-title">I can find the best path, not just a path.</span><span class="contents-meta"><span>Graph search</span><span class="contents-fixes">4 fixes</span></span></a></li><li data-discipline="ai"><a href="#ai/ch4"><span class="contents-number">03</span><span class="contents-title">I can turn text into structure a machine can use.</span><span class="contents-meta"><span>Language and graphs</span><span class="contents-fixes">4 fixes</span></span></a></li><li data-discipline="ai"><a href="#ai/ch5"><span class="contents-number">04</span><span class="contents-title">I can use large language models responsibly.</span><span class="contents-meta"><span>LLM design and evaluation</span><span class="contents-fixes">4 fixes</span></span></a></li><li data-discipline="mathematics"><a href="#math/ch1"><span class="contents-number">01</span><span class="contents-title">I can turn uncertainty into numbers.</span><span class="contents-meta"><span>Probability</span><span class="contents-fixes">4 fixes</span></span></a></li><li data-discipline="mathematics"><a href="#math/ch2"><span class="contents-number">02</span><span class="contents-title">I know why averages behave, and when they don&#x27;t.</span><span class="contents-meta"><span>Sampling and uncertainty</span><span class="contents-fixes">4 fixes</span></span></a></li><li data-discipline="mathematics"><a href="#math/ch3"><span class="contents-number">03</span><span class="contents-title">I can estimate a parameter and say how sure I am.</span><span class="contents-meta"><span>Likelihood and regression</span><span class="contents-fixes">5 fixes</span></span></a></li><li data-discipline="mathematics"><a href="#math/ch4"><span class="contents-number">04</span><span class="contents-title">I can update what I believe when new data arrives.</span><span class="contents-meta"><span>Bayesian updating</span><span class="contents-fixes">3 fixes</span></span></a></li><li data-discipline="mathematics"><a href="#math/ch5"><span class="contents-number">05</span><span class="contents-title">I can make the math inside a model work.</span><span class="contents-meta"><span>Linear algebra and optimization</span><span class="contents-fixes">4 fixes</span></span></a></li><li data-discipline="mathematics"><a href="#math/ch6"><span class="contents-number">06</span><span class="contents-title">I can prove why it works, not just check that it does.</span><span class="contents-meta"><span>Proof and complexity</span><span class="contents-fixes">3 fixes</span></span></a></li></ol>
+<a class="contents-footer" href="#evidence" data-evidence-link>Evidence &amp; contact <span aria-hidden="true">↓</span></a>
+</nav>
 <div id="panel-data-science" data-discipline-panel="data-science"><section class="chapter" id="claim-1" data-local-chapter="1" aria-labelledby="claim-title-1">
 <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 1 of 7</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">01<span> / 07</span></span><span class="chapter-area">Data preparation</span></p>
 <h2 id="claim-title-1">I can turn messy data into something you can analyze.</h2>
-<p class="book-intro">A student record can have an unknown outcome, and its columns can measure very different things.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">A student record can have an unknown outcome, and its columns can measure very different things.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">For the analyst, the model now learns from known outcomes, and the numeric features use comparable scales.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="claim-title-1-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="claim-title-1-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Defining the target</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Feature scaling</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">For the analyst, the model now learns from known outcomes, and the numeric features use comparable scales.</p>
 <ul><li><a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/README.md#dataset" target="_blank" rel="noopener noreferrer" data-evidence-url>Student Dropout Prediction <span aria-hidden="true">↗</span></a><p>Defining the target</p></li></ul>
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>A student record can have an unknown outcome, and its columns can measure very different things.</figcaption></figure>
 </div>
 </div>
@@ -76,22 +87,25 @@
 <p class="understanding">I understand features on different scales distort regularized models, so I standardize them.</p>
 <p><strong>What's wrong?</strong> Admission grades and course counts use different scales.</p><p class="step-fix"><strong>The fix.</strong> <span>Center and scale the numeric columns so their units are comparable in the model.</span></p>
 <p class="proof"><a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/notebooks/02_modeling.ipynb#1-data-preparation" target="_blank" rel="noopener noreferrer" data-evidence-url>Student Dropout Prediction <span aria-hidden="true">↗</span></a></p></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#main"><span aria-hidden="true">←</span> Cover</a>
-<a href="#claims">Contents</a>
-<a href="#claim-2">Next chapter <span aria-hidden="true">→</span></a></nav></section><section class="chapter" id="claim-2" data-local-chapter="2" aria-labelledby="claim-title-2">
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#claim-2"><span class="chapter-next-label">Chapter 02</span><span class="chapter-next-title">I can make a chart people read correctly.</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="chapter" id="claim-2" data-local-chapter="2" aria-labelledby="claim-title-2">
 <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 2 of 7</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">02<span> / 07</span></span><span class="chapter-area">Data visualization</span></p>
 <h2 id="claim-title-2">I can make a chart people read correctly.</h2>
-<p class="book-intro">The data is real. The clutter is intentional.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">The data is real. The clutter is intentional.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">A reader can see where students cluster and compare outcomes without decoding program colors.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="claim-title-2-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="claim-title-2-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Color that encodes meaning</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Overplotting</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Labels and units</span></button></li><li><button type="button" class="step-item" data-goto="4"><span class="step-status" aria-hidden="true">4</span><span class="step-name">Removing chart clutter</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">A reader can see where students cluster and compare outcomes without decoding program colors.</p>
 <ul><li><a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/figures/01_target_distribution.png" target="_blank" rel="noopener noreferrer" data-evidence-url>Student Dropout Prediction <span aria-hidden="true">↗</span></a><p>Color that encodes meaning</p></li><li><a href="https://github.com/mianiela22/bible-nlp-analysis/blob/main/website/src/tabs/WordFrequencyTab.jsx" target="_blank" rel="noopener noreferrer" data-evidence-url>Bible NLP Analysis <span aria-hidden="true">↗</span></a><p>Labels and units</p></li><li><a href="https://github.com/mianiela22/Data_Science_For_Everyone/blob/survivor-data-module/assets/js/ch01-a.js#L7-L20" target="_blank" rel="noopener noreferrer" data-evidence-url>Data Science Through Survivor <span aria-hidden="true">↗</span></a><p>Removing chart clutter</p></li></ul>
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>The data is real. The clutter is intentional.</figcaption></figure>
 </div>
 </div>
@@ -112,22 +126,25 @@
 <p class="understanding">I understand decoration competes with data, so I remove anything that doesn&#x27;t inform.</p>
 <p><strong>What's wrong?</strong> A heavy grid and shadow pull attention away from the points.</p><p class="step-fix"><strong>The fix.</strong> <span>Retain a light grid for reading values.</span></p>
 <p class="proof"><a href="https://github.com/mianiela22/Data_Science_For_Everyone/blob/survivor-data-module/assets/js/ch01-a.js#L7-L20" target="_blank" rel="noopener noreferrer" data-evidence-url>Data Science Through Survivor <span aria-hidden="true">↗</span></a></p></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#claim-1"><span aria-hidden="true">←</span> Previous chapter</a>
-<a href="#claims">Contents</a>
-<a href="#claim-3">Next chapter <span aria-hidden="true">→</span></a></nav></section><section class="chapter" id="claim-3" data-local-chapter="3" aria-labelledby="claim-title-3">
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#claim-3"><span class="chapter-next-label">Chapter 03</span><span class="chapter-next-title">I can tell when results are too good to be true.</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="chapter" id="claim-3" data-local-chapter="3" aria-labelledby="claim-title-3">
 <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 3 of 7</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">03<span> / 07</span></span><span class="chapter-area">Statistics and model evaluation</span></p>
 <h2 id="claim-title-3">I can tell when results are too good to be true.</h2>
-<p class="book-intro">An accuracy score doesn&#x27;t tell us what the model missed or when it can help.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">An accuracy score doesn&#x27;t tell us what the model missed or when it can help.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">An advisor can see how many at-risk students the model catches after the first semester, while there is still time to reach out.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="claim-title-3-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="claim-title-3-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Class imbalance and the right metrics</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Data leakage and timing</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Cross-validation and model comparison</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">An advisor can see how many at-risk students the model catches after the first semester, while there is still time to reach out.</p>
 <ul><li><a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/README.md#model-comparison-full-feature-set" target="_blank" rel="noopener noreferrer" data-evidence-url>Student Dropout Prediction <span aria-hidden="true">↗</span></a><p>Class imbalance and the right metrics</p></li></ul><p class="chapter-references"><a href="https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success" data-evidence-url>UCI student dropout dataset</a><a href="tools/build_stages.py">Reproduction code</a><a href="#verify" data-metric="After semester 1 recall">Verify in SQL</a></p>
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>An accuracy score doesn&#x27;t tell us what the model missed or when it can help.</figcaption></figure>
 </div>
 </div>
@@ -144,22 +161,25 @@
 <p class="understanding">I understand one train-test split can mislead, so I compare models with cross-validation.</p>
 <p><strong>What's wrong?</strong> One split can make a single model look unusually strong.</p><p class="step-fix"><strong>The fix.</strong> <span>Compare mean F1 for logistic regression, random forest and XGBoost across the same stratified folds.</span></p>
 <p class="proof"><a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/notebooks/02_modeling.ipynb#2-model-training--cross-validation" target="_blank" rel="noopener noreferrer" data-evidence-url>Student Dropout Prediction <span aria-hidden="true">↗</span></a></p></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#claim-2"><span aria-hidden="true">←</span> Previous chapter</a>
-<a href="#claims">Contents</a>
-<a href="#claim-4">Next chapter <span aria-hidden="true">→</span></a></nav></section><section class="chapter" id="claim-4" data-local-chapter="4" aria-labelledby="claim-title-4">
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#claim-4"><span class="chapter-next-label">Chapter 04</span><span class="chapter-next-title">I can explain why a model made its decision.</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="chapter" id="claim-4" data-local-chapter="4" aria-labelledby="claim-title-4">
 <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 4 of 7</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">04<span> / 07</span></span><span class="chapter-area">Machine learning and interpretability</span></p>
 <h2 id="claim-title-4">I can explain why a model made its decision.</h2>
-<p class="book-intro">A risk score gives a prediction. An advisor also needs to know which inputs drove it.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">A risk score gives a prediction. An advisor also needs to know which inputs drove it.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">An advisor can inspect what pushed an individual score higher and see how its timing affects the decision.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="claim-title-4-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="claim-title-4-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Explaining one prediction</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">SHAP values</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Accuracy vs. actionability</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">An advisor can inspect what pushed an individual score higher and see how its timing affects the decision.</p>
 <ul><li><a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/app.py#L126-L145" target="_blank" rel="noopener noreferrer" data-evidence-url>Student Dropout Prediction <span aria-hidden="true">↗</span></a><p>Explaining one prediction</p></li></ul>
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>A risk score gives a prediction. An advisor also needs to know which inputs drove it.</figcaption></figure>
 </div>
 </div>
@@ -176,22 +196,25 @@
 <p class="understanding">I understand the most accurate model isn&#x27;t always the most useful, so I choose for the decision.</p>
 <p><strong>What's wrong?</strong> The later score arrives with less time to intervene.</p><p class="step-fix"><strong>The fix.</strong> <span>Switch between semester-one and full models for the same test-set student.</span></p>
 <p class="proof"><a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/README.md#when-can-we-actually-intervene" target="_blank" rel="noopener noreferrer" data-evidence-url>Student Dropout Prediction <span aria-hidden="true">↗</span></a></p></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#claim-3"><span aria-hidden="true">←</span> Previous chapter</a>
-<a href="#claims">Contents</a>
-<a href="#claim-5">Next chapter <span aria-hidden="true">→</span></a></nav></section><section class="chapter" id="claim-5" data-local-chapter="5" aria-labelledby="claim-title-5">
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#claim-5"><span class="chapter-next-label">Chapter 05</span><span class="chapter-next-title">I can find structure in a pile of text.</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="chapter" id="claim-5" data-local-chapter="5" aria-labelledby="claim-title-5">
 <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 5 of 7</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">05<span> / 07</span></span><span class="chapter-area">Natural language processing</span></p>
 <h2 id="claim-title-5">I can find structure in a pile of text.</h2>
-<p class="book-intro">A plain-text file contains a license, headings, punctuation and verses. Those pieces need to be separated before analysis.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">A plain-text file contains a license, headings, punctuation and verses. Those pieces need to be separated before analysis.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">A reader can check which books drive a word pattern and explore how topics and sentiment vary across the collection.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="claim-title-5-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="claim-title-5-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Parsing raw text</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Tokenization and stop words</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Topic modeling (LDA)</span></button></li><li><button type="button" class="step-item" data-goto="4"><span class="step-status" aria-hidden="true">4</span><span class="step-name">Sentiment analysis</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">A reader can check which books drive a word pattern and explore how topics and sentiment vary across the collection.</p>
 <ul><li><a href="https://github.com/mianiela22/bible-nlp-analysis/blob/main/scripts/step1_parse_bible.py" target="_blank" rel="noopener noreferrer" data-evidence-url>Bible NLP Analysis <span aria-hidden="true">↗</span></a><p>Parsing raw text</p></li></ul>
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>A plain-text file contains a license, headings, punctuation and verses. Those pieces need to be separated before analysis.</figcaption></figure>
 </div>
 </div>
@@ -212,22 +235,25 @@
 <p class="understanding">I understand lexicon-based sentiment, so I can measure tone across a corpus.</p>
 <p><strong>What's wrong?</strong> Topic mixtures don&#x27;t capture sentiment.</p><p class="step-fix"><strong>The fix.</strong> <span>Plot the published book-level averages from VADER. The lexicon assigns a score to the text.</span></p>
 <p class="proof"><a href="https://github.com/mianiela22/bible-nlp-analysis/blob/main/scripts/step3_sentiment_analysis.py#L33-L60" target="_blank" rel="noopener noreferrer" data-evidence-url>Bible NLP Analysis <span aria-hidden="true">↗</span></a></p></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#claim-4"><span aria-hidden="true">←</span> Previous chapter</a>
-<a href="#claims">Contents</a>
-<a href="#claim-6">Next chapter <span aria-hidden="true">→</span></a></nav></section><section class="chapter" id="claim-6" data-local-chapter="6" aria-labelledby="claim-title-6">
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#claim-6"><span class="chapter-next-label">Chapter 06</span><span class="chapter-next-title">I can get answers out of a database.</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="chapter" id="claim-6" data-local-chapter="6" aria-labelledby="claim-title-6">
 <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 6 of 7</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">06<span> / 07</span></span><span class="chapter-area">SQL and relational data</span></p>
 <h2 id="claim-title-6">I can get answers out of a database.</h2>
-<p class="book-intro">Survivor castaways and recorded votes live in separate tables.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">Survivor castaways and recorded votes live in separate tables.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">A reviewer can run the same SQL to see how the vote counts were calculated.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="claim-title-6-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="claim-title-6-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Keys and joins</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Aggregation</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Verifiable results</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">A reviewer can run the same SQL to see how the vote counts were calculated.</p>
 <ul><li><a href="https://github.com/mianiela22/Data_Science_For_Everyone/blob/survivor-data-module/data/raw/vote_history.json" target="_blank" rel="noopener noreferrer" data-evidence-url>Data Science Through Survivor <span aria-hidden="true">↗</span></a><p>Keys and joins</p></li><li><a href="https://github.com/mianiela22/mirla-s-portafolio/blob/main/tools/build_stages.py" target="_blank" rel="noopener noreferrer" data-evidence-url>This portfolio <span aria-hidden="true">↗</span></a><p>Aggregation</p></li></ul>
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>Survivor castaways and recorded votes live in separate tables.</figcaption></figure>
 </div>
 </div>
@@ -244,22 +270,25 @@
 <p class="understanding">I understand claims need evidence, so the data behind my claims is queryable.</p>
 <p><strong>What's wrong?</strong> A statistic should have a source you can inspect.</p><p class="step-fix"><strong>The fix.</strong> <span>Run SQL against the published metrics, projects, claims and evidence.</span></p>
 <p class="proof"><a href="https://github.com/mianiela22/mirla-s-portafolio/blob/main/tools/build_stages.py" target="_blank" rel="noopener noreferrer" data-evidence-url>This portfolio <span aria-hidden="true">↗</span></a></p></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#claim-5"><span aria-hidden="true">←</span> Previous chapter</a>
-<a href="#claims">Contents</a>
-<a href="#claim-7">Next chapter <span aria-hidden="true">→</span></a></nav></section><section class="chapter" id="claim-7" data-local-chapter="7" aria-labelledby="claim-title-7">
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#claim-7"><span class="chapter-next-label">Chapter 07</span><span class="chapter-next-title">I can explain all of this to people who aren&#x27;t data scientists.</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="chapter" id="claim-7" data-local-chapter="7" aria-labelledby="claim-title-7">
 <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 7 of 7</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">07<span> / 07</span></span><span class="chapter-area">Communication and teaching</span></p>
 <h2 id="claim-title-7">I can explain all of this to people who aren&#x27;t data scientists.</h2>
-<p class="book-intro">A technically correct result still needs to answer the reader&#x27;s question.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">A technically correct result still needs to answer the reader&#x27;s question.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">An advisor gets a usable takeaway, and learners get a way to try the idea and check their understanding.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="claim-title-7-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="claim-title-7-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Plain-language findings</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Teaching with interactives</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Workshops for researchers</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">An advisor gets a usable takeaway, and learners get a way to try the idea and check their understanding.</p>
 <ul><li><a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/README.md#when-can-we-actually-intervene" target="_blank" rel="noopener noreferrer" data-evidence-url>Student Dropout Prediction <span aria-hidden="true">↗</span></a><p>Plain-language findings</p></li><li><a href="https://github.com/mianiela22/Data_Science_For_Everyone/blob/survivor-data-module/chapters/00-day-one.html#L43-L55" target="_blank" rel="noopener noreferrer" data-evidence-url>Data Science Through Survivor <span aria-hidden="true">↗</span></a><p>Teaching with interactives</p></li><li>Rice AI workshops<p>Workshops for researchers</p></li></ul>
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>A technically correct result still needs to answer the reader&#x27;s question.</figcaption></figure>
 </div>
 </div>
@@ -276,23 +305,26 @@
 <p class="understanding">I understand how to teach technical tools to experts in other fields.</p>
 <p><strong>What's wrong?</strong> Researchers arrive with different goals and levels of familiarity with AI.</p><p class="step-fix"><strong>The fix.</strong> <span>Teach the practical decisions behind running models locally and evaluating AI&#x27;s environmental impact.</span></p>
 <p class="proof">Rice AI workshops</p></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#claim-6"><span aria-hidden="true">←</span> Previous chapter</a>
-<a href="#claims">Contents</a>
-<a href="#evidence">Evidence <span aria-hidden="true">→</span></a></nav></section></div><div id="panel-ai" data-discipline-panel="ai"><section class="chapter" id="ai/ch1" data-local-chapter="1"
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#evidence"><span class="chapter-next-label">Up next</span><span class="chapter-next-title">Where I did the work</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section></div><div id="panel-ai" data-discipline-panel="ai"><section class="chapter" id="ai/ch1" data-local-chapter="1"
         data-stage-folder="ai" aria-labelledby="ai/ch1-title">
         <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 1 of 4</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">01<span> / 04</span></span><span class="chapter-area">Validation and ensembles</span></p>
 <h2 id="ai/ch1-title">I can build a model that learns the pattern, not the noise.</h2>
-<p class="book-intro">A flexible classifier can trace the training points and still miss the pattern.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">A flexible classifier can trace the training points and still miss the pattern.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">Use validation to choose the model. Keep the test set for the final comparison.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="ai/ch1-title-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="ai/ch1-title-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Overfitting and train/test splits</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Choosing hyperparameters with validation</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Bagging and random forests</span></button></li><li><button type="button" class="step-item" data-goto="4"><span class="step-status" aria-hidden="true">4</span><span class="step-name">Boosting</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">Use validation to choose the model. Keep the test set for the final comparison.</p>
 
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>A flexible classifier can trace the training points and still miss the pattern.</figcaption></figure>
 </div>
 </div>
@@ -313,23 +345,26 @@
             <p class="understanding">I understand boosting, so I can focus a model on what it gets wrong.</p>
             <p><strong>What's wrong?</strong> Some cases remain difficult for the first weak learner.</p><p class="step-fix"><strong>The fix.</strong> <span>Advance the round selector and watch which examples remain misclassified.</span></p>
             <div class="proof-lines"><p class="proof"><span class="proof-badge proof-project">Project</span> <a href="https://github.com/mianiela22/student-dropout-prediction/blob/main/README.md#model-comparison-full-feature-set" target="_blank" rel="noopener noreferrer" data-evidence-url>Student Dropout Prediction <span aria-hidden="true">↗</span></a></p><p class="proof"><span class="proof-badge proof-course">Course</span> CSC 546 · Intro to Machine Learning · University of Miami · Spring 2025</p><p class="proof"><span class="proof-badge proof-demo">Demo</span> <a href="tools/build_ai_stages.py">Built for this page</a></p></div></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#main"><span aria-hidden="true">←</span> Cover</a>
-<a href="#claims">Contents</a>
-<a href="#ai/ch3">Next chapter <span aria-hidden="true">→</span></a></nav></section><section class="chapter" id="ai/ch3" data-local-chapter="3"
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#ai/ch3"><span class="chapter-next-label">Chapter 02</span><span class="chapter-next-title">I can find the best path, not just a path.</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="chapter" id="ai/ch3" data-local-chapter="3"
         data-stage-folder="ai" aria-labelledby="ai/ch3-title">
         <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 2 of 4</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">02<span> / 04</span></span><span class="chapter-area">Graph search</span></p>
 <h2 id="ai/ch3-title">I can find the best path, not just a path.</h2>
-<p class="book-intro">Travel from Arad to Bucharest. The algorithm decides which city to examine next.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">Travel from Arad to Bucharest. The algorithm decides which city to examine next.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">Pick a search strategy that matches the cost you actually care about.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="ai/ch3-title-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="ai/ch3-title-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Breadth-first search</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Uniform-cost search</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Heuristics</span></button></li><li><button type="button" class="step-item" data-goto="4"><span class="step-status" aria-hidden="true">4</span><span class="step-name">A* with an admissible heuristic</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">Pick a search strategy that matches the cost you actually care about.</p>
 <p class="chapter-references"><a href="tools/build_ai_stages.py">Reproduction code</a></p>
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>Travel from Arad to Bucharest. The algorithm decides which city to examine next.</figcaption></figure>
 </div>
 </div>
@@ -350,23 +385,26 @@
             <p class="understanding">I understand A*, so I can get the optimal path while expanding fewer nodes.</p>
             <p><strong>What's wrong?</strong> Accumulated cost alone ignores useful information about the goal.</p><p class="step-fix"><strong>The fix.</strong> <span>Combine accumulated distance and a lower-bound distance estimate.</span></p>
             <div class="proof-lines"><p class="proof"><span class="proof-badge proof-course">Course</span> CSC 345 · Intro AI · University of Miami · Spring 2026</p><p class="proof"><span class="proof-badge proof-demo">Demo</span> <a href="tools/build_ai_stages.py">Built for this page</a></p></div><p class="also-in">Also in <a href="#math/ch6/3">Mathematics, chapter 6 <span aria-hidden="true">↗</span></a></p></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#ai/ch1"><span aria-hidden="true">←</span> Previous chapter</a>
-<a href="#claims">Contents</a>
-<a href="#ai/ch4">Next chapter <span aria-hidden="true">→</span></a></nav></section><section class="chapter" id="ai/ch4" data-local-chapter="4"
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#ai/ch4"><span class="chapter-next-label">Chapter 03</span><span class="chapter-next-title">I can turn text into structure a machine can use.</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="chapter" id="ai/ch4" data-local-chapter="4"
         data-stage-folder="ai" aria-labelledby="ai/ch4-title">
         <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 3 of 4</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">03<span> / 04</span></span><span class="chapter-area">Language and graphs</span></p>
 <h2 id="ai/ch4-title">I can turn text into structure a machine can use.</h2>
-<p class="book-intro">Start with a short King James Bible excerpt, then move from words to connections.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">Start with a short King James Bible excerpt, then move from words to connections.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">Frequency tells one story. Context, entities and their connections answer different questions.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="ai/ch4-title-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="ai/ch4-title-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">TF-IDF</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Part-of-speech tags and named entities</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Knowledge graphs</span></button></li><li><button type="button" class="step-item" data-goto="4"><span class="step-status" aria-hidden="true">4</span><span class="step-name">Shortest paths on graphs</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">Frequency tells one story. Context, entities and their connections answer different questions.</p>
 <p class="chapter-references"><a href="tools/build_ai_stages.py">Reproduction code</a></p>
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>Start with a short King James Bible excerpt, then move from words to connections.</figcaption></figure>
 </div>
 </div>
@@ -387,23 +425,26 @@
             <p class="understanding">I understand Dijkstra’s algorithm, so I can measure how closely two figures are linked.</p>
             <p><strong>What's wrong?</strong> A graph without a path query can be hard to interpret.</p><p class="step-fix"><strong>The fix.</strong> <span>Pick two entities to find their shortest co-occurrence path.</span></p>
             <div class="proof-lines"><p class="proof"><span class="proof-badge proof-course">Course</span> CSC 345 · Intro AI · University of Miami · Spring 2026</p><p class="proof"><span class="proof-badge proof-demo">Demo</span> <a href="tools/build_ai_stages.py">Built for this page</a></p></div><p class="also-in">Also in <a href="#ai/ch3/2">AI, chapter 3 <span aria-hidden="true">↗</span></a></p></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#ai/ch3"><span aria-hidden="true">←</span> Previous chapter</a>
-<a href="#claims">Contents</a>
-<a href="#ai/ch5">Next chapter <span aria-hidden="true">→</span></a></nav></section><section class="chapter" id="ai/ch5" data-local-chapter="5"
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#ai/ch5"><span class="chapter-next-label">Chapter 04</span><span class="chapter-next-title">I can use large language models responsibly.</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="chapter" id="ai/ch5" data-local-chapter="5"
         data-stage-folder="ai" aria-labelledby="ai/ch5-title">
         <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 4 of 4</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">04<span> / 04</span></span><span class="chapter-area">LLM design and evaluation</span></p>
 <h2 id="ai/ch5-title">I can use large language models responsibly.</h2>
-<p class="book-intro">Walk through an illustrative application-support answer, from a generic reply to a smaller, verifiable workflow.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">Walk through an illustrative application-support answer, from a generic reply to a smaller, verifiable workflow.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">Evaluate accuracy, privacy and cost for the intended task before deploying an assistant.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="ai/ch5-title-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="ai/ch5-title-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Prompt design with measured feedback</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Retrieval-augmented generation</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Local and open-weight models</span></button></li><li><button type="button" class="step-item" data-goto="4"><span class="step-status" aria-hidden="true">4</span><span class="step-name">Efficient prompting</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">Evaluate accuracy, privacy and cost for the intended task before deploying an assistant.</p>
 
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>Walk through an illustrative application-support answer, from a generic reply to a smaller, verifiable workflow.</figcaption></figure>
 </div>
 </div>
@@ -424,28 +465,31 @@
             <p class="understanding">I understand AI has an energy cost, so I choose the smallest tool that works.</p>
             <p><strong>What's wrong?</strong> Long inputs and large models can be wasteful for simple tasks.</p><p class="step-fix"><strong>The fix.</strong> <span>Limit the context and output, then measure quality and cost on the actual workload.</span></p>
             <div class="proof-lines"><p class="proof"><span class="proof-badge proof-demo">Demo</span> <a href="tools/build_ai_stages.py">Built for this page</a></p></div></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#ai/ch4"><span aria-hidden="true">←</span> Previous chapter</a>
-<a href="#claims">Contents</a>
-<a href="#ai-evidence">Evidence <span aria-hidden="true">→</span></a></nav></section><section class="closing" aria-labelledby="ai-evidence-title" id="ai-evidence">
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#ai-evidence"><span class="chapter-next-label">Up next</span><span class="chapter-next-title">Where I did the work</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="closing" aria-labelledby="ai-evidence-title" id="ai-evidence">
     <p class="kicker">The evidence</p><h2 id="ai-evidence-title">AI evidence</h2>
-    <details class="book-extra"><summary>Evidence matrix</summary>
+    <details class="closing-details"><summary>Evidence matrix</summary>
     <div class="matrix-wrap" tabindex="0" role="region" aria-label="AI evidence matrix"><table class="evidence-table">
     <thead><tr><th scope="col">Claim</th><th scope="col">Project</th><th scope="col">Course</th><th scope="col">Demo</th></tr></thead><tbody><tr><th scope="row"><a href="#ai/ch1">I can build a model that learns the pattern, not the noise.</a></th><td><a href="#ai/ch1/1">View step</a></td><td><a href="#ai/ch1/1">View step</a></td><td><a href="#ai/ch1/1">View step</a></td></tr><tr><th scope="row"><a href="#ai/ch3">I can find the best path, not just a path.</a></th><td></td><td><a href="#ai/ch3/1">View step</a></td><td><a href="#ai/ch3/1">View step</a></td></tr><tr><th scope="row"><a href="#ai/ch4">I can turn text into structure a machine can use.</a></th><td><a href="#ai/ch4/1">View step</a></td><td><a href="#ai/ch4/2">View step</a></td><td><a href="#ai/ch4/1">View step</a></td></tr><tr><th scope="row"><a href="#ai/ch5">I can use large language models responsibly.</a></th><td></td><td></td><td><a href="#ai/ch5/1">View step</a></td></tr></tbody></table></div></details>
-    <div class="actions"><a class="button contact-primary" href="mailto:mirla.irias@gmail.com">Email <span aria-hidden="true">↗</span></a><a class="button" href="https://www.linkedin.com/in/mirla-irias-carbajal-917168295/">LinkedIn <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/mianiela22">GitHub <span aria-hidden="true">↗</span></a></div></section></div><div id="panel-mathematics" data-discipline-panel="mathematics"><section class="chapter" id="math/ch1" data-local-chapter="1"
+    <div class="actions"><a class="button button-primary" href="mailto:mirla.irias@gmail.com">Email <span aria-hidden="true">↗</span></a><a class="button" href="https://www.linkedin.com/in/mirla-irias-carbajal-917168295/">LinkedIn <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/mianiela22">GitHub <span aria-hidden="true">↗</span></a></div></section></div><div id="panel-mathematics" data-discipline-panel="mathematics"><section class="chapter" id="math/ch1" data-local-chapter="1"
         data-stage-folder="math" aria-labelledby="math/ch1-title">
         <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 1 of 6</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">01<span> / 06</span></span><span class="chapter-area">Probability</span></p>
 <h2 id="math/ch1-title">I can turn uncertainty into numbers.</h2>
-<p class="book-intro">Draw blue and vermillion balls from an urn without replacement.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">Draw blue and vermillion balls from an urn without replacement.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">Use an exact distribution when it is available and simulation to check the result.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="math/ch1-title-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="math/ch1-title-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Probability mass functions</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Expectation and variance</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Transformations</span></button></li><li><button type="button" class="step-item" data-goto="4"><span class="step-status" aria-hidden="true">4</span><span class="step-name">Joint densities and independence</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">Use an exact distribution when it is available and simulation to check the result.</p>
 
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>Draw blue and vermillion balls from an urn without replacement.</figcaption></figure>
 </div>
 </div>
@@ -466,23 +510,26 @@
             <p class="understanding">I understand joint densities, so I can reason about variables together.</p>
             <p><strong>What's wrong?</strong> Two separate marginals don&#x27;t describe dependence.</p><p class="step-fix"><strong>The fix.</strong> <span>Show how a joint density can concentrate along a diagonal.</span></p>
             <div class="proof-lines"><p class="proof"><span class="proof-badge proof-course">Course</span> MTH 310 · Multivariable Calculus · University of Miami</p><p class="proof"><span class="proof-badge proof-demo">Demo</span> <a href="tools/build_math_stages.py">Built for this page</a></p></div></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#main"><span aria-hidden="true">←</span> Cover</a>
-<a href="#claims">Contents</a>
-<a href="#math/ch2">Next chapter <span aria-hidden="true">→</span></a></nav></section><section class="chapter" id="math/ch2" data-local-chapter="2"
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#math/ch2"><span class="chapter-next-label">Chapter 02</span><span class="chapter-next-title">I know why averages behave, and when they don&#x27;t.</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="chapter" id="math/ch2" data-local-chapter="2"
         data-stage-folder="math" aria-labelledby="math/ch2-title">
         <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 2 of 6</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">02<span> / 06</span></span><span class="chapter-area">Sampling and uncertainty</span></p>
 <h2 id="math/ch2-title">I know why averages behave, and when they don&#x27;t.</h2>
-<p class="book-intro">Use a skewed numeric variable from the student dataset and compare repeated samples.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">Use a skewed numeric variable from the student dataset and compare repeated samples.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">Report how an estimate varies across samples, and check the assumptions behind its interval.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="math/ch2-title-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="math/ch2-title-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Sampling distributions</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Central Limit Theorem</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Confidence interval coverage</span></button></li><li><button type="button" class="step-item" data-goto="4"><span class="step-status" aria-hidden="true">4</span><span class="step-name">The bootstrap</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">Report how an estimate varies across samples, and check the assumptions behind its interval.</p>
 
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>Use a skewed numeric variable from the student dataset and compare repeated samples.</figcaption></figure>
 </div>
 </div>
@@ -503,23 +550,26 @@
             <p class="understanding">I understand the bootstrap, so I can measure uncertainty without assuming normality.</p>
             <p><strong>What's wrong?</strong> A normal-based approximation can be questionable for skewed observations.</p><p class="step-fix"><strong>The fix.</strong> <span>Resample from the sample and compute a percentile interval.</span></p>
             <div class="proof-lines"><p class="proof"><span class="proof-badge proof-course">Course</span> CSC 113 · University of Miami · Fall 2024</p><p class="proof"><span class="proof-badge proof-course">Course</span> MTH 525 · Mathematical Statistics · University of Miami · Spring 2026</p><p class="proof"><span class="proof-badge proof-demo">Demo</span> <a href="tools/build_math_stages.py">Built for this page</a></p></div></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#math/ch1"><span aria-hidden="true">←</span> Previous chapter</a>
-<a href="#claims">Contents</a>
-<a href="#math/ch3">Next chapter <span aria-hidden="true">→</span></a></nav></section><section class="chapter" id="math/ch3" data-local-chapter="3"
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#math/ch3"><span class="chapter-next-label">Chapter 03</span><span class="chapter-next-title">I can estimate a parameter and say how sure I am.</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="chapter" id="math/ch3" data-local-chapter="3"
         data-stage-folder="math" aria-labelledby="math/ch3-title">
         <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 3 of 6</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">03<span> / 06</span></span><span class="chapter-area">Likelihood and regression</span></p>
 <h2 id="math/ch3-title">I can estimate a parameter and say how sure I am.</h2>
-<p class="book-intro">Start with a guessed dropout probability, then fit a parameter and examine what the model misses.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">Start with a guessed dropout probability, then fit a parameter and examine what the model misses.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">An estimate is useful when its uncertainty, assumptions and diagnostics are visible.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="math/ch3-title-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="math/ch3-title-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Method of moments</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Likelihood and MLE</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Fisher information</span></button></li><li><button type="button" class="step-item" data-goto="4"><span class="step-status" aria-hidden="true">4</span><span class="step-name">Logistic regression is MLE</span></button></li><li><button type="button" class="step-item" data-goto="5"><span class="step-status" aria-hidden="true">5</span><span class="step-name">Regression diagnostics</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">An estimate is useful when its uncertainty, assumptions and diagnostics are visible.</p>
 
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>Start with a guessed dropout probability, then fit a parameter and examine what the model misses.</figcaption></figure>
 </div>
 </div>
@@ -544,23 +594,26 @@
             <p class="understanding">I understand diagnostics, so I don&#x27;t trust a fit I haven&#x27;t checked.</p>
             <p><strong>What's wrong?</strong> Coefficients can hide an influential observation.</p><p class="step-fix"><strong>The fix.</strong> <span>Plot Pearson residuals and identify the observation with the largest Cook&#x27;s distance.</span></p>
             <div class="proof-lines"><p class="proof"><span class="proof-badge proof-course">Course</span> APY 313 · University of Miami · Spring 2025</p><p class="proof"><span class="proof-badge proof-course">Course</span> MTH 542 · Statistical Analysis · University of Miami · Fall 2025</p><p class="proof"><span class="proof-badge proof-demo">Demo</span> <a href="tools/build_math_stages.py">Built for this page</a></p></div></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#math/ch2"><span aria-hidden="true">←</span> Previous chapter</a>
-<a href="#claims">Contents</a>
-<a href="#math/ch4">Next chapter <span aria-hidden="true">→</span></a></nav></section><section class="chapter" id="math/ch4" data-local-chapter="4"
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#math/ch4"><span class="chapter-next-label">Chapter 04</span><span class="chapter-next-title">I can update what I believe when new data arrives.</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="chapter" id="math/ch4" data-local-chapter="4"
         data-stage-folder="math" aria-labelledby="math/ch4-title">
         <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 4 of 6</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">04<span> / 06</span></span><span class="chapter-area">Bayesian updating</span></p>
 <h2 id="math/ch4-title">I can update what I believe when new data arrives.</h2>
-<p class="book-intro">Compare a small subgroup&#x27;s dropout rate with a prior centered on the overall rate.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">Compare a small subgroup&#x27;s dropout rate with a prior centered on the overall rate.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">State exactly where the prior came from and what each interval can tell you.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="math/ch4-title-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="math/ch4-title-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Priors</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Conjugate updating</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Credible vs. confidence intervals</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">State exactly where the prior came from and what each interval can tell you.</p>
 
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>Compare a small subgroup&#x27;s dropout rate with a prior centered on the overall rate.</figcaption></figure>
 </div>
 </div>
@@ -577,23 +630,26 @@
             <p class="understanding">I understand the difference, so I can say exactly what each interval claims.</p>
             <p><strong>What's wrong?</strong> Intervals with similar endpoints can answer different questions.</p><p class="step-fix"><strong>The fix.</strong> <span>Compare a posterior credible interval with a Wilson confidence interval.</span></p>
             <div class="proof-lines"><p class="proof"><span class="proof-badge proof-course">Course</span> MTH 525 · Mathematical Statistics · University of Miami · Spring 2026</p><p class="proof"><span class="proof-badge proof-demo">Demo</span> <a href="tools/build_math_stages.py">Built for this page</a></p></div><p class="also-in">Also in <a href="#math/ch2/3">Mathematics, chapter 2 <span aria-hidden="true">↗</span></a></p></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#math/ch3"><span aria-hidden="true">←</span> Previous chapter</a>
-<a href="#claims">Contents</a>
-<a href="#math/ch5">Next chapter <span aria-hidden="true">→</span></a></nav></section><section class="chapter" id="math/ch5" data-local-chapter="5"
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#math/ch5"><span class="chapter-next-label">Chapter 05</span><span class="chapter-next-title">I can make the math inside a model work.</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="chapter" id="math/ch5" data-local-chapter="5"
         data-stage-folder="math" aria-labelledby="math/ch5-title">
         <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 5 of 6</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">05<span> / 06</span></span><span class="chapter-area">Linear algebra and optimization</span></p>
 <h2 id="math/ch5-title">I can make the math inside a model work.</h2>
-<p class="book-intro">Start with correlated features, then look at projection, fitted lines and constrained optima.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">Start with correlated features, then look at projection, fitted lines and constrained optima.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">Use geometry to make model behavior and optimization choices easier to explain.</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="math/ch5-title-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="math/ch5-title-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Covariance and eigenvectors</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Least squares as projection</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Gradient descent on a convex loss</span></button></li><li><button type="button" class="step-item" data-goto="4"><span class="step-status" aria-hidden="true">4</span><span class="step-name">Lagrange multipliers</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">Use geometry to make model behavior and optimization choices easier to explain.</p>
 
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>Start with correlated features, then look at projection, fitted lines and constrained optima.</figcaption></figure>
 </div>
 </div>
@@ -614,23 +670,26 @@
             <p class="understanding">I understand Lagrange multipliers, so I can optimize under constraints.</p>
             <p><strong>What's wrong?</strong> The unconstrained minimum can be infeasible.</p><p class="step-fix"><strong>The fix.</strong> <span>Find the point where the feasible line touches a loss contour.</span></p>
             <div class="proof-lines"><p class="proof"><span class="proof-badge proof-course">Course</span> CSC 546 · Intro to Machine Learning · University of Miami · Spring 2025</p><p class="proof"><span class="proof-badge proof-demo">Demo</span> <a href="tools/build_math_stages.py">Built for this page</a></p></div></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#math/ch4"><span aria-hidden="true">←</span> Previous chapter</a>
-<a href="#claims">Contents</a>
-<a href="#math/ch6">Next chapter <span aria-hidden="true">→</span></a></nav></section><section class="chapter" id="math/ch6" data-local-chapter="6"
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#math/ch6"><span class="chapter-next-label">Chapter 06</span><span class="chapter-next-title">I can prove why it works, not just check that it does.</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="chapter" id="math/ch6" data-local-chapter="6"
         data-stage-folder="math" aria-labelledby="math/ch6-title">
         <div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter 6 of 6</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">06<span> / 06</span></span><span class="chapter-area">Proof and complexity</span></p>
 <h2 id="math/ch6-title">I can prove why it works, not just check that it does.</h2>
-<p class="book-intro">Use a triangular-number recurrence as a short example of turning a pattern into a proof.</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">Use a triangular-number recurrence as a short example of turning a pattern into a proof.</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">Also completed: modern algebra (MTH 461) and real analysis (MTH 433).</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="math/ch6-title-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="math/ch6-title-steps"><li><button type="button" class="step-item" data-goto="1"><span class="step-status" aria-hidden="true">1</span><span class="step-name">Proof by induction</span></button></li><li><button type="button" class="step-item" data-goto="2"><span class="step-status" aria-hidden="true">2</span><span class="step-name">Epsilon–delta reasoning</span></button></li><li><button type="button" class="step-item" data-goto="3"><span class="step-status" aria-hidden="true">3</span><span class="step-name">Algorithm analysis</span></button></li></ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">Also completed: modern algebra (MTH 461) and real analysis (MTH 433).</p>
 
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>Use a triangular-number recurrence as a short example of turning a pattern into a proof.</figcaption></figure>
 </div>
 </div>
@@ -647,27 +706,26 @@
             <p class="understanding">I understand Big-O, so I can predict how code scales before running it.</p>
             <p><strong>What's wrong?</strong> Small examples can conceal the difference between linear and logarithmic growth.</p><p class="step-fix"><strong>The fix.</strong> <span>Compare worst-case searches as input size grows.</span></p>
             <div class="proof-lines"><p class="proof"><span class="proof-badge proof-demo">Demo</span> <a href="tools/build_math_stages.py">Built for this page</a></p></div><p class="also-in">Also in <a href="#ai/ch3/4">AI, chapter 3 <span aria-hidden="true">↗</span></a></p></article></div>
-<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="#math/ch5"><span aria-hidden="true">←</span> Previous chapter</a>
-<a href="#claims">Contents</a>
-<a href="#math-evidence">Evidence <span aria-hidden="true">→</span></a></nav></section><section class="closing" aria-labelledby="math-evidence-title" id="math-evidence">
+<nav class="chapter-next" aria-label="Next chapter">
+<a href="#math-evidence"><span class="chapter-next-label">Up next</span><span class="chapter-next-title">Where I did the work</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav></section><section class="closing" aria-labelledby="math-evidence-title" id="math-evidence">
     <p class="kicker">The evidence</p><h2 id="math-evidence-title">Mathematics evidence</h2>
-    <details class="book-extra"><summary>Evidence matrix</summary>
+    <details class="closing-details"><summary>Evidence matrix</summary>
     <div class="matrix-wrap" tabindex="0" role="region" aria-label="Mathematics evidence matrix"><table class="evidence-table">
     <thead><tr><th scope="col">Claim</th><th scope="col">Project</th><th scope="col">Course</th><th scope="col">Demo</th></tr></thead><tbody><tr><th scope="row"><a href="#math/ch1">I can turn uncertainty into numbers.</a></th><td></td><td><a href="#math/ch1/1">View step</a></td><td><a href="#math/ch1/1">View step</a></td></tr><tr><th scope="row"><a href="#math/ch2">I know why averages behave, and when they don&#x27;t.</a></th><td></td><td><a href="#math/ch2/1">View step</a></td><td><a href="#math/ch2/1">View step</a></td></tr><tr><th scope="row"><a href="#math/ch3">I can estimate a parameter and say how sure I am.</a></th><td><a href="#math/ch3/4">View step</a></td><td><a href="#math/ch3/1">View step</a></td><td><a href="#math/ch3/1">View step</a></td></tr><tr><th scope="row"><a href="#math/ch4">I can update what I believe when new data arrives.</a></th><td></td><td><a href="#math/ch4/1">View step</a></td><td><a href="#math/ch4/1">View step</a></td></tr><tr><th scope="row"><a href="#math/ch5">I can make the math inside a model work.</a></th><td></td><td><a href="#math/ch5/1">View step</a></td><td><a href="#math/ch5/1">View step</a></td></tr><tr><th scope="row"><a href="#math/ch6">I can prove why it works, not just check that it does.</a></th><td></td><td><a href="#math/ch6/1">View step</a></td><td><a href="#math/ch6/1">View step</a></td></tr></tbody></table></div></details>
-    <div class="actions"><a class="button contact-primary" href="mailto:mirla.irias@gmail.com">Email <span aria-hidden="true">↗</span></a><a class="button" href="https://www.linkedin.com/in/mirla-irias-carbajal-917168295/">LinkedIn <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/mianiela22">GitHub <span aria-hidden="true">↗</span></a></div></section></div>
+    <div class="actions"><a class="button button-primary" href="mailto:mirla.irias@gmail.com">Email <span aria-hidden="true">↗</span></a><a class="button" href="https://www.linkedin.com/in/mirla-irias-carbajal-917168295/">LinkedIn <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/mianiela22">GitHub <span aria-hidden="true">↗</span></a></div></section></div>
 <section class="closing" id="evidence" data-discipline-opening="data-science"><p class="kicker">The evidence</p><h2>Where I did the work.</h2>
-<details class="book-extra"><summary>Evidence matrix</summary>
+<details class="closing-details"><summary>Evidence matrix</summary>
 <div class="matrix-wrap" tabindex="0" role="region" aria-label="Evidence matrix"><table class="evidence-table">
 <thead><tr><th scope="col">Claim</th><th scope="col">Student Dropout Prediction</th><th scope="col">Bible NLP Analysis</th><th scope="col">Data Science Through Survivor</th><th scope="col">This portfolio</th><th scope="col">Rice AI workshops</th></tr></thead><tbody><tr><th scope="row"><a href="#claim-1">Clean data</a></th><td><a href="#claim-1/1" aria-label="Student Dropout Prediction evidence">●</a></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><a href="#claim-2">Charts</a></th><td><a href="#claim-2/1" aria-label="Student Dropout Prediction evidence">●</a></td><td><a href="#claim-2/3" aria-label="Bible NLP Analysis evidence">●</a></td><td><a href="#claim-2/4" aria-label="Data Science Through Survivor evidence">●</a></td><td></td><td></td></tr><tr><th scope="row"><a href="#claim-3">Evaluation</a></th><td><a href="#claim-3/1" aria-label="Student Dropout Prediction evidence">●</a></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><a href="#claim-4">Explain models</a></th><td><a href="#claim-4/1" aria-label="Student Dropout Prediction evidence">●</a></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><a href="#claim-5">Text</a></th><td></td><td><a href="#claim-5/1" aria-label="Bible NLP Analysis evidence">●</a></td><td></td><td></td><td></td></tr><tr><th scope="row"><a href="#claim-6">Databases</a></th><td></td><td></td><td><a href="#claim-6/1" aria-label="Data Science Through Survivor evidence">●</a></td><td><a href="#claim-6/2" aria-label="This portfolio evidence">●</a></td><td></td></tr><tr><th scope="row"><a href="#claim-7">Explain to people</a></th><td><a href="#claim-7/1" aria-label="Student Dropout Prediction evidence">●</a></td><td></td><td><a href="#claim-7/2" aria-label="Data Science Through Survivor evidence">●</a></td><td></td><td><a href="#claim-7/3" aria-label="Rice AI workshops evidence">●</a></td></tr></tbody></table></div></details>
-<details class="book-extra"><summary>More projects</summary>
+<details class="closing-details"><summary>More projects</summary>
 <ul class="more-work"><li>OneHope AI localization · Technical co-lead on an assistant for culturally adapting children's books.</li>
 <li>Miscio student-inquiry chatbot · Tuned tone and length using ranked staff feedback.</li>
 <li><a href="https://github.com/mianiela22/honduras-prospera">Honduras: El Costo de la Vida</a> · A browser game about raising a family on a Honduran budget.</li>
 <li>Study flashcard app</li><li>Smart to-do app</li></ul></details>
 <p class="deeper">Want to go deeper? See the <a href="#ai">AI</a> and <a href="#math">Mathematics</a> tabs.</p>
 <h3>What I'm learning next</h3><p>I’ve built MLPs and CNNs in PyTorch for coursework. A standalone deep learning project is next.</p></section>
-<section class="contact" id="contact"><p class="kicker">Contact</p><h2>If any of this is useful to your team, I'd like to talk.</h2><div class="actions"><a class="button contact-primary" href="mailto:mirla.irias@gmail.com">Email <span aria-hidden="true">↗</span></a><a class="button" href="https://www.linkedin.com/in/mirla-irias-carbajal-917168295/">LinkedIn <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/mianiela22">GitHub <span aria-hidden="true">↗</span></a></div><p class="source-note"><a href="https://github.com/mianiela22/mirla-s-portafolio">View the portfolio source ↗</a></p></section>
+<section class="contact" id="contact"><p class="kicker">Contact</p><h2>If any of this is useful to your team, I'd like to talk.</h2><div class="actions"><a class="button button-primary" href="mailto:mirla.irias@gmail.com">Email <span aria-hidden="true">↗</span></a><a class="button" href="https://www.linkedin.com/in/mirla-irias-carbajal-917168295/">LinkedIn <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/mianiela22">GitHub <span aria-hidden="true">↗</span></a></div><p class="source-note"><a href="https://github.com/mianiela22/mirla-s-portafolio">View the portfolio source ↗</a></p></section>
 </main>
 <footer class="shell footer"><span>Built with HTML, D3 and sql.js. Every number on this page comes from code in my repos.</span><a href="https://github.com/mianiela22/mirla-s-portafolio">View source ↗</a></footer>
 </body></html>

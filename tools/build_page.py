@@ -59,11 +59,11 @@ def proof(key, path=""):
         return title
     return f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer" data-evidence-url>{title} <span aria-hidden="true">↗</span></a>'
 
-def contacts():
+def contacts(primary=True):
     buttons = [("Email", f'mailto:{profile["email"]}' if profile["email"] else None),
                ("LinkedIn", profile["linkedin"]), ("Résumé", profile["resume"]), ("GitHub", profile["github"])]
     return '<div class="actions">' + ''.join(
-        f'<a class="button{(' contact-primary' if title == 'Email' else '')}" href="{escape(url, quote=True)}">{title} <span aria-hidden="true">↗</span></a>'
+        f'<a class="button{(' button-primary' if primary and title == 'Email' else '')}" href="{escape(url, quote=True)}">{title} <span aria-hidden="true">↗</span></a>'
         for title, url in buttons if url) + '</div>'
 
 disciplines = {key: escape(site["tabs"][key]["label"]) for key in published}
@@ -77,19 +77,20 @@ tab_buttons = "".join(
     f'<button type="button" id="tab-{key}" data-discipline-tab="{key}" aria-controls="panel-{key}">{label}</button>'
     for key, label in disciplines.items()
 )
-def book_navigation(tab, index):
+def chapter_footer(tab, index):
     entries = published[tab]
-    def page(offset):
-        return "#" + chapter_anchor(tab, entries[index + offset]["number"])
-
-    previous = page(-1) if index else "#main"
-    following = page(1) if index + 1 < len(entries) else f"#{tab_sources[tab]}-evidence" if tab in tab_sources else "#evidence"
-    before = "Previous chapter" if index else "Cover"
-    after = "Next chapter" if index + 1 < len(entries) else "Evidence"
-    return f'''<nav class="book-navigation" aria-label="Chapter navigation">
-<a href="{previous}"><span aria-hidden="true">←</span> {before}</a>
-<a href="#claims">Contents</a>
-<a href="{following}">{after} <span aria-hidden="true">→</span></a></nav>'''
+    if index + 1 < len(entries):
+        following = entries[index + 1]
+        href = "#" + chapter_anchor(tab, following["number"])
+        label = f"Chapter {index + 2:02d}"
+        title = escape(following["title"])
+    else:
+        href = f"#{tab_sources[tab]}-evidence" if tab in tab_sources else "#evidence"
+        label = "Up next"
+        title = "Where I did the work"
+    return f'''<nav class="chapter-next" aria-label="Next chapter">
+<a href="{href}"><span class="chapter-next-label">{label}</span><span class="chapter-next-title">{title}</span><span class="chapter-next-arrow" aria-hidden="true">→</span></a>
+</nav>'''
 
 def further_evidence(tab, chapter):
     anchors = {step_anchor(tab, chapter["number"], step)
@@ -111,30 +112,40 @@ def book_spread(tab, index, chapter, title_id, cards, notes=""):
     title = escape(chapter["title"])
     intro = escape(chapter["intro"])
     references = notes + further_evidence(tab, chapter)
+    steps = "".join(
+        f'<li><button type="button" class="step-item" data-goto="{s}">'
+        f'<span class="step-status" aria-hidden="true">{s}</span>'
+        f'<span class="step-name">{escape(step["concept"])}</span></button></li>'
+        for s, step in enumerate(chapter["steps"], 1))
+    total = len(published[tab])
 
     return f"""<div class="chapter-scene">
-<div class="book-text">
-<p class="book-folio">Chapter {index + 1} of {len(published[tab])}</p>
+<div class="chapter-aside">
+<p class="chapter-kicker"><span class="chapter-count">{index + 1:02d}<span> / {total:02d}</span></span><span class="chapter-area">{escape(chapter.get("area", ""))}</span></p>
 <h2 id="{title_id}">{title}</h2>
-<p class="book-intro">{intro}</p>
-<details class="proof-strip"><summary>Chapter notes</summary>
+<p class="chapter-intro">{intro}</p>
 <p class="chapter-understanding" hidden></p>
-<p class="book-takeaway">{escape(chapter["takeaway"])}</p>
+<div class="step-list-block">
+<p class="step-list-heading" id="{title_id}-steps">Problems to fix</p>
+<ol class="step-list" aria-labelledby="{title_id}-steps">{steps}</ol>
+</div>
+<details class="chapter-notes"><summary>Takeaway and sources</summary>
+<p class="chapter-takeaway">{escape(chapter["takeaway"])}</p>
 {references}
 </details>
 </div>
-<div class="book-leaf">
+<div class="chapter-stage">
 <figure class="specimen" data-exhibit><figcaption>{intro}</figcaption></figure>
 </div>
 </div>
 <div class="step-reference">{"".join(cards)}</div>
-{book_navigation(tab, index)}"""
+{chapter_footer(tab, index)}"""
 
 for index, chapter in enumerate(claims):
     n = chapter["number"]
     discipline = "data-science"
     title = escape(chapter["title"])
-    series.append(f'<li data-discipline="{discipline}"><a href="#claim-{n}"><span class="contents-number">{index + 1}</span>{title}</a></li>')
+    series.append(f'<li data-discipline="{discipline}"><a href="#claim-{n}"><span class="contents-number">{index + 1:02d}</span><span class="contents-title">{title}</span><span class="contents-meta"><span>{escape(chapter.get("area", ""))}</span><span class="contents-fixes">{len(chapter["steps"])} fixes</span></span></a></li>')
     cards = []
     used = {}
     for s, step in enumerate(chapter["steps"], 1):
@@ -162,7 +173,7 @@ def render_new_tab(discipline, entries):
         n = chapter["number"]
         slug = f"{folder}/ch{n}"
         claim_title = escape(chapter["title"])
-        series.append(f'<li data-discipline="{discipline}"><a href="#{slug}"><span class="contents-number">{index + 1}</span>{claim_title}</a></li>')
+        series.append(f'<li data-discipline="{discipline}"><a href="#{slug}"><span class="contents-number">{index + 1:02d}</span><span class="contents-title">{claim_title}</span><span class="contents-meta"><span>{escape(chapter.get("area", ""))}</span><span class="contents-fixes">{len(chapter["steps"])} fixes</span></span></a></li>')
         cards = []
         evidence = {}
         code_url = f"tools/build_{folder}_stages.py"
@@ -194,7 +205,7 @@ def render_new_tab(discipline, entries):
         {book_spread(discipline, index, chapter, f"{slug}-title", cards)}</section>""")
     chapters[discipline].append(f"""<section class="closing" aria-labelledby="{folder}-evidence-title" id="{folder}-evidence">
     <p class="kicker">The evidence</p><h2 id="{folder}-evidence-title">{title} evidence</h2>
-    <details class="book-extra"><summary>Evidence matrix</summary>
+    <details class="closing-details"><summary>Evidence matrix</summary>
     <div class="matrix-wrap" tabindex="0" role="region" aria-label="{title} evidence matrix"><table class="evidence-table">
     <thead><tr><th scope="col">Claim</th><th scope="col">Project</th><th scope="col">Course</th><th scope="col">Demo</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></details>
     {contacts()}</section>""")
@@ -245,28 +256,34 @@ page = f'''<!doctype html>
 <meta property="og:title" content="{name} · {escape(" ".join(site["headline"]), quote=True)}">
 <meta property="og:image" content="https://mianiela22.github.io/mirla-s-portafolio/images/roc.png">
 <title>{name} · {escape(" ".join(site["headline"]))}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/query.css">
 <script type="module" src="js/main.js"></script>
 </head>
-<body>
+<body data-tab="data-science">
 <a class="skip" href="#main">Skip to content</a>
-<header class="header"><div class="shell header-content"><a class="wordmark" href="#main">{name}</a>
+<header class="header"><div class="shell header-content"><a class="wordmark" href="#main"><span class="wordmark-mark" aria-hidden="true">MI</span><span>{name}</span></a>
 <div class="discipline-tabs" hidden>{tab_buttons}</div>
-<nav aria-label="Main navigation"><a href="#claims">Contents</a><a href="#contact">Contact</a>{resume}</nav></div></header>
+<nav aria-label="Main navigation"><a href="#claims">Contents</a><a href="#contact">Contact</a>{resume}</nav></div>
+<div class="reading-progress" aria-hidden="true"><span></span></div></header>
 
 <main id="main" class="shell">
-<section class="opening book-cover" aria-labelledby="page-title">
+<section class="opening" aria-labelledby="page-title">
+<div class="opening-text">
+<p class="opening-kicker" data-discipline-opening="data-science">Portfolio · Data Science</p>
+<p class="opening-kicker" data-discipline-opening="ai" hidden>Portfolio · Artificial Intelligence</p>
+<p class="opening-kicker" data-discipline-opening="mathematics" hidden>Portfolio · Mathematics</p>
 <h1 id="page-title" data-discipline-opening="data-science">{"<br> ".join(escape(line) for line in site["headline"])}</h1>
 {"".join(f'<h1 id="opening-{key}-title" data-discipline-opening="{key}" hidden>{disciplines[key]}</h1>' for key in tab_sources)}
 <div class="opening-copy" data-discipline-opening="data-science">
-<p class="identity">{escape(site["bio"])}</p>
 <p class="promise">{escape(promises["data-science"])}</p>
-<a class="button book-start" href="{first_chapter("data-science")}">Read chapter one <span aria-hidden="true">→</span></a></div>
-{"".join(f'<div class="opening-copy" data-discipline-opening="{key}" hidden><p class="promise">{escape(promises[key])}</p><a class="button book-start" href="{first_chapter(key)}">Read chapter one <span aria-hidden="true">→</span></a></div>' for key in tab_sources)}
+<p class="identity">{escape(site["bio"])}</p>
+<div class="opening-actions"><a class="button button-primary" href="{first_chapter("data-science")}">Start chapter one <span aria-hidden="true">→</span></a>{contacts(False)}</div></div>
+{"".join(f'<div class="opening-copy" data-discipline-opening="{key}" hidden><p class="promise">{escape(promises[key])}</p><div class="opening-actions"><a class="button button-primary" href="{first_chapter(key)}">Start chapter one <span aria-hidden="true">→</span></a></div></div>' for key in tab_sources)}
+</div>
 <figure class="opening-result">
 <div class="result-heading" data-discipline-opening="data-science"><strong>{recall_percent}</strong><span>{escape(featured["label"])}</span></div>
 <p class="opening-art-title" data-discipline-opening="ai" hidden>The pattern in the points</p>
@@ -284,17 +301,18 @@ page = f'''<!doctype html>
 {step_link(featured["step"], featured["link_label"], ' data-discipline-opening="data-science"')}
 {step_link("ai/ch1_s2", "See how I tuned the model", ' data-discipline-opening="ai" hidden')}
 {step_link("math/ch2_s2", "Explore the Central Limit Theorem", ' data-discipline-opening="mathematics" hidden')}</figure>
-<div class="book-cover-links">
-<details class="index" id="claims"><summary>Contents</summary>
-<ol aria-label="Chapters">{''.join(series)}</ol><a class="index-footer" href="#evidence" data-evidence-link>Evidence &amp; contact <span aria-hidden="true">↘</span></a></details>
-{highlight}<p class="book-scroll-cue">Scroll to turn the page <span aria-hidden="true">↓</span></p></div>
 </section>
+<nav class="contents" id="claims" aria-labelledby="contents-title">
+<div class="contents-heading"><h2 id="contents-title">Contents</h2><p>Each chapter is one claim. Fix the problems in its chart to see the proof, then move to the next chapter.</p></div>
+<ol class="contents-list">{''.join(series)}</ol>
+<a class="contents-footer" href="#evidence" data-evidence-link>Evidence &amp; contact <span aria-hidden="true">↓</span></a>
+</nav>
 {panels}
 <section class="closing" id="evidence" data-discipline-opening="data-science"><p class="kicker">The evidence</p><h2>Where I did the work.</h2>
-<details class="book-extra"><summary>Evidence matrix</summary>
+<details class="closing-details"><summary>Evidence matrix</summary>
 <div class="matrix-wrap" tabindex="0" role="region" aria-label="Evidence matrix"><table class="evidence-table">
 <thead><tr><th scope="col">Claim</th>{headers}</tr></thead><tbody>{''.join(matrix)}</tbody></table></div></details>
-<details class="book-extra"><summary>More projects</summary>
+<details class="closing-details"><summary>More projects</summary>
 <ul class="more-work"><li>OneHope AI localization · Technical co-lead on an assistant for culturally adapting children's books.</li>
 <li>Miscio student-inquiry chatbot · Tuned tone and length using ranked staff feedback.</li>
 <li><a href="https://github.com/mianiela22/honduras-prospera">Honduras: El Costo de la Vida</a> · A browser game about raising a family on a Honduran budget.</li>

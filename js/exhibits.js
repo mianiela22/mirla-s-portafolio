@@ -64,7 +64,7 @@ function bars(items, formatter = fmt) {
   const max = Math.max(...items.map(([, n]) => Math.abs(n)), Number.EPSILON);
   return el('ul', { class: 'bars' }, items.slice(0, 10).map(([name, value], index) => el('li', { 'data-note-anchor': index === 0 ? 'first-bar' : null },
     el('span', {}, name), el('span', { class: 'bar-track', 'aria-hidden': 'true' },
-      el('span', { class: 'bar-fill', style: 'width:' + Math.abs(value / max * 100) + '%;' + (value < 0 ? 'background:' + orange : '') })),
+      el('span', { class: 'bar-fill' + (value < 0 ? ' is-negative' : ''), style: 'width:' + Math.abs(value / max * 100) + '%' })),
     el('span', {}, formatter(value)))));
 }
 
@@ -158,14 +158,14 @@ async function model(data) {
   function update() {
     const { contributions, logit, intercept } = values();
     const score = 1 / (1 + Math.exp(-logit));
-    result.replaceChildren(stats({ 'Dropout risk': score }, percent),
+    result.replaceChildren(...[stats({ 'Dropout risk': score }, percent),
       data.mode === 'score' ? null : bars(contributions.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 5)),
-      data.mode === 'score' ? null : el('p', { class: 'exhibit-note' }, 'Intercept ' + fmt(intercept) + ' + all feature contributions = log-odds ' + fmt(logit) + '.'));
+      data.mode === 'score' ? null : el('p', { class: 'exhibit-note' }, 'Intercept ' + fmt(intercept) + ' + all feature contributions = log-odds ' + fmt(logit) + '.')].filter(Boolean));
   }
 
   function reset() {
     row = { ...students[index] };
-    controls.replaceChildren(data.mode === 'score' ? stats(Object.fromEntries(names.map(name => [label(name), row[name]]))) : null);
+    controls.replaceChildren(...(data.mode === 'score' ? [stats(Object.fromEntries(names.map(name => [label(name), row[name]])))] : []));
     if (data.mode === 'local') for (const name of names) {
       const binary = name === 'Scholarship holder' || name === 'Tuition fees up to date';
       const max = binary ? 1 : Math.ceil(Math.max(row[name] * 2, 5));

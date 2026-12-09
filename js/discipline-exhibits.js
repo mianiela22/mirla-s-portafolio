@@ -1,4 +1,4 @@
-import { classInk, classTint } from './class-colors.js';
+import { classInk, classTint, plotBase } from './class-colors.js';
 import { element as el, link } from './data.js';
 import { keepPoints } from './point-motion.js';
 
@@ -155,8 +155,11 @@ async function boundary(data) {
   const outer=el('div',{},tools,canvas,el('p',{class:'exhibit-note'},data.split?
     'Filled = training · hollow = test · cross = test error. Circles and diamonds distinguish the two classes.':'Circles and diamonds distinguish the two classes.'),controls,stats(data.stats));
   const source=el('select',{'aria-label':'Model or iteration'});
-  const w=canvas.width,h=canvas.height;
+  const w=480,h=295;
+  const ratio=Math.min(2,Math.max(1,devicePixelRatio||1));
+  canvas.width=w*ratio;canvas.height=h*ratio;
   const ctx=canvas.getContext('2d');
+  ctx.setTransform(ratio,0,0,ratio,0,0);
   let regions=data.regions;
   let drawVersion = 0;
   async function draw(model) {
@@ -178,10 +181,10 @@ async function boundary(data) {
         ctx.moveTo(px,py-r);ctx.lineTo(px+r,py);ctx.lineTo(px,py+r);ctx.lineTo(px-r,py);ctx.closePath();
       } else ctx.arc(px,py,r,0,2*Math.PI);
       ctx.strokeStyle=classInk[cls];ctx.lineWidth=1.1;
-      ctx.fillStyle=data.split&&isTest?'#fff':classInk[cls];
+      ctx.fillStyle=data.split&&isTest?plotBase():classInk[cls];
       ctx.fill();ctx.stroke();
       if(error){
-        ctx.strokeStyle='#6c2a00';ctx.beginPath();ctx.moveTo(px-4,py-4);ctx.lineTo(px+4,py+4);ctx.moveTo(px+4,py-4);ctx.lineTo(px-4,py+4);ctx.stroke();
+        ctx.strokeStyle=document.body.dataset.theme==='light'?'#6c2a00':'#ffd2b8';ctx.beginPath();ctx.moveTo(px-4,py-4);ctx.lineTo(px+4,py+4);ctx.moveTo(px+4,py-4);ctx.lineTo(px-4,py+4);ctx.stroke();
       }
     });
     const rates={"Train accuracy":model.train,"Test accuracy":model.test};

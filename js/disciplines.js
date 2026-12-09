@@ -1,4 +1,7 @@
 import { createOpeningMotion } from './opening-motion.js';
+import { setClassTheme } from './class-colors.js';
+
+const themes = { 'data-science': 'light', ai: 'dark', mathematics: 'board' };
 
 const setOpening = createOpeningMotion();
 const list = document.querySelector('.discipline-tabs');
@@ -31,6 +34,10 @@ function show(discipline) {
   for (const item of indexedClaims) item.hidden = item.dataset.discipline !== selected;
   for (const opening of openings) opening.hidden = opening.dataset.disciplineOpening !== selected;
   document.querySelector('.opening').setAttribute('aria-labelledby', selected === fallback ? 'page-title' : 'opening-' + selected + '-title');
+  document.body.dataset.tab = selected;
+  document.body.dataset.theme = themes[selected];
+  setClassTheme(themes[selected]);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(document.body).getPropertyValue('--ground').trim() || '#ffffff');
   const route = routes[selected];
   evidence.href = route ? '#' + route + '-evidence' : '#evidence';
   setOpening(selected);
