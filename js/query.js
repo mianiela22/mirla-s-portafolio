@@ -88,28 +88,47 @@ function showRows(target, result, dataset, seconds) {
   const { columns, rows, limited } = result;
   const byTitle = new Map(dataset.projects.map(project => [project.title, project]));
   const headers = el('thead', {}, el('tr', {}, columns.map(column => el('th', { scope: 'col' }, column))));
-  const body = el('tbody', {}, rows.map(row => el('tr', {}, row.map(value => {
-    const project = typeof value === 'string' && byTitle.get(value);
-    return el('td', {}, project?.github ? link(value, project.github, 'result-link') : String(value ?? 'NULL'));
-  }))));
+  const body = el('tbody');
+  const pageSize = 8;
+  let page = 0;
+  const totalPages = Math.ceil(rows.length / pageSize);
+  const previous = el('button', { class: 'button', type: 'button' }, 'Previous');
+  const next = el('button', { class: 'button', type: 'button' }, 'Next');
+  const pageLabel = el('span', { 'aria-live': 'polite', class: 'query-status' });
   const count = columns.findIndex(column => /^(n|count|count\s*\(.*\))$/i.test(column));
   const chart = el('div', { class: 'query-chart', hidden: '', 'aria-label': 'Result counts' });
   const chartToggle = el('button', { class: 'button', type: 'button', 'aria-expanded': 'false' }, 'Show as chart');
+  function currentRows() {
+    return rows.slice(page * pageSize, (page + 1) * pageSize);
+  }
+  function showPage() {
+    body.replaceChildren(...currentRows().map(row => el('tr', {}, row.map((value, index) => {
+      const project = typeof value === 'string' && byTitle.get(value);
+      return el('td', { 'data-column': columns[index] }, project?.github ? link(value, project.github, 'result-link') : String(value ?? 'NULL'));
+    }))));
+    previous.disabled = page === 0;
+    next.disabled = page + 1 >= totalPages;
+    pageLabel.textContent = 'Page ' + (page + 1) + ' of ' + totalPages;
+    if (!chart.hidden) drawChart(chart, columns, currentRows(), count).catch(error => { chart.textContent = error.message; });
+  }
+  previous.onclick = () => { page--; showPage(); };
+  next.onclick = () => { page++; showPage(); };
+  showPage();
   chartToggle.onclick = async () => {
     chart.hidden = !chart.hidden;
     chartToggle.textContent = chart.hidden ? 'Show as chart' : 'Hide chart';
     chartToggle.setAttribute('aria-expanded', !chart.hidden);
     if (!chart.hidden) {
-      try { await drawChart(chart, columns, rows, count); }
+      try { await drawChart(chart, columns, currentRows(), count); }
       catch (error) { chart.textContent = error.message; }
     }
   };
   const status = limited ? 'Showing the first 300 rows' : rows.length + (rows.length === 1 ? ' row returned' : ' rows returned');
   target.replaceChildren(
-    columns.length ? el('div', { class: 'table-scroll', role: 'region', 'aria-label': 'Query results', tabindex: '0' },
-      el('table', { 'aria-label': 'Query results' }, headers, body)) : null,
+    columns.length ? el('div', { class: 'query-table' }, el('table', { 'aria-label': 'Query results' }, headers, body)) : null,
     el('p', { class: 'query-status', role: 'status' }, status + ' in ' + seconds.toFixed(3) + ' s.'),
-    count >= 0 && rows.length ? chartToggle : null, chart);
+    el('div', { class: 'query-controls' },
+      totalPages > 1 ? [previous, pageLabel, next] : null, count >= 0 && rows.length ? chartToggle : null), chart);
 }
 
 function explain(error) {

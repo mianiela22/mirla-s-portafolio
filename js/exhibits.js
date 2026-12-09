@@ -25,10 +25,30 @@ const percent = value => (value * 100).toFixed(1) + '%';
 function table(rows) {
   if (!rows.length) return el('p', {}, 'No rows in this sample.');
   const columns = Object.keys(rows[0]);
-  const headers = columns.map(column => el('th', { scope: 'col' }, column.replace('Curricular units 1st sem (approved)', 'Units approved')));
-  return el('div', { class: 'table-wrap', tabindex: '0', role: 'region', 'aria-label': 'Data table' },
+  const bible = columns.includes('testament');
+  const labels = {
+    book: 'Book', chapter: 'Chapter', verse: 'Verse', text: 'Text', testament: 'Testament',
+    id: 'ID', name: 'Name', tribe: 'Tribe', voter_id: 'Voter ID', vote: 'Vote', eliminated_id: 'Eliminated ID',
+    'Curricular units 1st sem (approved)': 'Units approved',
+  };
+  const anchors = { Target: 'outcome', 'Admission grade': 'scales', text: 'verse-text', id: 'join-keys', 'Voter ID': 'join-keys', Name: 'join-keys' };
+  const headers = columns.map(column => el('th', {
+    scope: 'col', 'data-column': column, 'data-note-anchor': anchors[column],
+  }, labels[column] ?? column));
+  const value = (row, column) => {
+    if (column === 'Course') return String(row[column]);
+    if (column === 'testament') {
+      const short = { 'Old Testament': 'OT', 'New Testament': 'NT' }[row[column]];
+      return short ? el('abbr', { title: row[column] }, short) : String(row[column]);
+    }
+    return fmt(row[column]);
+  };
+  return el('div', { class: 'table-wrap' + (bible ? ' verse-table' : ''), role: 'region', 'aria-label': 'Data table' },
     el('table', {}, el('thead', {}, el('tr', {}, headers)),
-      el('tbody', {}, rows.map(row => el('tr', {}, columns.map(column => el('td', {}, fmt(row[column]))))))));
+      el('tbody', {}, rows.slice(0, bible ? 4 : 8).map((row, index) => el('tr', {}, columns.map(column => el('td', {
+        'data-column': column,
+        'data-note-anchor': index === 0 && column === 'Target' && row.Target === 'Enrolled' ? 'enrolled' : null,
+      }, value(row, column))))))));
 }
 
 function stats(values, formatter = fmt, verify) {
@@ -42,41 +62,46 @@ function stats(values, formatter = fmt, verify) {
 function bars(items, formatter = fmt) {
   if (!items.length) return el('p', {}, 'No values to display.');
   const max = Math.max(...items.map(([, n]) => Math.abs(n)), Number.EPSILON);
-  return el('ul', { class: 'bars' }, items.map(([name, value]) => el('li', {},
+  return el('ul', { class: 'bars' }, items.slice(0, 10).map(([name, value], index) => el('li', { 'data-note-anchor': index === 0 ? 'first-bar' : null },
     el('span', {}, name), el('span', { class: 'bar-track', 'aria-hidden': 'true' },
       el('span', { class: 'bar-fill', style: 'width:' + Math.abs(value / max * 100) + '%;' + (value < 0 ? 'background:' + orange : '') })),
     el('span', {}, formatter(value)))));
 }
 
-function chart(title, lined, labels, xTicks, yTicks, draw, legend = []) {
+function chart(title, lined, labels, xTicks, yTicks, draw, legend = [], overlappingLegend = false) {
   const width = 570;
   const height = 306;
   const x = value => 53 + value * 489;
   const y = value => 258 - value * 231;
   const svg = svgNode('svg', { viewBox: '0 0 ' + width + ' ' + height, role: 'img', 'aria-label': title });
+  const grid = svgNode('g', { 'data-note-anchor': 'gridlines' });
+  svg.append(grid);
   const line = (x1, y1, x2, y2, stroke, strokeWidth = 1) =>
     svgNode('line', { x1, y1, x2, y2, stroke, 'stroke-width': strokeWidth });
   for (const [index, tick] of xTicks.entries()) {
     const position = x(index / (xTicks.length - 1));
-    svg.append(line(position, y(0), position, y(1), lined ? '#8c9094' : '#d9dee4', lined ? 1.5 : 1));
+    grid.append(line(position, y(0), position, y(1), lined ? '#8c9094' : '#d9dee4', lined ? 1.5 : 1));
     if (labels) svg.append(svgNode('text', { x: position, y: 271, 'text-anchor': 'middle', fill: '#5b6573', 'font-size': 11 }, tick));
   }
   for (const [index, tick] of yTicks.entries()) {
     const position = y(index / (yTicks.length - 1));
-    svg.append(line(x(0), position, x(1), position, lined ? '#8c9094' : '#d9dee4', lined ? 1.5 : 1));
+    grid.append(line(x(0), position, x(1), position, lined ? '#8c9094' : '#d9dee4', lined ? 1.5 : 1));
     if (labels) svg.append(svgNode('text', { x: 46, y: position + 4, 'text-anchor': 'end', fill: '#5b6573', 'font-size': 11 }, tick));
   }
-  draw(svg, x, y);
+  const marks = svgNode('g', { 'data-note-anchor': 'plot-marks' });
+  svg.append(marks);
+  draw(marks, x, y);
+  svg.append(svgNode('line', { x1: x(0), x2: x(1), y1: y(0), y2: y(0), stroke: '#9ca8b6', 'data-note-anchor': 'x-axis' }));
   if (labels) {
     svg.append(svgNode('text', { x: 297, y: 295, 'text-anchor': 'middle', fill: '#1b1f24', 'font-size': 13 }, labels[0]));
     svg.append(svgNode('text', { transform: 'translate(15 144) rotate(-90)', 'text-anchor': 'middle', fill: '#1b1f24', 'font-size': 13 }, labels[1]));
   }
-  const key = el('div', { class: 'chart-key' }, legend.map(([label, color, metric]) => {
+  const key = el('div', { class: 'chart-key', 'data-note-anchor': 'legend' }, legend.map(([label, color, metric]) => {
     const swatch = el('i', { style: 'background:' + color, 'aria-hidden': 'true' });
     return metric ? el('button', { class: 'mini-button', type: 'button', 'data-metric': metric }, swatch, label)
       : el('span', {}, swatch, label);
   }));
-  return el('div', { class: lined ? 'cluttered-chart' : 'chart' }, svg, key);
+  return el('div', { class: 'chart' + (overlappingLegend ? ' overlapping-legend' : '') }, svg, key);
 }
 
 function scatter(data, title) {
@@ -95,7 +120,7 @@ function scatter(data, title) {
         cy: y(point['Curricular units 1st sem (approved)'] / maxApproved), r: data.radius, fill: color(point), opacity: data.opacity });
       svg.append(circle);
     }
-  }, key);
+  }, key, data.color === 'program');
 }
 
 function roc(data, title) {
@@ -117,7 +142,7 @@ async function model(data) {
   const selector = el('select', { 'aria-label': 'Intervention timing' }, (data.options ?? ['After semester 1']).map(name => el('option', {}, name)));
   let index = 0;
   let row = { ...students[index] };
-  const result = el('div', { 'aria-live': 'polite' });
+  const result = el('div', { 'aria-live': 'polite', 'data-note-anchor': 'prediction' });
   const controls = el('div');
   const names = ['Age at enrollment', 'Scholarship holder', 'Tuition fees up to date',
     'Curricular units 1st sem (enrolled)', 'Curricular units 1st sem (approved)', 'Curricular units 1st sem (grade)'];
@@ -221,7 +246,7 @@ export async function renderExhibit(stage) {
       el('p', { class: 'exhibit-note' }, index ? 'Vote history' : 'Castaways'), table(rows))));
     case 'scatter': return scatter(data, title);
     case 'metrics': return el('div', { class: Object.keys(data).length === 1 ? 'metric-grid metric-feature' : 'metric-grid' }, Object.entries(data).map(([label, metric]) =>
-      el('button', { class: 'mini-button metric-card', type: 'button', 'data-metric': metric.label },
+      el('button', { class: 'mini-button metric-card', type: 'button', 'data-metric': metric.label, 'data-note-anchor': label.toLowerCase() },
         el('span', {}, label),
         el('strong', {}, label === 'AUC' ? metric.value.toFixed(3) : percent(metric.value)),
         el('small', {}, metric.numerator == null ? fmt(metric.denominator) + ' test students'
@@ -230,11 +255,15 @@ export async function renderExhibit(stage) {
     case 'bars': return bars(data);
     case 'model': return model(data);
     case 'shap': return el('div', { class: 'shap-chart' }, bars(data), el('p', { class: 'exhibit-note' }, 'Mean absolute SHAP value'));
-    case 'text': return el('pre', {}, data);
-    case 'topics': return topics(data);
+    case 'text': return el('pre', { 'data-note-anchor': 'passage' }, data.split('\n').slice(0, 12).join('\n'));
+    case 'topics': {
+      const chooser = topics(data);
+      chooser.setAttribute('data-note-anchor', 'topics');
+      return chooser;
+    }
     case 'series': return el('div', {}, seriesChart(data, title, 'Average sentiment'), wordSearch());
     case 'console': return link('Open SQL console', '#verify', 'button primary');
-    case 'finding': return el('div', {}, el('p', { class: 'finding' }, data.message),
+    case 'finding': return el('div', {}, el('p', { class: 'finding', 'data-note-anchor': 'result' }, data.message),
       el('p', { class: 'exhibit-note' }, fmt(data.recall.numerator) + ' of ' + fmt(data.recall.denominator) + ' students who dropped out in the held-out test set.'), el('button', {
       class: 'mini-button', type: 'button', 'data-metric': 'After semester 1 recall',
     }, 'Verify semester-one recall'));
@@ -246,7 +275,7 @@ export async function renderExhibit(stage) {
         return button;
       });
       return el('div', {}, el('p', { class: 'kicker' }, 'Tribal Check · Welcome to the Island'),
-        el('p', {}, data.question), el('div', { class: 'lesson-options' }, options), feedback,
+        el('p', { 'data-note-anchor': 'lesson-question' }, data.question), el('div', { class: 'lesson-options' }, options), feedback,
         link('Read the source episode', data.url));
     }
     case 'workshop': return el('ul', {}, data.map(item => el('li', {}, item)));

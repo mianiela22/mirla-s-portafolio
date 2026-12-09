@@ -13,7 +13,7 @@ def chapter_anchor(tab, number):
     return f"claim-{number}" if tab == "data-science" else f"{STAGE_FOLDERS[tab]}/ch{number}"
 
 def step_anchor(tab, number, step):
-    return f"step-{number}-{step}" if tab == "data-science" else f"{chapter_anchor(tab, number)}_s{step}"
+    return f"{chapter_anchor(tab, number)}/{step}"
 
 def chapters_for(tab):
     chapters = [read(path) for path in sorted((DATA / "chapters" / tab).glob("*.json"))]

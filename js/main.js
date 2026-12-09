@@ -1,7 +1,10 @@
+import { createBookReader } from './book-reader.js';
+import { bookDetails } from './book-details.js';
 import { data as projects, element as el } from './data.js';
 import { renderExhibit } from './exhibits.js';
 import { initDisciplines, revealDiscipline } from './disciplines.js';
 import { annotatedPlot, stepEvidence } from './annotations.js';
+import { chapterControls } from './chapter-controls.js';
 import { keepPoints, markNoise } from './point-motion.js';
 
 const load = async path => {
@@ -12,8 +15,6 @@ const load = async path => {
 const sections = [...document.querySelectorAll('.chapter')];
 const cached = new Map();
 let disciplineExhibits;
-const steps = sections.map(section => [...section.querySelectorAll('.step-card')]);
-const active = sections.map(() => -1);
 const queryChapter = document.querySelector('#claim-6');
 const consoleHost = el('div');
 const consoleDetails = el('details', { class: 'sql-section', id: 'verify' }, el('summary', {}, 'SQL console'), consoleHost);
@@ -21,12 +22,10 @@ let sqlSetup;
 let pendingMetric;
 let sqlModule;
 let readingClaims;
-let raf;
 
-function stageAt(chapter, step) {
-  const section = sections[chapter];
+function stageAt(section, step) {
   const folder = section.dataset.stageFolder ?? 'stages';
-  const key = folder + '/ch' + (section.dataset.localChapter ?? (chapter + 1)) + '_s' + step;
+  const key = folder + '/ch' + section.dataset.localChapter + '_s' + step;
   if (!cached.has(key)) {
     cached.set(key, load('data/' + key + '.json').catch(error => {
       cached.delete(key);
@@ -54,89 +53,48 @@ function copyCode(snippet) {
   return copy;
 }
 
-function jump(chapter, step) {
-  const target = step ? steps[chapter][step - 1] : sections[chapter];
-  if (location.hash !== '#' + target.id) history.pushState(null, '', '#' + target.id);
-  update(chapter, step).then(() => {
-    if (location.hash !== '#' + target.id) return;
-    target.scrollIntoView({ behavior: 'instant' });
-    focusTitle(chapter);
-  });
-}
-
-function focusTitle(chapter) {
-  const title = sections[chapter].querySelector('.pin h2');
-  title.tabIndex = -1;
-  title.focus({ preventScroll: true });
-}
-
-async function update(chapter, step) {
-  if (active[chapter] === step) return;
-  active[chapter] = step;
-  const section = sections[chapter];
+function chapterRenderer(section, cards) {
   const figure = section.querySelector('[data-exhibit]');
   const line = section.querySelector('.chapter-understanding');
-  const card = steps[chapter][step - 1];
-  const intro = figure.dataset.intro;
-  const left = steps[chapter].length - step;
-  section.querySelector('.problem-count').textContent = left ? left + (left === 1 ? ' problem left' : ' problems left') : '✓ Fixed';
-  section.querySelector('.problem-count').classList.toggle('is-fixed', !left);
-  line.textContent = card?.querySelector('.understanding').textContent ?? intro;
-  try {
-    const stage = await stageAt(chapter, step);
-    const visual = section.dataset.stageFolder
-      ? await (disciplineExhibits ??= import('./discipline-exhibits.js')).then(module => module.renderDisciplineExhibit(stage))
-      : await renderExhibit(stage);
-    if (active[chapter] !== step) return;
-    const finishPoints = keepPoints(
-      figure.querySelector('.exhibit-visual svg:has(circle[data-point])'),
-      visual.querySelector('svg:has(circle[data-point])'),
-    );
-    const legend = visual.matches('.chart') ? visual.querySelector(':scope > .chart-key') : null;
-    legend?.remove();
-    const plot = annotatedPlot(section, steps[chapter], step, visual, nextStep => jump(chapter, nextStep));
-    figure.replaceChildren(el('div', { class: 'exhibit-panel' },
-      el('div', { class: 'exhibit-heading' }, el('h3', {}, stage.title)),
-      plot,
-      legend,
-      stage.note ? el('p', { class: 'exhibit-note' }, stage.note) : null,
-      stepEvidence(card, stage.snippet, copyCode)));
-    finishPoints();
-    markNoise(figure, plot, visual, left);
-  } catch {
-    if (active[chapter] !== step) return;
-    const retry = el('button', { class: 'mini-button', type: 'button' }, 'Retry exhibit');
-    retry.onclick = () => { active[chapter] = -1; update(chapter, step); };
-    figure.replaceChildren(el('div', { class: 'exhibit-panel' },
-      el('p', {}, 'The data exhibit could not load.'), retry,
-      stepEvidence(card, '', copyCode)));
-  }
-}
-
-function stepAt(chapter, lineY) {
-  return steps[chapter].filter(card => card.getBoundingClientRect().top <= lineY).length;
-}
-
-function sync() {
-  raf = null;
-  const threshold = innerHeight * .7;
-  sections.forEach((section, chapter) => {
-    if (section.closest('[hidden]')) return;
-    const rect = section.getBoundingClientRect();
-    if (rect.top < innerHeight * 2 && rect.bottom >= 0) {
-      const displayed = stepAt(chapter, threshold);
-      update(chapter, displayed);
-      const step = Math.min(steps[chapter].length, displayed + 1);
-      stageAt(chapter, step).catch(() => {});
-    } else if (rect.top >= innerHeight * 2 && active[chapter] > 0) {
-      update(chapter, 0);
+  return async (step, isCurrent, jump, retry) => {
+    const left = cards.length - step;
+    const card = cards[step] ?? cards[step - 1];
+    const evidenceStage = left ? stageAt(section, step + 1).catch(() => null) : null;
+    try {
+      const stage = await stageAt(section, step);
+      const visual = section.dataset.stageFolder
+        ? await (disciplineExhibits ??= import('./discipline-exhibits.js')).then(module => module.renderDisciplineExhibit(stage))
+        : await renderExhibit(stage);
+      if (!isCurrent()) return;
+      line.textContent = step ? card.querySelector('.understanding').textContent : '';
+      line.hidden = !step;
+      const finishPoints = keepPoints(
+        figure.querySelector('.exhibit-visual svg:has(circle[data-point])'),
+        visual.querySelector('svg:has(circle[data-point])'),
+      );
+      const plot = annotatedPlot(section, cards, step, visual, jump);
+      for (const node of figure.querySelectorAll('.plot-frame, .exhibit-visual')) measurePlots.unobserve(node);
+      figure.replaceChildren(
+        el('figcaption', { class: 'exhibit-caption' }, el('span', { class: 'exhibit-heading' }, stage.title), plot.fullChart),
+        plot);
+      for (const node of plot.querySelectorAll('.plot-frame, .exhibit-visual')) measurePlots.observe(node);
+      if (stage.note) {
+        figure.append(el('p', { class: 'exhibit-note' }, stage.note));
+        plot.fullChartNote(stage.note);
+      }
+      plot.fitVisual();
+      finishPoints();
+      markNoise(figure, plot, visual, left);
+      const snippet = left ? (await evidenceStage)?.snippet : stage.snippet;
+      return { ok: true, evidence: stepEvidence(card, snippet, copyCode, !left) };
+    } catch {
+      if (!isCurrent()) return;
+      const button = el('button', { class: 'button', type: 'button' }, 'Retry exhibit');
+      button.onclick = retry;
+      figure.replaceChildren(el('p', {}, 'The data exhibit could not load.'), button);
+      return { ok: false, evidence: stepEvidence(card, '', copyCode, false) };
     }
-  });
-
-}
-
-function schedule() {
-  if (!raf) raf = requestAnimationFrame(sync);
+  };
 }
 
 async function startConsole() {
@@ -170,10 +128,10 @@ async function startConsole() {
 }
 
 consoleDetails.ontoggle = () => {
-  queryChapter?.toggleAttribute('data-console-open', consoleDetails.open);
   if (consoleDetails.open) startConsole();
 };
-(queryChapter ?? document.querySelector('#panel-data-science')).append(consoleDetails);
+if (queryChapter) queryChapter.querySelector('.book-text').append(consoleDetails);
+else document.querySelector('#panel-data-science').append(consoleDetails);
 document.addEventListener('click', event => {
   const metric = event.target.closest('[data-metric]');
   const consoleLink = event.target.closest('a[href="#verify"]');
@@ -181,34 +139,69 @@ document.addEventListener('click', event => {
   event.preventDefault();
   revealDiscipline(consoleDetails);
   pendingMetric = metric?.dataset.metric;
-  consoleDetails.open = true;
-  consoleDetails.scrollIntoView();
-  consoleDetails.querySelector('summary').focus({ preventScroll: true });
-  startConsole();
+  if (location.hash !== '#verify') history.pushState(null, '', '#verify');
+  syncChapters();
+});
+const controllers = new Map();
+const stepRoutes = new Map();
+const measurePlots = new ResizeObserver(entries => {
+  for (const { target } of entries) target.closest('.annotated-exhibit')?.fitVisual();
 });
 for (const section of sections) {
-  const figure = section.querySelector('[data-exhibit]');
-  figure.dataset.intro = figure.querySelector('figcaption').textContent;
-  section.classList.add('has-scroll-exhibit');
+  const cards = [...section.querySelectorAll('.step-description')];
+  const controller = chapterControls(section, cards, chapterRenderer(section, cards));
+  controllers.set(section, controller);
+  stepRoutes.set(section.id + '/0', { controller, step: 0 });
+  for (const [index, card] of cards.entries()) {
+    const route = { controller, step: index + 1 };
+    stepRoutes.set(card.id, route);
+    stepRoutes.set(card.firstElementChild.id, route);
+  }
 }
 
 readingClaims = load('data/claims.json');
-async function alignStepLink() {
-  const hash = location.hash;
-  const target = document.getElementById(hash.slice(1));
-  if (!target?.matches('.step-card')) return;
-  const chapter = sections.indexOf(target.closest('.chapter'));
-  await update(chapter, Number(target.dataset.step));
-  if (location.hash !== hash) return;
-  target.scrollIntoView({ behavior: 'instant' });
-  focusTitle(chapter);
-  schedule();
+
+let lastHash;
+function alignStepLink(force = false) {
+  if (!force && location.hash === lastHash) return;
+  lastHash = location.hash;
+  const route = stepRoutes.get(lastHash.slice(1));
+  route?.controller.open(route.step);
 }
 
-initDisciplines(schedule);
-window.addEventListener('hashchange', alignStepLink);
-alignStepLink();
-window.addEventListener('scroll', schedule, { passive: true });
-window.addEventListener('resize', schedule);
-window.addEventListener('load', schedule);
-schedule();
+const detailsToSync = [...document.querySelectorAll('#claims, #best-work, .proof-strip, .chart-details, .sql-section, .book-extra')].map(bookDetails);
+const book = createBookReader(() => syncChapters());
+
+function syncChapters(force = false) {
+  book.open(() => {
+    if (location.hash === '#verify') {
+      consoleDetails.open = true;
+      startConsole();
+    }
+    for (const sync of detailsToSync) sync();
+    alignStepLink(force);
+    for (const [section, controller] of controllers) {
+      if (book.isOpen(section)) controller.initialize();
+      else controller.pause();
+    }
+  }, (page, innerTarget) => {
+    if (innerTarget || stepRoutes.has(location.hash.slice(1))) return;
+    const heading = page.querySelector('.book-text > h2, h1:not([hidden]), :scope > h2');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  });
+}
+
+initDisciplines(syncChapters);
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+  const route = stepRoutes.get(link.hash.slice(1));
+  if (!route) return;
+  event.preventDefault();
+  revealDiscipline(document.getElementById(link.hash.slice(1)));
+  if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+  syncChapters(true);
+});

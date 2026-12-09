@@ -74,10 +74,14 @@ for col, values in zip(z_columns, scaled.T):
     counts, edges = np.histogram(values, bins=10)
     histograms[col] = [[f"{left:.1f} to {right:.1f}", int(count)]
                        for left, right, count in zip(edges[:-1], edges[1:], counts)]
-stage(1, 0, "table", "Student records as collected", dict(rows=records(raw[display].head(10)), counts=raw.Target.value_counts().to_dict()),
+# Include examples from every outcome so readers can see the missing labels.
+raw_sample = pd.concat([raw.loc[raw.Target.eq("Enrolled"), display].head(2),
+                        raw.loc[raw.Target.eq("Dropout"), display].head(3),
+                        raw.loc[raw.Target.eq("Graduate"), display].head(3)])
+stage(1, 0, "table", "Student records as collected", dict(rows=records(raw_sample), counts=raw.Target.value_counts().to_dict()),
       "Real data, made messy on purpose. Every fix below is one I've applied in a real project.")
-stage(1, 1, "table", "Keep the known outcomes", dict(rows=records(known[display].head(10)), counts=known.Target.value_counts().to_dict()))
-stage(1, 2, "table", "Standardized features", dict(rows=records(scaled_rows.head(10)), counts=known.Target.value_counts().to_dict(), histograms=histograms),
+stage(1, 1, "table", "Keep the known outcomes", dict(rows=records(known[display].head(8)), counts=known.Target.value_counts().to_dict()))
+stage(1, 2, "table", "Standardized features", dict(rows=records(scaled_rows.head(8)), counts=known.Target.value_counts().to_dict(), histograms=histograms),
       "Admission grade and approved units are expressed in standard deviations from their respective means.")
 
 sample = known.sample(n=1500, random_state=42)[display].rename_axis("id").reset_index()

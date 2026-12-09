@@ -1,3 +1,4 @@
+import { classInk, classTint } from './class-colors.js';
 import { element as el, link } from './data.js';
 import { keepPoints } from './point-motion.js';
 
@@ -164,8 +165,7 @@ async function boundary(data) {
     if (version !== drawVersion) return;
     const pixel=w/model.size, height=h/model.size;
     for(let y=0;y<model.size;y++)for(let x=0;x<model.size;x++){
-      const p=grid[y*model.size+x]/255;
-      ctx.fillStyle='rgb('+Math.round(255-29*p)+','+Math.round(235+4*p)+','+Math.round(223+29*p)+')';
+      ctx.fillStyle='rgb('+classTint(grid[y*model.size+x]).join(',')+')';
       ctx.fillRect(x*pixel,h-(y+1)*height,pixel+.6,height+.6);
     }
     const errors=bytes(model.errors);
@@ -177,8 +177,8 @@ async function boundary(data) {
       if(cls) {
         ctx.moveTo(px,py-r);ctx.lineTo(px+r,py);ctx.lineTo(px,py+r);ctx.lineTo(px-r,py);ctx.closePath();
       } else ctx.arc(px,py,r,0,2*Math.PI);
-      ctx.strokeStyle=palette[cls];ctx.lineWidth=1.1;
-      ctx.fillStyle=data.split&&isTest?'#fff':palette[cls];
+      ctx.strokeStyle=classInk[cls];ctx.lineWidth=1.1;
+      ctx.fillStyle=data.split&&isTest?'#fff':classInk[cls];
       ctx.fill();ctx.stroke();
       if(error){
         ctx.strokeStyle='#6c2a00';ctx.beginPath();ctx.moveTo(px-4,py-4);ctx.lineTo(px+4,py+4);ctx.moveTo(px+4,py-4);ctx.lineTo(px-4,py+4);ctx.stroke();

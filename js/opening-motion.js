@@ -1,6 +1,7 @@
+import { classColors, classTint } from './class-colors.js';
+
 const quiet = [135, 148, 165];
-const caught = [0, 114, 178];
-const missed = [213, 94, 0];
+const [missed, caught] = classColors;
 
 const mix = (a, b, time) => a.map((value, index) => value + (b[index] - value) * time);
 const clamp = value => Math.max(0, Math.min(1, value));
@@ -24,8 +25,7 @@ function drawBoundary(grid, size) {
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const probability = grid[y * size + x];
-      const color = probability >= 128 ? caught : missed;
-      const [red, green, blue] = mix([255, 255, 255], color, .15);
+      const [red, green, blue] = classTint(probability);
       image.data.set([red, green, blue, 255], ((size - y - 1) * size + x) * 4);
     }
   }
@@ -91,7 +91,6 @@ export function createOpeningMotion() {
   let currentPoints;
   let layers = [];
   let ticket = 0;
-  let visible = false;
 
   function measure() {
     const width = art.clientWidth;
@@ -215,9 +214,9 @@ export function createOpeningMotion() {
     if (!destination || (scene === destination && !frame && art.dataset.motion !== 'animating')) return;
     art.classList.add('is-drawn');
     canvas.hidden = false;
-    if (motion.matches) {
+    if (motion.matches || (!currentPoints && destinationTab === 'data-science' && matchMedia('(max-width: 639px)').matches)) {
       finish();
-    } else if (visible) {
+    } else {
       animate(destination, destinationTab);
     }
   }
@@ -234,11 +233,6 @@ export function createOpeningMotion() {
     return cache.get(tab);
   }
 
-  const intersection = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible && !frame) showDestination();
-  }, { threshold: .12 });
-  intersection.observe(art);
   const resize = new ResizeObserver(paint);
   resize.observe(art);
   motion.addEventListener('change', () => {
