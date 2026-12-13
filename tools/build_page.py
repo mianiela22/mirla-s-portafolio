@@ -313,7 +313,9 @@ page = f'''<!doctype html>
 <div class="matrix-wrap" tabindex="0" role="region" aria-label="Evidence matrix"><table class="evidence-table">
 <thead><tr><th scope="col">Claim</th>{headers}</tr></thead><tbody>{''.join(matrix)}</tbody></table></div></details>
 <details class="closing-details"><summary>More projects</summary>
-<ul class="more-work"><li>OneHope AI localization · Technical co-lead on an assistant for culturally adapting children's books.</li>
+<ul class="more-work"><li>Conlingo with OneHope · Lead technical developer on an AI assistant for culturally adapting children's books.</li>
+<li>Mazapan School · Built the school's database and the app on top of it.</li>
+<li>RA manual chatbot · An AI chatbot that answers questions from the resident assistant manual.</li>
 <li>Miscio student-inquiry chatbot · Tuned tone and length using ranked staff feedback.</li>
 <li><a href="https://github.com/mianiela22/honduras-prospera">Honduras: El Costo de la Vida</a> · A browser game about raising a family on a Honduran budget.</li>
 <li>Study flashcard app</li><li>Smart to-do app</li></ul></details>

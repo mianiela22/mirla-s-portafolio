@@ -6,7 +6,7 @@
       "year": 2026,
       "date_added": "2026-06-29",
       "category": "education",
-      "featured": 1,
+      "featured": 0,
       "role": "Solo project",
       "hook": "Catches 89% of at-risk students after a single semester",
       "summary": "An early-warning model built on 4,424 real student records. I benchmarked logistic regression, random forest and XGBoost, used SHAP to show advisors exactly which factors drive each student's risk, and put the model in a Streamlit app.",
@@ -39,7 +39,7 @@
       "year": 2026,
       "date_added": "2026-12-07",
       "category": "education",
-      "featured": 1,
+      "featured": 0,
       "role": null,
       "hook": "An interactive data science course, taught through Survivor",
       "summary": "I designed and built an intro course that teaches data science through real Survivor data: short episodes, interactive D3 explanations, real vote records, and a Tribal Check quiz in every lesson. The first lessons are live, with databases, SQL and gradient descent next.",
@@ -132,14 +132,14 @@
     },
     {
       "id": "onehope-localization",
-      "title": "OneHope AI Localization",
+      "title": "Conlingo (OneHope)",
       "year": null,
       "date_added": "2026-12-07",
       "category": "nlp",
-      "featured": 0,
-      "role": "Technical co-lead",
-      "hook": "Co-led an AI assistant that culturally adapts children's books",
-      "summary": "As technical co-lead, I helped build an AI assistant that adapts children's books for readers in different cultures and regions.",
+      "featured": 1,
+      "role": "Lead technical developer",
+      "hook": "Led development of Conlingo, an AI assistant that culturally adapts children's books",
+      "summary": "As lead technical developer on Conlingo, a project with OneHope, I led the build of an AI assistant that adapts children's books for readers in different cultures and regions, and owned the project's technical direction.",
       "summary_simple": "Using AI to help children's stories make sense to kids wherever they live.",
       "skills": [
         "nlp",
@@ -234,6 +234,50 @@
       "github": null,
       "demo": null,
       "case_study": null
+    },
+    {
+      "id": "mazapan-school",
+      "title": "Mazapan School Database & App",
+      "year": null,
+      "date_added": "2026-12-13",
+      "category": "app",
+      "featured": 1,
+      "role": null,
+      "hook": "Built a school's entire database, plus the app that runs on it",
+      "summary": "For Mazapan School, I designed and built the school's whole database from the ground up, then developed the app that works on top of it.",
+      "summary_simple": "I gave a school one organized place for its information, and an app to use it.",
+      "skills": [
+        "databases",
+        "app development"
+      ],
+      "rows": [],
+      "github": null,
+      "demo": null,
+      "case_study": null,
+      "writeup": null,
+      "demo_verified": null
+    },
+    {
+      "id": "ra-manual-chatbot",
+      "title": "RA Manual Chatbot",
+      "year": null,
+      "date_added": "2026-12-13",
+      "category": "ml",
+      "featured": 0,
+      "role": "Resident assistant",
+      "hook": "Puts the entire RA manual one question away",
+      "summary": "While working as a resident assistant, I built an AI chatbot that answers questions from the RA manual, so RAs have the policy or procedure they need on hand instead of digging through the document.",
+      "summary_simple": "Ask a question and get the answer from the RA manual right away.",
+      "skills": [
+        "ai",
+        "chatbots"
+      ],
+      "rows": [],
+      "github": null,
+      "demo": null,
+      "case_study": null,
+      "writeup": null,
+      "demo_verified": null
     }
   ],
   "experience": [
@@ -246,7 +290,7 @@
     },
     {
       "org": "OneHope",
-      "role": null,
+      "role": "Lead technical developer",
       "start_year": null,
       "end_year": null,
       "place": null
