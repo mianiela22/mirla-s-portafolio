@@ -13,8 +13,8 @@ groups = catalog["profile"]["skill_groups"]
 
 # Each category has an Okabe-Ito color in css/site.css (.tile[data-category] and friends).
 CATEGORIES = {
-    "education": "Education", "nlp": "Language", "ml": "Machine learning",
-    "teaching": "Teaching", "fun": "Just for fun", "app": "Apps",
+    "education": "Education", "nlp": "Language", "ml": "AI & machine learning",
+    "client": "Client work", "teaching": "Teaching", "fun": "Just for fun", "app": "Apps",
 }
 ACRONYMS = {"ai", "nlp", "sql"}
 display = {tool.lower(): tool for tools in groups.values() for tool in tools}
@@ -149,13 +149,13 @@ page = f'''<!DOCTYPE html>
 <div class="opening-text">
 <p class="opening-kicker">Portfolio · Projects &amp; tools</p>
 <h1 id="page-title">Everything<br> I've built.</h1>
-<p class="promise">From the models behind the portfolio chapters to teaching, chatbots and small apps.</p>
+<p class="promise">From the models behind the portfolio chapters to client work, AI automation, chatbots and apps.</p>
 <p class="identity">Open any tile to see what it is, what I used and where the code lives.</p>
 <div class="opening-actions"><a class="button button-primary" href="#work">Browse the work <span aria-hidden="true">↓</span></a><a class="button" href="#tools">Tools I used <span aria-hidden="true">↓</span></a></div>
 </div>
 <figure class="opening-result project-wall-card">
 <div class="result-heading"><strong>{len(projects)}</strong><span>Projects, by kind</span></div>
-<nav class="project-wall" aria-label="Jump to a project" style="--cols:{min(6, -(-len(projects) // 2))}">{wall}</nav>
+<nav class="project-wall" aria-label="Jump to a project" style="--cols:{next((c for c in (6, 5, 4) if len(projects) % c == 0), 6)}">{wall}</nav>
 <ul class="wall-legend">{legend}</ul>
 <figcaption>Each square is one project. Pick one to open it.</figcaption>
 </figure>

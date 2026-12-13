@@ -180,6 +180,7 @@ button {cursor:pointer}
 [data-category="education"] {--cat:#0072b2}
 [data-category="nlp"] {--cat:#009e73}
 [data-category="ml"] {--cat:#d55e00}
+[data-category="client"] {--cat:#3b4250}
 [data-category="teaching"] {--cat:#cc79a7}
 [data-category="fun"] {--cat:#e69f00}
 [data-category="app"] {--cat:#56b4e9}
