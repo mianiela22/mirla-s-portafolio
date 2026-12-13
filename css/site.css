@@ -185,7 +185,7 @@ button {cursor:pointer}
 [data-category="app"] {--cat:#56b4e9}
 
 .projects-opening .opening-result figcaption {font:400 .875rem/1.5 var(--sans);color:var(--quiet)}
-.project-wall {display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.project-wall {display:grid;grid-template-columns:repeat(var(--cols,5),1fr);gap:10px}
 .project-wall a {
   position:relative;aspect-ratio:1;border-radius:var(--radius-m);background:var(--cat);display:flex;align-items:flex-end;padding:8px;
   text-decoration:none;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .06);

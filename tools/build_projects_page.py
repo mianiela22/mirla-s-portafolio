@@ -155,7 +155,7 @@ page = f'''<!DOCTYPE html>
 </div>
 <figure class="opening-result project-wall-card">
 <div class="result-heading"><strong>{len(projects)}</strong><span>Projects, by kind</span></div>
-<nav class="project-wall" aria-label="Jump to a project">{wall}</nav>
+<nav class="project-wall" aria-label="Jump to a project" style="--cols:{min(6, -(-len(projects) // 2))}">{wall}</nav>
 <ul class="wall-legend">{legend}</ul>
 <figcaption>Each square is one project. Pick one to open it.</figcaption>
 </figure>
