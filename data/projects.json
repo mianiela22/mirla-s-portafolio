@@ -8,9 +8,9 @@
       "category": "education",
       "featured": 1,
       "role": "Solo project",
-      "hook": "Identify students who may need early support",
-      "summary": "Logistic regression, random forest and XGBoost, with SHAP for interpretation.",
-      "summary_simple": "I taught a computer to spot students who might quit college early, so schools can help them in time.",
+      "hook": "Catches 89% of at-risk students after a single semester",
+      "summary": "An early-warning model built on 4,424 real student records. I benchmarked logistic regression, random forest and XGBoost, used SHAP to show advisors exactly which factors drive each student's risk, and put the model in a Streamlit app.",
+      "summary_simple": "I taught a computer to spot students who might drop out, early enough for a school to step in and help.",
       "skills": [
         "python",
         "machine learning",
@@ -41,9 +41,9 @@
       "category": "education",
       "featured": 1,
       "role": null,
-      "hook": "Learn data science through real Survivor data",
-      "summary": "A visual, interactive introduction to data science with short Survivor-themed episodes, interactive explanations and a Tribal Check in each lesson.",
-      "summary_simple": "Learn how to work with data by exploring the votes, tribes and twists on Survivor.",
+      "hook": "An interactive data science course, taught through Survivor",
+      "summary": "I designed and built an intro course that teaches data science through real Survivor data: short episodes, interactive D3 explanations, real vote records, and a Tribal Check quiz in every lesson. The first lessons are live, with databases, SQL and gradient descent next.",
+      "summary_simple": "Learn to work with data by digging into the votes, tribes and twists of Survivor.",
       "skills": [
         "visualization",
         "communication",
@@ -60,7 +60,7 @@
         "problem": "Make introductory data science approachable for learners who are new to the subject.",
         "data": "The course uses real Survivor data to connect concepts to a familiar setting.",
         "method": "Pair short explanations with interactive examples and a quick check for understanding.",
-        "result": "Day One and the history of data science are available in the source repository.",
+        "result": "The first lessons, Day One and the history of data science, are published with interactive examples and a check for understanding in each.",
         "next": "Build the planned lessons on relational databases, SQL and gradient descent."
       },
       "writeup": "https://github.com/mianiela22/Data_Science_For_Everyone#readme"
@@ -73,9 +73,9 @@
       "category": "nlp",
       "featured": 1,
       "role": null,
-      "hook": "Explore the King James Bible with Python and R",
-      "summary": "A natural language processing analysis of the King James Bible using Python and R.",
-      "summary_simple": "Use code to look for patterns in the words of the King James Bible.",
+      "hook": "Topic models and sentiment across all 66 books of the King James Bible",
+      "summary": "An end-to-end NLP pipeline in Python and R. I turned the raw text into a verse-level dataset, then layered on word-frequency analysis with custom tokenization, LDA topic models, book-by-book VADER sentiment and an Old vs. New Testament term comparison.",
+      "summary_simple": "I used code to find the patterns, themes and moods in the words of the King James Bible.",
       "skills": [
         "python",
         "r",
@@ -93,9 +93,9 @@
       "date_added": "2026-12-07",
       "category": "teaching",
       "featured": 0,
-      "role": null,
-      "hook": "Teaching the environmental impact of AI and how to run models locally",
-      "summary": "Workshops on AI’s environmental impact and local AI for the Rice community.",
+      "role": "Graduate consultant",
+      "hook": "Teaching researchers what AI really costs, and how to run it locally",
+      "summary": "As a graduate consultant at Rice University, I lead workshops for researchers on AI's environmental impact and on running models on their own computers, turning a fast-moving topic into practical decisions.",
       "summary_simple": "I help people understand what using AI costs and show them how AI can run on their own computers.",
       "skills": [
         "communication",
@@ -115,8 +115,8 @@
       "category": "ml",
       "featured": 0,
       "role": null,
-      "hook": "A chatbot for student inquiries",
-      "summary": "Chatbot work with Miscio focused on student questions.",
+      "hook": "A student-support chatbot tuned with real staff feedback",
+      "summary": "I worked on Miscio's chatbot for student questions, tuning its tone and answer length from ranked staff feedback so its replies matched what the people answering students actually wanted.",
       "summary_simple": "A chatbot that helps students ask questions and find answers.",
       "skills": [
         "machine learning",
@@ -137,10 +137,10 @@
       "date_added": "2026-12-07",
       "category": "nlp",
       "featured": 0,
-      "role": null,
-      "hook": "Exploring AI for localization",
-      "summary": "AI localization work with OneHope.",
-      "summary_simple": "Working with AI to adapt content for people in different places.",
+      "role": "Technical co-lead",
+      "hook": "Co-led an AI assistant that culturally adapts children's books",
+      "summary": "As technical co-lead, I helped build an AI assistant that adapts children's books for readers in different cultures and regions.",
+      "summary_simple": "Using AI to help children's stories make sense to kids wherever they live.",
       "skills": [
         "nlp",
         "communication"
@@ -160,8 +160,8 @@
       "category": "fun",
       "featured": 0,
       "role": null,
-      "hook": "A closer look at how Survivor is played",
-      "summary": "An analysis of Survivor gameplay in R Markdown.",
+      "hook": "Statistics on how Survivor is really played",
+      "summary": "A statistical deep dive into Survivor gameplay in R Markdown, using data and visualization to look for the patterns behind how players compete.",
       "summary_simple": "Explore the game using data about how people play it.",
       "skills": [
         "r",
@@ -181,9 +181,9 @@
       "category": "fun",
       "featured": 0,
       "role": null,
-      "hook": "Explore the cost of living in Honduras",
-      "summary": "An interactive game about the cost of living in Honduras.",
-      "summary_simple": "Play through decisions about the cost of living in Honduras.",
+      "hook": "A browser game about raising a family on a Honduran budget",
+      "summary": "I designed and built an interactive JavaScript game where players make the everyday choices of raising a family on a Honduran budget, turning the cost of living into decisions they have to make themselves.",
+      "summary_simple": "Try to make ends meet as a family in Honduras, one decision at a time.",
       "skills": [
         "javascript",
         "communication"
@@ -201,8 +201,8 @@
       "category": "education",
       "featured": 0,
       "role": null,
-      "hook": "A flashcard app for studying",
-      "summary": "A study app built around flashcards.",
+      "hook": "A study app built for active recall",
+      "summary": "A flashcard app I built to make studying stick through active recall practice.",
       "summary_simple": "Practice remembering what you’re studying with flashcards.",
       "skills": [
         "app development"
@@ -222,8 +222,8 @@
       "category": "app",
       "featured": 0,
       "role": null,
-      "hook": "An app for organizing tasks",
-      "summary": "A to-do app for keeping track of tasks.",
+      "hook": "A task manager that keeps everything in one place",
+      "summary": "A to-do app I built for capturing and organizing tasks, so nothing that needs doing gets lost.",
       "summary_simple": "Keep the things you need to do in one place.",
       "skills": [
         "app development"
