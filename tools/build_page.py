@@ -1,9 +1,10 @@
 """Build the complete, readable no-JavaScript HTML from claim and profile data."""
 from html import escape
 import json
-from content import DATA as data, ROOT as root, chapter_anchor, published_chapters, read, step_anchor, write_indexes
+from content import DATA as data, ROOT as root, asset_version, chapter_anchor, published_chapters, read, step_anchor, write_indexes
 
 site = read(data / "site.json")
+version = asset_version()
 profile = site["contact"]
 featured = site["featured"]
 published = published_chapters()
@@ -259,9 +260,9 @@ page = f'''<!doctype html>
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/query.css">
-<script type="module" src="js/main.js"></script>
+<link rel="stylesheet" href="css/site.css?v={version}">
+<link rel="stylesheet" href="css/query.css?v={version}">
+<script type="module" src="js/main.js?v={version}"></script>
 </head>
 <body data-tab="data-science">
 <a class="skip" href="#main">Skip to content</a>
