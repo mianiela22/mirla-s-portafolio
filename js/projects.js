@@ -1,0 +1,80 @@
+// Projects page: flip tiles, filter by kind or tool, and jump from the hero squares.
+// Without this script every tile shows its front and back stacked, so nothing is lost.
+const grid = document.querySelector('.tiles');
+const tiles = [...grid.querySelectorAll('.tile')];
+const status = document.querySelector('.filter-status');
+const filterButtons = [...document.querySelectorAll('[data-filter], [data-skill]')];
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+grid.classList.add('is-interactive');
+tiles.forEach(tile => setFlipped(tile, false, false));
+
+function setFlipped(tile, flipped, moveFocus = true) {
+  const front = tile.querySelector('.tile-front');
+  const back = tile.querySelector('.tile-back');
+  tile.classList.toggle('is-flipped', flipped);
+  front.setAttribute('aria-expanded', String(flipped));
+  front.inert = flipped;
+  back.inert = !flipped;
+  if (moveFocus) (flipped ? back.querySelector('.tile-close') : front).focus({ preventScroll: true });
+}
+
+grid.addEventListener('click', event => {
+  const tile = event.target.closest('.tile');
+  if (!tile) return;
+  if (event.target.closest('.tile-front')) setFlipped(tile, true);
+  else if (event.target.closest('.tile-close')) setFlipped(tile, false);
+});
+
+grid.addEventListener('keydown', event => {
+  const tile = event.target.closest('.tile.is-flipped');
+  if (tile && event.key === 'Escape') setFlipped(tile, false);
+});
+
+// Filters: one active at a time, either a kind (category) or a tool (skill).
+function applyFilter(kind, value, label) {
+  let shown = 0;
+  tiles.forEach(tile => {
+    const match = kind === 'all'
+      || (kind === 'category' && tile.dataset.category === value)
+      || (kind === 'skill' && tile.dataset.skills.split('|').includes(value));
+    tile.hidden = !match;
+    if (match) shown += 1;
+  });
+  filterButtons.forEach(button => {
+    const pressed = kind === 'all' ? button.dataset.filter === 'all'
+      : kind === 'category' ? button.dataset.filter === value
+      : button.dataset.skill === value;
+    button.setAttribute('aria-pressed', String(pressed));
+  });
+  status.textContent = kind === 'all' ? '' : `Showing ${shown} of ${tiles.length} · ${label}`;
+}
+
+filterButtons.forEach(button => button.addEventListener('click', () => {
+  const isSkill = 'skill' in button.dataset;
+  const value = isSkill ? button.dataset.skill : button.dataset.filter;
+  const alreadyOn = button.getAttribute('aria-pressed') === 'true';
+  const name = isSkill ? button.querySelector('.usage-name').textContent
+    : [...button.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join('').trim();
+  if (alreadyOn || value === 'all') applyFilter('all');
+  else applyFilter(isSkill ? 'skill' : 'category', value, name);
+  if (isSkill) document.getElementById('work').scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+}));
+
+// Hero squares: scroll to the project and open it.
+document.querySelectorAll('[data-jump]').forEach(link => link.addEventListener('click', event => {
+  const tile = document.getElementById(link.dataset.jump);
+  if (!tile) return;
+  event.preventDefault();
+  if (tile.hidden) applyFilter('all');
+  tile.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'center' });
+  history.replaceState(null, '', '#' + tile.id);
+  setFlipped(tile, true);
+  tile.classList.remove('is-pulse');
+  void tile.offsetWidth;
+  tile.classList.add('is-pulse');
+}));
+
+// Opening the page at #project-id opens that tile.
+const linked = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+if (linked?.classList.contains('tile')) setFlipped(linked, true, false);

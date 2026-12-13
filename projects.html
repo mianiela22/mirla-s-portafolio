@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Projects and tools from Mirla Irias: data science, NLP, teaching and small apps.">
+<meta name="description" content="Projects and tools from Mirla Irias: data science, language, teaching and small apps.">
 <title>Projects and tools · Mirla Irias</title>
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/projects.js"></script>
 </head>
 <body class="projects-body" data-tab="data-science">
 <a class="skip" href="#main">Skip to content</a>
@@ -16,18 +17,224 @@
 <nav aria-label="Main navigation"><a href="index.html">Portfolio</a><a href="projects.html" aria-current="page">Projects</a><a href="index.html#contact">Contact</a></nav></div></header>
 
 <main id="main" class="shell projects-page">
-<section class="projects-intro" aria-labelledby="page-title">
-<p class="kicker">Projects &amp; tools</p>
-<h1 id="page-title">What I've built, and what I built it with.</h1>
-<p>10 projects, from the work behind the portfolio chapters to teaching, chatbots and small apps. <a href="index.html">Back to the portfolio</a></p>
-<p class="projects-jump"><a href="#featured">Featured</a><a href="#more-work">More work</a><a href="#tools">Tools</a></p>
+<section class="opening projects-opening" aria-labelledby="page-title">
+<div class="opening-text">
+<p class="opening-kicker">Portfolio · Projects &amp; tools</p>
+<h1 id="page-title">Everything<br> I've built.</h1>
+<p class="promise">From the models behind the portfolio chapters to teaching, chatbots and small apps.</p>
+<p class="identity">Open any tile to see what it is, what I used and where the code lives.</p>
+<div class="opening-actions"><a class="button button-primary" href="#work">Browse the work <span aria-hidden="true">↓</span></a><a class="button" href="#tools">Tools I used <span aria-hidden="true">↓</span></a></div>
+</div>
+<figure class="opening-result project-wall-card">
+<div class="result-heading"><strong>10</strong><span>Projects, by kind</span></div>
+<nav class="project-wall" aria-label="Jump to a project"><a href="#dropout-prediction" data-category="education" data-jump="dropout-prediction" title="Student Dropout Prediction"><span class="visually-hidden">Student Dropout Prediction</span><span aria-hidden="true">01</span></a><a href="#survivor-course" data-category="education" data-jump="survivor-course" title="Outwit, Outplay, Outcompute: Data Science Through Survivor"><span class="visually-hidden">Outwit, Outplay, Outcompute: Data Science Through Survivor</span><span aria-hidden="true">02</span></a><a href="#bible-nlp" data-category="nlp" data-jump="bible-nlp" title="Bible NLP Analysis"><span class="visually-hidden">Bible NLP Analysis</span><span aria-hidden="true">03</span></a><a href="#rice-ai-workshops" data-category="teaching" data-jump="rice-ai-workshops" title="Rice AI Workshops"><span class="visually-hidden">Rice AI Workshops</span><span aria-hidden="true">04</span></a><a href="#miscio-chatbot" data-category="ml" data-jump="miscio-chatbot" title="Miscio Student-Inquiry Chatbot"><span class="visually-hidden">Miscio Student-Inquiry Chatbot</span><span aria-hidden="true">05</span></a><a href="#onehope-localization" data-category="nlp" data-jump="onehope-localization" title="OneHope AI Localization"><span class="visually-hidden">OneHope AI Localization</span><span aria-hidden="true">06</span></a><a href="#survivor-analysis" data-category="fun" data-jump="survivor-analysis" title="Survivor Gameplay Analysis"><span class="visually-hidden">Survivor Gameplay Analysis</span><span aria-hidden="true">07</span></a><a href="#honduras-game" data-category="fun" data-jump="honduras-game" title="Honduras: El Costo de la Vida"><span class="visually-hidden">Honduras: El Costo de la Vida</span><span aria-hidden="true">08</span></a><a href="#flashcards" data-category="education" data-jump="flashcards" title="Study Flashcard App"><span class="visually-hidden">Study Flashcard App</span><span aria-hidden="true">09</span></a><a href="#smart-todo" data-category="app" data-jump="smart-todo" title="Smart To-Do App"><span class="visually-hidden">Smart To-Do App</span><span aria-hidden="true">10</span></a></nav>
+<ul class="wall-legend"><li data-category="education"><i aria-hidden="true"></i>Education<span>3</span></li><li data-category="nlp"><i aria-hidden="true"></i>Language<span>2</span></li><li data-category="ml"><i aria-hidden="true"></i>Machine learning<span>1</span></li><li data-category="teaching"><i aria-hidden="true"></i>Teaching<span>1</span></li><li data-category="fun"><i aria-hidden="true"></i>Just for fun<span>2</span></li><li data-category="app"><i aria-hidden="true"></i>Apps<span>1</span></li></ul>
+<figcaption>Each square is one project. Pick one to open it.</figcaption>
+</figure>
 </section>
-<section class="projects-section" id="featured" aria-labelledby="featured-title"><h2 id="featured-title">Featured</h2>
-<ul class="project-grid"><li class="project-card" id="dropout-prediction"><p class="project-meta">Education · 2026 · Solo project</p><h3>Student Dropout Prediction</h3><p class="project-summary">Logistic regression, random forest and XGBoost, with SHAP for interpretation.</p><p class="project-result"><strong>Result</strong> The first-semester model reaches 0.948 AUC and 89% recall for at-risk students.</p><ul class="chips"><li>Python</li><li>Machine learning</li><li>Statistics</li><li>SHAP</li><li>Streamlit</li></ul><p class="project-links"><a href="https://github.com/mianiela22/student-dropout-prediction">Code <span aria-hidden="true">↗</span></a> <a href="https://github.com/mianiela22/student-dropout-prediction#readme">Read more <span aria-hidden="true">↗</span></a></p></li><li class="project-card" id="survivor-course"><p class="project-meta">Education · 2026</p><h3>Outwit, Outplay, Outcompute: Data Science Through Survivor</h3><p class="project-summary">A visual, interactive introduction to data science with short Survivor-themed episodes, interactive explanations and a Tribal Check in each lesson.</p><p class="project-result"><strong>Result</strong> Day One and the history of data science are available in the source repository.</p><ul class="chips"><li>Visualization</li><li>Communication</li><li>JavaScript</li><li>D3</li><li>SQL</li></ul><p class="project-links"><a href="https://github.com/mianiela22/Data_Science_For_Everyone">Code <span aria-hidden="true">↗</span></a> <a href="https://github.com/mianiela22/Data_Science_For_Everyone#readme">Read more <span aria-hidden="true">↗</span></a></p></li><li class="project-card" id="bible-nlp"><p class="project-meta">Natural language processing · 2026</p><h3>Bible NLP Analysis</h3><p class="project-summary">A natural language processing analysis of the King James Bible using Python and R.</p><ul class="chips"><li>Python</li><li>R</li><li>NLP</li></ul><p class="project-links"><a href="https://github.com/mianiela22/bible-nlp-analysis">Code <span aria-hidden="true">↗</span></a></p></li></ul></section>
-<section class="projects-section" id="more-work" aria-labelledby="more-title"><h2 id="more-title">More work</h2>
-<ul class="project-grid"><li class="project-card" id="rice-ai-workshops"><p class="project-meta">Teaching</p><h3>Rice AI Workshops</h3><p class="project-summary">Workshops on AI’s environmental impact and local AI for the Rice community.</p><ul class="chips"><li>Communication</li><li>Teaching</li><li>AI</li></ul></li><li class="project-card" id="miscio-chatbot"><p class="project-meta">Machine learning</p><h3>Miscio Student-Inquiry Chatbot</h3><p class="project-summary">Chatbot work with Miscio focused on student questions.</p><ul class="chips"><li>Machine learning</li><li>NLP</li></ul></li><li class="project-card" id="onehope-localization"><p class="project-meta">Natural language processing</p><h3>OneHope AI Localization</h3><p class="project-summary">AI localization work with OneHope.</p><ul class="chips"><li>NLP</li><li>Communication</li></ul></li><li class="project-card" id="survivor-analysis"><p class="project-meta">Just for fun</p><h3>Survivor Gameplay Analysis</h3><p class="project-summary">An analysis of Survivor gameplay in R Markdown.</p><ul class="chips"><li>R</li><li>Statistics</li><li>Visualization</li></ul></li><li class="project-card" id="honduras-game"><p class="project-meta">Just for fun · 2026</p><h3>Honduras: El Costo de la Vida</h3><p class="project-summary">An interactive game about the cost of living in Honduras.</p><ul class="chips"><li>JavaScript</li><li>Communication</li></ul><p class="project-links"><a href="https://github.com/mianiela22/honduras-prospera">Code <span aria-hidden="true">↗</span></a></p></li><li class="project-card" id="flashcards"><p class="project-meta">Education</p><h3>Study Flashcard App</h3><p class="project-summary">A study app built around flashcards.</p><ul class="chips"><li>App development</li></ul></li><li class="project-card" id="smart-todo"><p class="project-meta">App</p><h3>Smart To-Do App</h3><p class="project-summary">A to-do app for keeping track of tasks.</p><ul class="chips"><li>App development</li></ul></li></ul></section>
-<section class="projects-section" id="tools" aria-labelledby="tools-title"><h2 id="tools-title">Tools</h2>
-<div class="tool-groups"><div class="tool-group"><h3>Languages</h3><ul class="chips"><li>Python</li><li>R</li><li>SQL</li><li>JavaScript</li></ul></div><div class="tool-group"><h3>Methods</h3><ul class="chips"><li>Machine learning</li><li>NLP</li><li>Statistics</li><li>SHAP</li></ul></div><div class="tool-group"><h3>Tools</h3><ul class="chips"><li>pandas</li><li>scikit-learn</li><li>Streamlit</li><li>D3</li><li>Git</li></ul></div><div class="tool-group"><h3>Spoken</h3><ul class="chips"><li>English</li><li>Spanish</li></ul></div></div></section>
+
+<section class="projects-section" id="work" aria-labelledby="work-title">
+<div class="projects-heading"><h2 id="work-title">The work</h2><div class="project-filters" role="group" aria-label="Filter projects by kind"><button type="button" data-filter="all" aria-pressed="true">All<span>10</span></button><button type="button" data-filter="education" data-category="education" aria-pressed="false"><i aria-hidden="true"></i>Education<span>3</span></button><button type="button" data-filter="nlp" data-category="nlp" aria-pressed="false"><i aria-hidden="true"></i>Language<span>2</span></button><button type="button" data-filter="ml" data-category="ml" aria-pressed="false"><i aria-hidden="true"></i>Machine learning<span>1</span></button><button type="button" data-filter="teaching" data-category="teaching" aria-pressed="false"><i aria-hidden="true"></i>Teaching<span>1</span></button><button type="button" data-filter="fun" data-category="fun" aria-pressed="false"><i aria-hidden="true"></i>Just for fun<span>2</span></button><button type="button" data-filter="app" data-category="app" aria-pressed="false"><i aria-hidden="true"></i>Apps<span>1</span></button></div></div>
+<p class="filter-status" role="status"></p>
+<ul class="tiles"><li class="tile" id="dropout-prediction" data-category="education" data-skills="python|machine learning|statistics|shap|streamlit">
+<div class="tile-inner">
+<button type="button" class="tile-face tile-front" aria-expanded="false" aria-controls="dropout-prediction-back">
+<span class="tile-art" aria-hidden="true"><i class="l0"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i></span>
+<span class="tile-meta"><span class="tile-number">01</span>Education · 2026</span>
+<span class="tile-title">Student Dropout Prediction</span>
+<span class="tile-hook">Identify students who may need early support</span>
+<span class="tile-tools"><span class="visually-hidden">Tools: </span>Python · Machine learning · Statistics · SHAP · Streamlit</span>
+<span class="tile-foot"><span class="tile-badge">Featured</span><span class="tile-hint">Details <span aria-hidden="true">↻</span></span></span>
+</button>
+<div class="tile-face tile-back" id="dropout-prediction-back" role="group" aria-label="Student Dropout Prediction">
+<p class="tile-meta"><span class="tile-number">01</span>Education · Solo project</p>
+<h3>Student Dropout Prediction</h3>
+<p class="tile-summary">Logistic regression, random forest and XGBoost, with SHAP for interpretation.</p>
+<p class="tile-result"><strong>Result</strong> The first-semester model reaches 0.948 AUC and 89% recall for at-risk students.</p>
+<p class="tile-plain"><strong>In plain words</strong> I taught a computer to spot students who might quit college early, so schools can help them in time.</p>
+<div class="tile-actions"><a href="https://github.com/mianiela22/student-dropout-prediction">Code <span aria-hidden="true">↗</span></a><a href="https://github.com/mianiela22/student-dropout-prediction#readme">Read more <span aria-hidden="true">↗</span></a><button type="button" class="tile-close">Flip back <span aria-hidden="true">↺</span></button></div>
+</div>
+</div>
+</li><li class="tile" id="survivor-course" data-category="education" data-skills="visualization|communication|javascript|d3|sql">
+<div class="tile-inner">
+<button type="button" class="tile-face tile-front" aria-expanded="false" aria-controls="survivor-course-back">
+<span class="tile-art" aria-hidden="true"><i class="l0"></i><i class="l3"></i><i class="l3"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l3"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l3"></i></span>
+<span class="tile-meta"><span class="tile-number">02</span>Education · 2026</span>
+<span class="tile-title">Outwit, Outplay, Outcompute: Data Science Through Survivor</span>
+<span class="tile-hook">Learn data science through real Survivor data</span>
+<span class="tile-tools"><span class="visually-hidden">Tools: </span>Visualization · Communication · JavaScript · D3 · SQL</span>
+<span class="tile-foot"><span class="tile-badge">Featured</span><span class="tile-hint">Details <span aria-hidden="true">↻</span></span></span>
+</button>
+<div class="tile-face tile-back" id="survivor-course-back" role="group" aria-label="Outwit, Outplay, Outcompute: Data Science Through Survivor">
+<p class="tile-meta"><span class="tile-number">02</span>Education</p>
+<h3>Outwit, Outplay, Outcompute: Data Science Through Survivor</h3>
+<p class="tile-summary">A visual, interactive introduction to data science with short Survivor-themed episodes, interactive explanations and a Tribal Check in each lesson.</p>
+<p class="tile-result"><strong>Result</strong> Day One and the history of data science are available in the source repository.</p>
+<p class="tile-plain"><strong>In plain words</strong> Learn how to work with data by exploring the votes, tribes and twists on Survivor.</p>
+<div class="tile-actions"><a href="https://github.com/mianiela22/Data_Science_For_Everyone">Code <span aria-hidden="true">↗</span></a><a href="https://github.com/mianiela22/Data_Science_For_Everyone#readme">Read more <span aria-hidden="true">↗</span></a><button type="button" class="tile-close">Flip back <span aria-hidden="true">↺</span></button></div>
+</div>
+</div>
+</li><li class="tile" id="bible-nlp" data-category="nlp" data-skills="python|r|nlp">
+<div class="tile-inner">
+<button type="button" class="tile-face tile-front" aria-expanded="false" aria-controls="bible-nlp-back">
+<span class="tile-art" aria-hidden="true"><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l3"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i></span>
+<span class="tile-meta"><span class="tile-number">03</span>Language · 2026</span>
+<span class="tile-title">Bible NLP Analysis</span>
+<span class="tile-hook">Explore the King James Bible with Python and R</span>
+<span class="tile-tools"><span class="visually-hidden">Tools: </span>Python · R · NLP</span>
+<span class="tile-foot"><span class="tile-badge">Featured</span><span class="tile-hint">Details <span aria-hidden="true">↻</span></span></span>
+</button>
+<div class="tile-face tile-back" id="bible-nlp-back" role="group" aria-label="Bible NLP Analysis">
+<p class="tile-meta"><span class="tile-number">03</span>Language</p>
+<h3>Bible NLP Analysis</h3>
+<p class="tile-summary">A natural language processing analysis of the King James Bible using Python and R.</p>
+
+<p class="tile-plain"><strong>In plain words</strong> Use code to look for patterns in the words of the King James Bible.</p>
+<div class="tile-actions"><a href="https://github.com/mianiela22/bible-nlp-analysis">Code <span aria-hidden="true">↗</span></a><button type="button" class="tile-close">Flip back <span aria-hidden="true">↺</span></button></div>
+</div>
+</div>
+</li><li class="tile" id="rice-ai-workshops" data-category="teaching" data-skills="communication|teaching|ai">
+<div class="tile-inner">
+<button type="button" class="tile-face tile-front" aria-expanded="false" aria-controls="rice-ai-workshops-back">
+<span class="tile-art" aria-hidden="true"><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l0"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l0"></i></span>
+<span class="tile-meta"><span class="tile-number">04</span>Teaching</span>
+<span class="tile-title">Rice AI Workshops</span>
+<span class="tile-hook">Teaching the environmental impact of AI and how to run models locally</span>
+<span class="tile-tools"><span class="visually-hidden">Tools: </span>Communication · Teaching · AI</span>
+<span class="tile-foot"><span></span><span class="tile-hint">Details <span aria-hidden="true">↻</span></span></span>
+</button>
+<div class="tile-face tile-back" id="rice-ai-workshops-back" role="group" aria-label="Rice AI Workshops">
+<p class="tile-meta"><span class="tile-number">04</span>Teaching</p>
+<h3>Rice AI Workshops</h3>
+<p class="tile-summary">Workshops on AI’s environmental impact and local AI for the Rice community.</p>
+
+<p class="tile-plain"><strong>In plain words</strong> I help people understand what using AI costs and show them how AI can run on their own computers.</p>
+<div class="tile-actions"><button type="button" class="tile-close">Flip back <span aria-hidden="true">↺</span></button></div>
+</div>
+</div>
+</li><li class="tile" id="miscio-chatbot" data-category="ml" data-skills="machine learning|nlp">
+<div class="tile-inner">
+<button type="button" class="tile-face tile-front" aria-expanded="false" aria-controls="miscio-chatbot-back">
+<span class="tile-art" aria-hidden="true"><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l3"></i><i class="l0"></i><i class="l3"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i></span>
+<span class="tile-meta"><span class="tile-number">05</span>Machine learning</span>
+<span class="tile-title">Miscio Student-Inquiry Chatbot</span>
+<span class="tile-hook">A chatbot for student inquiries</span>
+<span class="tile-tools"><span class="visually-hidden">Tools: </span>Machine learning · NLP</span>
+<span class="tile-foot"><span></span><span class="tile-hint">Details <span aria-hidden="true">↻</span></span></span>
+</button>
+<div class="tile-face tile-back" id="miscio-chatbot-back" role="group" aria-label="Miscio Student-Inquiry Chatbot">
+<p class="tile-meta"><span class="tile-number">05</span>Machine learning</p>
+<h3>Miscio Student-Inquiry Chatbot</h3>
+<p class="tile-summary">Chatbot work with Miscio focused on student questions.</p>
+
+<p class="tile-plain"><strong>In plain words</strong> A chatbot that helps students ask questions and find answers.</p>
+<div class="tile-actions"><button type="button" class="tile-close">Flip back <span aria-hidden="true">↺</span></button></div>
+</div>
+</div>
+</li><li class="tile" id="onehope-localization" data-category="nlp" data-skills="nlp|communication">
+<div class="tile-inner">
+<button type="button" class="tile-face tile-front" aria-expanded="false" aria-controls="onehope-localization-back">
+<span class="tile-art" aria-hidden="true"><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l2"></i><i class="l3"></i><i class="l0"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i></span>
+<span class="tile-meta"><span class="tile-number">06</span>Language</span>
+<span class="tile-title">OneHope AI Localization</span>
+<span class="tile-hook">Exploring AI for localization</span>
+<span class="tile-tools"><span class="visually-hidden">Tools: </span>NLP · Communication</span>
+<span class="tile-foot"><span></span><span class="tile-hint">Details <span aria-hidden="true">↻</span></span></span>
+</button>
+<div class="tile-face tile-back" id="onehope-localization-back" role="group" aria-label="OneHope AI Localization">
+<p class="tile-meta"><span class="tile-number">06</span>Language</p>
+<h3>OneHope AI Localization</h3>
+<p class="tile-summary">AI localization work with OneHope.</p>
+
+<p class="tile-plain"><strong>In plain words</strong> Working with AI to adapt content for people in different places.</p>
+<div class="tile-actions"><button type="button" class="tile-close">Flip back <span aria-hidden="true">↺</span></button></div>
+</div>
+</div>
+</li><li class="tile" id="survivor-analysis" data-category="fun" data-skills="r|statistics|visualization">
+<div class="tile-inner">
+<button type="button" class="tile-face tile-front" aria-expanded="false" aria-controls="survivor-analysis-back">
+<span class="tile-art" aria-hidden="true"><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l3"></i><i class="l0"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l0"></i></span>
+<span class="tile-meta"><span class="tile-number">07</span>Just for fun</span>
+<span class="tile-title">Survivor Gameplay Analysis</span>
+<span class="tile-hook">A closer look at how Survivor is played</span>
+<span class="tile-tools"><span class="visually-hidden">Tools: </span>R · Statistics · Visualization</span>
+<span class="tile-foot"><span></span><span class="tile-hint">Details <span aria-hidden="true">↻</span></span></span>
+</button>
+<div class="tile-face tile-back" id="survivor-analysis-back" role="group" aria-label="Survivor Gameplay Analysis">
+<p class="tile-meta"><span class="tile-number">07</span>Just for fun</p>
+<h3>Survivor Gameplay Analysis</h3>
+<p class="tile-summary">An analysis of Survivor gameplay in R Markdown.</p>
+
+<p class="tile-plain"><strong>In plain words</strong> Explore the game using data about how people play it.</p>
+<div class="tile-actions"><button type="button" class="tile-close">Flip back <span aria-hidden="true">↺</span></button></div>
+</div>
+</div>
+</li><li class="tile" id="honduras-game" data-category="fun" data-skills="javascript|communication">
+<div class="tile-inner">
+<button type="button" class="tile-face tile-front" aria-expanded="false" aria-controls="honduras-game-back">
+<span class="tile-art" aria-hidden="true"><i class="l0"></i><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l2"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l1"></i><i class="l0"></i><i class="l3"></i><i class="l1"></i></span>
+<span class="tile-meta"><span class="tile-number">08</span>Just for fun · 2026</span>
+<span class="tile-title">Honduras: El Costo de la Vida</span>
+<span class="tile-hook">Explore the cost of living in Honduras</span>
+<span class="tile-tools"><span class="visually-hidden">Tools: </span>JavaScript · Communication</span>
+<span class="tile-foot"><span></span><span class="tile-hint">Details <span aria-hidden="true">↻</span></span></span>
+</button>
+<div class="tile-face tile-back" id="honduras-game-back" role="group" aria-label="Honduras: El Costo de la Vida">
+<p class="tile-meta"><span class="tile-number">08</span>Just for fun</p>
+<h3>Honduras: El Costo de la Vida</h3>
+<p class="tile-summary">An interactive game about the cost of living in Honduras.</p>
+
+<p class="tile-plain"><strong>In plain words</strong> Play through decisions about the cost of living in Honduras.</p>
+<div class="tile-actions"><a href="https://github.com/mianiela22/honduras-prospera">Code <span aria-hidden="true">↗</span></a><button type="button" class="tile-close">Flip back <span aria-hidden="true">↺</span></button></div>
+</div>
+</div>
+</li><li class="tile" id="flashcards" data-category="education" data-skills="app development">
+<div class="tile-inner">
+<button type="button" class="tile-face tile-front" aria-expanded="false" aria-controls="flashcards-back">
+<span class="tile-art" aria-hidden="true"><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l0"></i><i class="l2"></i></span>
+<span class="tile-meta"><span class="tile-number">09</span>Education</span>
+<span class="tile-title">Study Flashcard App</span>
+<span class="tile-hook">A flashcard app for studying</span>
+<span class="tile-tools"><span class="visually-hidden">Tools: </span>App development</span>
+<span class="tile-foot"><span></span><span class="tile-hint">Details <span aria-hidden="true">↻</span></span></span>
+</button>
+<div class="tile-face tile-back" id="flashcards-back" role="group" aria-label="Study Flashcard App">
+<p class="tile-meta"><span class="tile-number">09</span>Education</p>
+<h3>Study Flashcard App</h3>
+<p class="tile-summary">A study app built around flashcards.</p>
+
+<p class="tile-plain"><strong>In plain words</strong> Practice remembering what you’re studying with flashcards.</p>
+<div class="tile-actions"><button type="button" class="tile-close">Flip back <span aria-hidden="true">↺</span></button></div>
+</div>
+</div>
+</li><li class="tile" id="smart-todo" data-category="app" data-skills="app development">
+<div class="tile-inner">
+<button type="button" class="tile-face tile-front" aria-expanded="false" aria-controls="smart-todo-back">
+<span class="tile-art" aria-hidden="true"><i class="l2"></i><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l2"></i><i class="l1"></i><i class="l0"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l3"></i><i class="l0"></i><i class="l0"></i><i class="l0"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l2"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l0"></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l3"></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i class="l2"></i></span>
+<span class="tile-meta"><span class="tile-number">10</span>Apps</span>
+<span class="tile-title">Smart To-Do App</span>
+<span class="tile-hook">An app for organizing tasks</span>
+<span class="tile-tools"><span class="visually-hidden">Tools: </span>App development</span>
+<span class="tile-foot"><span></span><span class="tile-hint">Details <span aria-hidden="true">↻</span></span></span>
+</button>
+<div class="tile-face tile-back" id="smart-todo-back" role="group" aria-label="Smart To-Do App">
+<p class="tile-meta"><span class="tile-number">10</span>Apps</p>
+<h3>Smart To-Do App</h3>
+<p class="tile-summary">A to-do app for keeping track of tasks.</p>
+
+<p class="tile-plain"><strong>In plain words</strong> Keep the things you need to do in one place.</p>
+<div class="tile-actions"><button type="button" class="tile-close">Flip back <span aria-hidden="true">↺</span></button></div>
+</div>
+</div>
+</li></ul>
+</section>
+
+<section class="projects-section" id="tools" aria-labelledby="tools-title">
+<div class="projects-heading"><h2 id="tools-title">What I used, and where</h2><p>Each square is a project that used the tool, in the color of its kind. Pick a tool to show only those projects.</p></div>
+<ul class="usage"><li><button type="button" data-skill="communication" aria-pressed="false"><span class="usage-name">Communication</span><span class="usage-squares" aria-hidden="true"><i data-category="education"></i><i data-category="teaching"></i><i data-category="nlp"></i><i data-category="fun"></i></span><span class="usage-count">4 projects</span></button></li><li><button type="button" data-skill="nlp" aria-pressed="false"><span class="usage-name">NLP</span><span class="usage-squares" aria-hidden="true"><i data-category="nlp"></i><i data-category="ml"></i><i data-category="nlp"></i></span><span class="usage-count">3 projects</span></button></li><li><button type="button" data-skill="app development" aria-pressed="false"><span class="usage-name">App development</span><span class="usage-squares" aria-hidden="true"><i data-category="education"></i><i data-category="app"></i></span><span class="usage-count">2 projects</span></button></li><li><button type="button" data-skill="javascript" aria-pressed="false"><span class="usage-name">JavaScript</span><span class="usage-squares" aria-hidden="true"><i data-category="education"></i><i data-category="fun"></i></span><span class="usage-count">2 projects</span></button></li><li><button type="button" data-skill="machine learning" aria-pressed="false"><span class="usage-name">Machine learning</span><span class="usage-squares" aria-hidden="true"><i data-category="education"></i><i data-category="ml"></i></span><span class="usage-count">2 projects</span></button></li><li><button type="button" data-skill="python" aria-pressed="false"><span class="usage-name">Python</span><span class="usage-squares" aria-hidden="true"><i data-category="education"></i><i data-category="nlp"></i></span><span class="usage-count">2 projects</span></button></li><li><button type="button" data-skill="r" aria-pressed="false"><span class="usage-name">R</span><span class="usage-squares" aria-hidden="true"><i data-category="nlp"></i><i data-category="fun"></i></span><span class="usage-count">2 projects</span></button></li><li><button type="button" data-skill="statistics" aria-pressed="false"><span class="usage-name">Statistics</span><span class="usage-squares" aria-hidden="true"><i data-category="education"></i><i data-category="fun"></i></span><span class="usage-count">2 projects</span></button></li><li><button type="button" data-skill="visualization" aria-pressed="false"><span class="usage-name">Visualization</span><span class="usage-squares" aria-hidden="true"><i data-category="education"></i><i data-category="fun"></i></span><span class="usage-count">2 projects</span></button></li><li><button type="button" data-skill="ai" aria-pressed="false"><span class="usage-name">AI</span><span class="usage-squares" aria-hidden="true"><i data-category="teaching"></i></span><span class="usage-count">1 project</span></button></li><li><button type="button" data-skill="d3" aria-pressed="false"><span class="usage-name">D3</span><span class="usage-squares" aria-hidden="true"><i data-category="education"></i></span><span class="usage-count">1 project</span></button></li><li><button type="button" data-skill="shap" aria-pressed="false"><span class="usage-name">SHAP</span><span class="usage-squares" aria-hidden="true"><i data-category="education"></i></span><span class="usage-count">1 project</span></button></li><li><button type="button" data-skill="sql" aria-pressed="false"><span class="usage-name">SQL</span><span class="usage-squares" aria-hidden="true"><i data-category="education"></i></span><span class="usage-count">1 project</span></button></li><li><button type="button" data-skill="streamlit" aria-pressed="false"><span class="usage-name">Streamlit</span><span class="usage-squares" aria-hidden="true"><i data-category="education"></i></span><span class="usage-count">1 project</span></button></li><li><button type="button" data-skill="teaching" aria-pressed="false"><span class="usage-name">Teaching</span><span class="usage-squares" aria-hidden="true"><i data-category="teaching"></i></span><span class="usage-count">1 project</span></button></li></ul>
+<dl class="toolkit"><div><dt>Also in my toolkit</dt><dd><ul class="chips"><li>pandas</li><li>scikit-learn</li><li>Git</li></ul></dd></div><div><dt>Languages I speak</dt><dd><ul class="chips"><li>English</li><li>Spanish</li></ul></dd></div></dl>
+</section>
+
 <section class="contact" id="contact"><p class="kicker">Contact</p><h2>If any of this is useful to your team, I'd like to talk.</h2><div class="actions"><a class="button button-primary" href="mailto:mirla.irias@gmail.com">Email <span aria-hidden="true">↗</span></a><a class="button" href="https://www.linkedin.com/in/mirla-irias-carbajal-917168295/">LinkedIn <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/mianiela22">GitHub <span aria-hidden="true">↗</span></a></div></section>
 </main>
 <footer class="shell footer"><span>Built from <code>data/projects.json</code>.</span><a href="https://github.com/mianiela22/mirla-s-portafolio">View source ↗</a></footer>
