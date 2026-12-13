@@ -3,9 +3,10 @@ from collections import Counter
 from hashlib import sha256
 from html import escape
 
-from content import DATA as data, ROOT as root, read
+from content import DATA as data, ROOT as root, asset_version, read
 
 site = read(data / "site.json")
+version = asset_version()
 catalog = read(data / "projects.json")
 contact = site["contact"]
 name = escape(site["name"])
@@ -151,8 +152,8 @@ page = f'''<!DOCTYPE html>
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css">
-<script type="module" src="js/projects.js"></script>
+<link rel="stylesheet" href="css/site.css?v={version}">
+<script type="module" src="js/projects.js?v={version}"></script>
 </head>
 <body class="projects-body" data-tab="data-science">
 <a class="skip" href="#main">Skip to content</a>

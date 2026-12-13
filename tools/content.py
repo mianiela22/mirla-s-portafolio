@@ -6,6 +6,16 @@ DATA = ROOT / "data"
 STAGE_FOLDERS = {"data-science": "stages", "ai": "ai", "mathematics": "math"}
 RUNTIME_FILES = {"data-science": "claims.json", "ai": "ai/claims.json", "mathematics": "math/claims.json"}
 
+def asset_version():
+    """Short hash of every stylesheet and script, appended to their URLs so browsers
+    never pair a new page with a stale cached file."""
+    from hashlib import sha256
+    digest = sha256()
+    for path in sorted([*ROOT.glob("css/*.css"), *ROOT.glob("js/*.js")]):
+        digest.update(path.read_bytes())
+    return digest.hexdigest()[:10]
+
+
 def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
