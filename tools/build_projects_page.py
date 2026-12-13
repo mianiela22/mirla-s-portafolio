@@ -41,6 +41,20 @@ def pattern(project_id):
         f'<i class="l{bits[index] % 4}"></i>' for index in range(32)) + "</span>"
 
 
+def shots(project):
+    """Front preview: the first three screenshots, decorative (the back has the labelled gallery)."""
+    return '<span class="tile-shots" aria-hidden="true">' + "".join(
+        f'<img src="{attr(i["src"])}" alt="" width="{i["width"]}" height="{i["height"]}" loading="lazy">'
+        for i in project["images"][:3]) + "</span>"
+
+
+def gallery(project):
+    items = "".join(
+        f'<li><a href="{attr(i["src"])}" data-shot><img src="{attr(i["src"])}" alt="{attr(i["alt"])}" width="{i["width"]}" height="{i["height"]}" loading="lazy"></a></li>'
+        for i in project["images"])
+    return f'<p class="tile-gallery-label">Screens <span>{len(project["images"])}</span></p><ul class="tile-gallery">{items}</ul>'
+
+
 def link(url, text):
     return f'<a href="{attr(url)}">{text} <span aria-hidden="true">↗</span></a>'
 
@@ -70,7 +84,7 @@ def tile(index, project):
     return f'''<li class="tile" id="{pid}" data-category="{attr(category)}" data-skills="{attr("|".join(project["skills"]))}">
 <div class="tile-inner">
 <button type="button" class="tile-face tile-front" aria-expanded="false" aria-controls="{pid}-back">
-{pattern(project["id"])}
+{shots(project) if project.get("images") else pattern(project["id"])}
 <span class="tile-meta"><span class="tile-number">{number}</span>{escape(" · ".join(m for m in meta if m))}</span>
 <span class="tile-title">{title}</span>
 {f'<span class="tile-hook">{escape(project["hook"])}</span>' if project.get("hook") else ""}
@@ -82,6 +96,7 @@ def tile(index, project):
 <h3>{title}</h3>
 <p class="tile-summary">{escape(project["summary"])}</p>
 {f'<p class="tile-result"><strong>Result</strong> {escape(result)}</p>' if result else ""}
+{gallery(project) if project.get("images") else ""}
 {f'<p class="tile-plain"><strong>In plain words</strong> {escape(project["summary_simple"])}</p>' if project.get("summary_simple") else ""}
 <div class="tile-actions">{"".join(links)}<button type="button" class="tile-close">Flip back <span aria-hidden="true">↺</span></button></div>
 </div>
@@ -175,6 +190,10 @@ page = f'''<!DOCTYPE html>
 
 <section class="contact" id="contact"><p class="kicker">Contact</p><h2>If any of this is useful to your team, I'd like to talk.</h2><div class="actions">{buttons}</div></section>
 </main>
+<dialog class="lightbox" aria-label="Screenshot viewer">
+<figure><img src="" alt=""><figcaption></figcaption></figure>
+<div class="lightbox-bar"><button type="button" data-step="-1" aria-label="Previous screenshot">←</button><span class="lightbox-count"></span><button type="button" data-step="1" aria-label="Next screenshot">→</button><button type="button" class="lightbox-close" aria-label="Close">Close</button></div>
+</dialog>
 <footer class="shell footer"><span>Built from <code>data/projects.json</code>.</span><a href="https://github.com/mianiela22/mirla-s-portafolio">View source ↗</a></footer>
 </body></html>
 '''

@@ -78,3 +78,40 @@ document.querySelectorAll('[data-jump]').forEach(link => link.addEventListener('
 // Opening the page at #project-id opens that tile.
 const linked = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
 if (linked?.classList.contains('tile')) setFlipped(linked, true, false);
+
+// Screenshot viewer: thumbnails on a tile's back open here; without JS they are plain image links.
+const viewer = document.querySelector('.lightbox');
+if (viewer) {
+  const image = viewer.querySelector('img');
+  const caption = viewer.querySelector('figcaption');
+  const count = viewer.querySelector('.lightbox-count');
+  let shots = [];
+  let index = 0;
+
+  function show(next) {
+    index = (next + shots.length) % shots.length;
+    const thumb = shots[index].querySelector('img');
+    image.src = shots[index].href;
+    image.alt = thumb.alt;
+    caption.textContent = thumb.alt;
+    count.textContent = `${index + 1} / ${shots.length}`;
+  }
+
+  document.addEventListener('click', event => {
+    const shot = event.target.closest('[data-shot]');
+    if (!shot) return;
+    event.preventDefault();
+    shots = [...shot.closest('.tile-gallery').querySelectorAll('[data-shot]')];
+    show(shots.indexOf(shot));
+    viewer.showModal();
+  });
+  viewer.addEventListener('click', event => {
+    const step = event.target.closest('[data-step]');
+    if (step) show(index + Number(step.dataset.step));
+    else if (event.target.closest('.lightbox-close') || event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') show(index - 1);
+    if (event.key === 'ArrowRight') show(index + 1);
+  });
+}
