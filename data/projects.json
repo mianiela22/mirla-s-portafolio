@@ -304,17 +304,20 @@
     {
       "id": "walktogether",
       "title": "WalkTogether",
-      "year": null,
+      "year": 2026,
       "date_added": "2026-12-13",
       "category": "app",
       "featured": 0,
       "role": "Solo project",
-      "hook": "Like Goodreads, but for reading the Bible, with analytics on your habits",
-      "summary": "I designed and built WalkTogether on my own: a Bible-reading tracker in the spirit of Goodreads that analyzes each reader's data to surface their reading patterns.",
-      "summary_simple": "Keep track of your Bible reading and see what your reading habits look like.",
+      "hook": "A social Bible-reading app with streaks, goals and a garden that grows as you read",
+      "summary": "I designed and built WalkTogether on my own: an installable full-stack app (React, Supabase, Vercel) that tracks every chapter of the Bible with streaks, progress and weekly and yearly goals. Friends, a social feed, scheduled push reminders and a garden that grows as you read are built in, with Postgres row-level security and server-side reward rules protecting each user's data.",
+      "summary_simple": "Track your Bible reading with friends, keep a streak going and watch a garden grow as you read.",
       "skills": [
-        "app development",
-        "data analysis"
+        "react",
+        "javascript",
+        "supabase",
+        "sql",
+        "pwa"
       ],
       "rows": [],
       "github": null,

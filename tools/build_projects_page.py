@@ -16,7 +16,7 @@ CATEGORIES = {
     "education": "Education", "nlp": "Language", "ml": "AI & machine learning",
     "client": "Client work", "teaching": "Teaching", "fun": "Just for fun", "app": "Apps",
 }
-ACRONYMS = {"ai", "nlp", "sql"}
+ACRONYMS = {"ai", "nlp", "sql", "pwa"}
 display = {tool.lower(): tool for tools in groups.values() for tool in tools}
 
 
