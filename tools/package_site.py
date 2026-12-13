@@ -24,6 +24,7 @@ def copy(relative):
 for directory in ("css", "js", "images"):
     copytree(ROOT / directory, output / directory)
 copy("index.html")
+copy("projects.html")
 for path in (
     *RUNTIME_FILES.values(), "projects.json", "courses.json", "evidence-sources.json", "model.json", "students.json",
     "verification.json", "word-counts.json", "ai/opening.json", "math/opening.json",

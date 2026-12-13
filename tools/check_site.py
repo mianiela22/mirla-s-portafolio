@@ -40,6 +40,11 @@ courses = read(data / "courses.json")
 evidence_sources = read(data / "evidence-sources.json")
 html = Links()
 html.feed((ROOT / "index.html").read_text())
+projects_page = Links()
+projects_page.feed((ROOT / "projects.html").read_text())
+assert projects_page.hashes <= projects_page.ids, projects_page.hashes - projects_page.ids
+html.evidence |= projects_page.evidence
+html.local |= projects_page.local
 assert html.hashes <= html.ids | {"ai", "math", "verify"}, html.hashes - html.ids
 for href in html.local:
     path = (ROOT / href).resolve()

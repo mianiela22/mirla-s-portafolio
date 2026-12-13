@@ -267,7 +267,7 @@ page = f'''<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="shell header-content"><a class="wordmark" href="#main"><span class="wordmark-mark" aria-hidden="true">MI</span><span>{name}</span></a>
 <div class="discipline-tabs" hidden>{tab_buttons}</div>
-<nav aria-label="Main navigation"><a href="#claims">Contents</a><a href="#contact">Contact</a>{resume}</nav></div>
+<nav aria-label="Main navigation"><a href="#claims">Contents</a><a href="projects.html">Projects</a><a href="#contact">Contact</a>{resume}</nav></div>
 <div class="reading-progress" aria-hidden="true"><span></span></div></header>
 
 <main id="main" class="shell">
@@ -317,7 +317,7 @@ page = f'''<!doctype html>
 <li>Miscio student-inquiry chatbot · Tuned tone and length using ranked staff feedback.</li>
 <li><a href="https://github.com/mianiela22/honduras-prospera">Honduras: El Costo de la Vida</a> · A browser game about raising a family on a Honduran budget.</li>
 <li>Study flashcard app</li><li>Smart to-do app</li></ul></details>
-<p class="deeper">Want to go deeper? See the <a href="#ai">AI</a> and <a href="#math">Mathematics</a> tabs.</p>
+<p class="deeper">Want to go deeper? See the <a href="#ai">AI</a> and <a href="#math">Mathematics</a> tabs, or browse all <a href="projects.html">projects and tools</a>.</p>
 <h3>What I'm learning next</h3><p>{escape(site["learning"])}</p></section>
 <section class="contact" id="contact"><p class="kicker">Contact</p><h2>If any of this is useful to your team, I'd like to talk.</h2>{contacts()}<p class="source-note"><a href="https://github.com/mianiela22/mirla-s-portafolio">View the portfolio source ↗</a></p></section>
 </main>
@@ -325,3 +325,4 @@ page = f'''<!doctype html>
 </body></html>
 '''
 (root / "index.html").write_text(page, encoding="utf-8")
+import build_projects_page  # noqa: E402,F401  writes projects.html
