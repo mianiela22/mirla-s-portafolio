@@ -281,7 +281,7 @@ svg g[data-note-active] :is(line,circle,path,polyline,rect) {stroke:var(--flaw)}
 .fix-where {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px var(--space-3)}
 .fix-where strong {font-weight:500;color:var(--quiet)}
 .fix-where .proof,.fix-where .also-in {margin:0}
-.fix-code {flex-basis:100%}
+.fix-code[open] {flex-basis:100%}
 .fix-code summary {display:inline-flex;align-items:center;gap:6px;min-height:32px;cursor:pointer;color:var(--accent-ink);font-weight:500}
 .snippet {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-2);align-items:start;margin-top:var(--space-2);padding:var(--space-3) var(--space-4);border-radius:var(--radius-s);background:var(--surface);border:1px solid var(--rule)}
 .snippet button {border:1px solid var(--rule-strong);background:var(--raised);border-radius:var(--radius-s);padding:4px 10px;font-size:.75rem}
@@ -330,6 +330,8 @@ pre {margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;line-h
 .metric-feature .metric-card {padding:var(--space-6) var(--space-6)}
 .metric-feature .metric-card strong {font-size:clamp(4rem,9vw,7.5rem);line-height:.9}
 .table-wrap {overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius-s)}
+.stat-grid + .table-wrap {margin-top:var(--space-3)}
+.table-wrap + .bars,.table-wrap + .stat-grid {margin-top:var(--space-4)}
 .specimen table,.evidence-table {width:100%;border-collapse:collapse;font-size:.82rem;text-align:left}
 .specimen th,.specimen td,.evidence-table th,.evidence-table td {padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
 .specimen thead th,.evidence-table thead th {font:500 .72rem/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--quiet);background:var(--surface)}
@@ -482,6 +484,11 @@ body:not([data-theme="light"]) .chart-key i[style*="d55e00"] {background:var(--f
   .button,.mini-button,.step-item,.chart-controls select,.chart-controls input {min-height:44px}
   .chart.overlapping-legend .chart-key {font-size:.68rem;max-width:50%}
 }
+@media (pointer:coarse) {
+  .header nav a,.contents-footer,.fix-where a,.chapter-references a,.fix-code summary,.chapter-notes summary {display:inline-flex;align-items:center;min-height:44px}
+  .fix-evidence,.fix-where {row-gap:0}
+}
+
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
