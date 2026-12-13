@@ -1,4 +1,6 @@
 """Build projects.html, the separate page for general projects and tools, from data/projects.json."""
+from collections import Counter
+from hashlib import sha256
 from html import escape
 
 from content import DATA as data, ROOT as root, read
@@ -9,12 +11,12 @@ contact = site["contact"]
 name = escape(site["name"])
 groups = catalog["profile"]["skill_groups"]
 
+# Each category has an Okabe-Ito color in css/site.css (.tile[data-category] and friends).
 CATEGORIES = {
-    "education": "Education", "nlp": "Natural language processing", "ml": "Machine learning",
-    "teaching": "Teaching", "fun": "Just for fun", "app": "App",
+    "education": "Education", "nlp": "Language", "ml": "Machine learning",
+    "teaching": "Teaching", "fun": "Just for fun", "app": "Apps",
 }
 ACRONYMS = {"ai", "nlp", "sql"}
-# Reuse the capitalization already chosen in the profile (JavaScript, scikit-learn, D3...).
 display = {tool.lower(): tool for tools in groups.values() for tool in tools}
 
 
@@ -24,48 +26,104 @@ def label(skill):
     return skill.upper() if skill in ACRONYMS else skill[:1].upper() + skill[1:]
 
 
+def attr(value):
+    return escape(str(value), quote=True)
+
+
 def chips(items):
     return '<ul class="chips">' + "".join(f"<li>{escape(item)}</li>" for item in items) + "</ul>"
 
 
+def pattern(project_id):
+    """A fixed 8x4 square pattern per project, so every tile has its own fingerprint."""
+    bits = sha256(project_id.encode()).digest()
+    return '<span class="tile-art" aria-hidden="true">' + "".join(
+        f'<i class="l{bits[index] % 4}"></i>' for index in range(32)) + "</span>"
+
+
 def link(url, text):
-    return f'<a href="{escape(url, quote=True)}">{text} <span aria-hidden="true">↗</span></a>'
-
-
-def card(project):
-    meta = [CATEGORIES.get(project.get("category"), "")]
-    meta += [str(project["year"])] if project.get("year") else []
-    meta += [project["role"]] if project.get("role") else []
-    links = []
-    if project.get("github"):
-        links.append(link(project["github"], "Code"))
-    if project.get("writeup") and project["writeup"].split("#")[0] != (project.get("github") or ""):
-        links.append(link(project["writeup"], "Write-up"))
-    elif project.get("writeup"):
-        links.append(link(project["writeup"], "Read more"))
-    result = (project.get("case_study") or {}).get("result")
-    return (
-        f'<li class="project-card" id="{escape(project["id"], quote=True)}">'
-        f'<p class="project-meta">{escape(" · ".join(part for part in meta if part))}</p>'
-        f'<h3>{escape(project["title"])}</h3>'
-        f'<p class="project-summary">{escape(project["summary"])}</p>'
-        + (f'<p class="project-result"><strong>Result</strong> {escape(result)}</p>' if result else "")
-        + chips(label(skill) for skill in project["skills"])
-        + (f'<p class="project-links">{" ".join(links)}</p>' if links else "")
-        + "</li>"
-    )
+    return f'<a href="{attr(url)}">{text} <span aria-hidden="true">↗</span></a>'
 
 
 projects = catalog["projects"]
-featured = sorted((p for p in projects if p.get("featured")), key=lambda p: -(p.get("year") or 0))
-others = [p for p in projects if not p.get("featured")]
+ordered = sorted((p for p in projects if p.get("featured")), key=lambda p: -(p.get("year") or 0))
+ordered += [p for p in projects if not p.get("featured")]
+counts = Counter(p.get("category") for p in projects)
+skill_use = Counter(skill for p in projects for skill in p["skills"])
+
+
+def tile(index, project):
+    category = project.get("category", "")
+    number = f"{index:02d}"
+    meta = [CATEGORIES.get(category, "")] + ([str(project["year"])] if project.get("year") else [])
+    links = []
+    if project.get("github"):
+        links.append(link(project["github"], "Code"))
+    if project.get("writeup"):
+        same_repo = project["writeup"].split("#")[0] == (project.get("github") or "")
+        links.append(link(project["writeup"], "Read more" if same_repo else "Write-up"))
+    result = (project.get("case_study") or {}).get("result")
+    role = project.get("role")
+    pid = attr(project["id"])
+    title = escape(project["title"])
+    badge = '<span class="tile-badge">Featured</span>' if project.get("featured") else "<span></span>"
+    return f'''<li class="tile" id="{pid}" data-category="{attr(category)}" data-skills="{attr("|".join(project["skills"]))}">
+<div class="tile-inner">
+<button type="button" class="tile-face tile-front" aria-expanded="false" aria-controls="{pid}-back">
+{pattern(project["id"])}
+<span class="tile-meta"><span class="tile-number">{number}</span>{escape(" · ".join(m for m in meta if m))}</span>
+<span class="tile-title">{title}</span>
+{f'<span class="tile-hook">{escape(project["hook"])}</span>' if project.get("hook") else ""}
+<span class="tile-tools"><span class="visually-hidden">Tools: </span>{escape(" · ".join(label(skill) for skill in project["skills"]))}</span>
+<span class="tile-foot">{badge}<span class="tile-hint">Details <span aria-hidden="true">↻</span></span></span>
+</button>
+<div class="tile-face tile-back" id="{pid}-back" role="group" aria-label="{title}">
+<p class="tile-meta"><span class="tile-number">{number}</span>{escape(CATEGORIES.get(category, ""))}{f" · {escape(role)}" if role else ""}</p>
+<h3>{title}</h3>
+<p class="tile-summary">{escape(project["summary"])}</p>
+{f'<p class="tile-result"><strong>Result</strong> {escape(result)}</p>' if result else ""}
+{f'<p class="tile-plain"><strong>In plain words</strong> {escape(project["summary_simple"])}</p>' if project.get("summary_simple") else ""}
+<div class="tile-actions">{"".join(links)}<button type="button" class="tile-close">Flip back <span aria-hidden="true">↺</span></button></div>
+</div>
+</div>
+</li>'''
+
+
+tiles = "".join(tile(index, project) for index, project in enumerate(ordered, 1))
+wall = "".join(
+    f'<a href="#{attr(p["id"])}" data-category="{attr(p.get("category", ""))}" data-jump="{attr(p["id"])}" title="{attr(p["title"])}">'
+    f'<span class="visually-hidden">{escape(p["title"])}</span><span aria-hidden="true">{i:02d}</span></a>'
+    for i, p in enumerate(ordered, 1)
+)
+legend = "".join(
+    f'<li data-category="{key}"><i aria-hidden="true"></i>{escape(text)}<span>{counts[key]}</span></li>'
+    for key, text in CATEGORIES.items() if counts[key]
+)
+filters = f'<button type="button" data-filter="all" aria-pressed="true">All<span>{len(projects)}</span></button>' + "".join(
+    f'<button type="button" data-filter="{key}" data-category="{key}" aria-pressed="false"><i aria-hidden="true"></i>{escape(text)}<span>{counts[key]}</span></button>'
+    for key, text in CATEGORIES.items() if counts[key]
+)
+
+
+def usage_row(skill, used):
+    squares = "".join(f'<i data-category="{attr(p.get("category", ""))}"></i>' for p in ordered if skill in p["skills"])
+    return (f'<li><button type="button" data-skill="{attr(skill)}" aria-pressed="false">'
+            f'<span class="usage-name">{escape(label(skill))}</span><span class="usage-squares" aria-hidden="true">{squares}</span>'
+            f'<span class="usage-count">{used} project{"s" if used != 1 else ""}</span></button></li>')
+
+
+usage = "".join(usage_row(skill, used) for skill, used in sorted(skill_use.items(), key=lambda item: (-item[1], label(item[0]))))
+used_labels = {label(skill).lower() for skill in skill_use}
+toolkit = [tool for group, tools in groups.items() if group != "Spoken" for tool in tools if tool.lower() not in used_labels]
+spoken = groups.get("Spoken", [])
 emails = f'mailto:{contact["email"]}' if contact.get("email") else None
 buttons = "".join(
-    f'<a class="button{" button-primary" if title == "Email" else ""}" href="{escape(url, quote=True)}">{title} <span aria-hidden="true">↗</span></a>'
+    f'<a class="button{" button-primary" if title == "Email" else ""}" href="{attr(url)}">{title} <span aria-hidden="true">↗</span></a>'
     for title, url in (("Email", emails), ("LinkedIn", contact.get("linkedin")), ("GitHub", contact.get("github"))) if url
 )
-tools = "".join(
-    f'<div class="tool-group"><h3>{escape(group)}</h3>{chips(items)}</div>' for group, items in groups.items()
+extras = "".join(
+    f"<div><dt>{escape(term)}</dt><dd>{chips(items)}</dd></div>"
+    for term, items in (("Also in my toolkit", toolkit), ("Languages I speak", spoken)) if items
 )
 
 page = f'''<!DOCTYPE html>
@@ -73,12 +131,13 @@ page = f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Projects and tools from {name}: data science, NLP, teaching and small apps.">
+<meta name="description" content="Projects and tools from {name}: data science, language, teaching and small apps.">
 <title>Projects and tools · {name}</title>
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/projects.js"></script>
 </head>
 <body class="projects-body" data-tab="data-science">
 <a class="skip" href="#main">Skip to content</a>
@@ -86,18 +145,34 @@ page = f'''<!DOCTYPE html>
 <nav aria-label="Main navigation"><a href="index.html">Portfolio</a><a href="projects.html" aria-current="page">Projects</a><a href="index.html#contact">Contact</a></nav></div></header>
 
 <main id="main" class="shell projects-page">
-<section class="projects-intro" aria-labelledby="page-title">
-<p class="kicker">Projects &amp; tools</p>
-<h1 id="page-title">What I've built, and what I built it with.</h1>
-<p>{len(projects)} projects, from the work behind the portfolio chapters to teaching, chatbots and small apps. <a href="index.html">Back to the portfolio</a></p>
-<p class="projects-jump"><a href="#featured">Featured</a><a href="#more-work">More work</a><a href="#tools">Tools</a></p>
+<section class="opening projects-opening" aria-labelledby="page-title">
+<div class="opening-text">
+<p class="opening-kicker">Portfolio · Projects &amp; tools</p>
+<h1 id="page-title">Everything<br> I've built.</h1>
+<p class="promise">From the models behind the portfolio chapters to teaching, chatbots and small apps.</p>
+<p class="identity">Open any tile to see what it is, what I used and where the code lives.</p>
+<div class="opening-actions"><a class="button button-primary" href="#work">Browse the work <span aria-hidden="true">↓</span></a><a class="button" href="#tools">Tools I used <span aria-hidden="true">↓</span></a></div>
+</div>
+<figure class="opening-result project-wall-card">
+<div class="result-heading"><strong>{len(projects)}</strong><span>Projects, by kind</span></div>
+<nav class="project-wall" aria-label="Jump to a project">{wall}</nav>
+<ul class="wall-legend">{legend}</ul>
+<figcaption>Each square is one project. Pick one to open it.</figcaption>
+</figure>
 </section>
-<section class="projects-section" id="featured" aria-labelledby="featured-title"><h2 id="featured-title">Featured</h2>
-<ul class="project-grid">{"".join(card(p) for p in featured)}</ul></section>
-<section class="projects-section" id="more-work" aria-labelledby="more-title"><h2 id="more-title">More work</h2>
-<ul class="project-grid">{"".join(card(p) for p in others)}</ul></section>
-<section class="projects-section" id="tools" aria-labelledby="tools-title"><h2 id="tools-title">Tools</h2>
-<div class="tool-groups">{tools}</div></section>
+
+<section class="projects-section" id="work" aria-labelledby="work-title">
+<div class="projects-heading"><h2 id="work-title">The work</h2><div class="project-filters" role="group" aria-label="Filter projects by kind">{filters}</div></div>
+<p class="filter-status" role="status"></p>
+<ul class="tiles">{tiles}</ul>
+</section>
+
+<section class="projects-section" id="tools" aria-labelledby="tools-title">
+<div class="projects-heading"><h2 id="tools-title">What I used, and where</h2><p>Each square is a project that used the tool, in the color of its kind. Pick a tool to show only those projects.</p></div>
+<ul class="usage">{usage}</ul>
+<dl class="toolkit">{extras}</dl>
+</section>
+
 <section class="contact" id="contact"><p class="kicker">Contact</p><h2>If any of this is useful to your team, I'd like to talk.</h2><div class="actions">{buttons}</div></section>
 </main>
 <footer class="shell footer"><span>Built from <code>data/projects.json</code>.</span><a href="https://github.com/mianiela22/mirla-s-portafolio">View source ↗</a></footer>
