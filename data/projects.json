@@ -324,7 +324,40 @@
       "demo": null,
       "case_study": null,
       "writeup": null,
-      "demo_verified": null
+      "demo_verified": null,
+      "images": [
+        {
+          "src": "images/projects/walktogether-read.webp",
+          "alt": "Read tab: the next chapter with a streak counter, overall progress (800 of 1,189 chapters) and a chapter-by-chapter grid for Genesis.",
+          "width": 600,
+          "height": 1220
+        },
+        {
+          "src": "images/projects/walktogether-goals.webp",
+          "alt": "Goal tab: a weekly reading ring (1 of 14 chapters) and a “Read the whole Bible” goal with progress and days left.",
+          "width": 600,
+          "height": 1220
+        },
+        {
+          "src": "images/projects/walktogether-garden.webp",
+          "alt": "Garden tab: an illustrated garden where every chapter read earns water and manna to grow trees and unlock animals.",
+          "width": 600,
+          "height": 1220
+        },
+        {
+          "src": "images/projects/walktogether-friends.webp",
+          "alt": "Friends tab: a feed of chapters read, with hearts, fires and comments. Other people's names are blurred here.",
+          "width": 600,
+          "height": 1220
+        },
+        {
+          "src": "images/projects/walktogether-settings.webp",
+          "alt": "Settings: three color themes and a daily reading reminder at a chosen time.",
+          "width": 600,
+          "height": 1220
+        }
+      ],
+      "image": "images/projects/walktogether-read.webp"
     },
     {
       "id": "youtube-autopilot",
