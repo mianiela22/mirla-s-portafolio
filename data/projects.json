@@ -278,6 +278,73 @@
       "case_study": null,
       "writeup": null,
       "demo_verified": null
+    },
+    {
+      "id": "legoworld-client",
+      "title": "LegoWorld Client Project",
+      "year": null,
+      "date_added": "2026-12-13",
+      "category": "client",
+      "featured": 0,
+      "role": "Class project",
+      "hook": "Analyzed a real company's data, then built software for them",
+      "summary": "In a course project with LegoWorld as the client, I analyzed the company's data and built software for them, taking a class assignment all the way to work for a real business.",
+      "summary_simple": "I worked with a real company for a class, studied their data and built a tool for them.",
+      "skills": [
+        "data analysis",
+        "software development"
+      ],
+      "rows": [],
+      "github": null,
+      "demo": null,
+      "case_study": null,
+      "writeup": null,
+      "demo_verified": null
+    },
+    {
+      "id": "walktogether",
+      "title": "WalkTogether",
+      "year": null,
+      "date_added": "2026-12-13",
+      "category": "app",
+      "featured": 0,
+      "role": "Solo project",
+      "hook": "Like Goodreads, but for reading the Bible, with analytics on your habits",
+      "summary": "I designed and built WalkTogether on my own: a Bible-reading tracker in the spirit of Goodreads that analyzes each reader's data to surface their reading patterns.",
+      "summary_simple": "Keep track of your Bible reading and see what your reading habits look like.",
+      "skills": [
+        "app development",
+        "data analysis"
+      ],
+      "rows": [],
+      "github": null,
+      "demo": null,
+      "case_study": null,
+      "writeup": null,
+      "demo_verified": null
+    },
+    {
+      "id": "youtube-autopilot",
+      "title": "YouTube Channel Autopilot",
+      "year": null,
+      "date_added": "2026-12-13",
+      "category": "ml",
+      "featured": 0,
+      "role": "Solo project",
+      "hook": "An AI autopilot that runs three YouTube channels",
+      "summary": "I built an automation system that manages three YouTube channels: it generates content with AI, publishes videos automatically and pulls each channel's analytics into performance reports.",
+      "summary_simple": "A system that writes with AI, posts the videos and reports how three channels are doing.",
+      "skills": [
+        "automation",
+        "ai",
+        "data analysis"
+      ],
+      "rows": [],
+      "github": null,
+      "demo": null,
+      "case_study": null,
+      "writeup": null,
+      "demo_verified": null
     }
   ],
   "experience": [

@@ -316,6 +316,9 @@ page = f'''<!doctype html>
 <ul class="more-work"><li>Conlingo with OneHope · Lead technical developer on an AI assistant for culturally adapting children's books.</li>
 <li>Mazapan School · Built the school's database and the app on top of it.</li>
 <li>RA manual chatbot · An AI chatbot that answers questions from the resident assistant manual.</li>
+<li>YouTube channel autopilot · AI content, automatic publishing and analytics reports across three channels.</li>
+<li>WalkTogether · A Goodreads-style Bible-reading app that analyzes reading patterns.</li>
+<li>LegoWorld · Class client project: analyzed the company's data and built software for them.</li>
 <li>Miscio student-inquiry chatbot · Tuned tone and length using ranked staff feedback.</li>
 <li><a href="https://github.com/mianiela22/honduras-prospera">Honduras: El Costo de la Vida</a> · A browser game about raising a family on a Honduran budget.</li>
 <li>Study flashcard app</li><li>Smart to-do app</li></ul></details>
