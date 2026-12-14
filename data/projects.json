@@ -366,9 +366,9 @@
       "category": "app",
       "featured": 1,
       "role": null,
-      "hook": "Built a school's entire database, plus the app that runs on it",
-      "summary": "For Mazapan School, I designed and built the school's whole database from the ground up, then developed the app that works on top of it.",
-      "summary_simple": "I gave a school one organized place for its information, and an app to use it.",
+      "hook": "Built a school's database and its referral and discipline app, nursery to grade 12",
+      "summary": "For Mazapan School, I designed the school's database from the ground up and built the app that runs on it: a student referral and suspension system for every level from nursery to grade 12. Teachers file referrals from their phones in English or Spanish. Administrators track signatures and decisions, set per-semester referral limits for each school level that automatically notify the parent, teacher and administration, and see analytics by infraction type, day of the week and month.",
+      "summary_simple": "I gave a school one organized place for student discipline records, and an app teachers and staff use every day.",
       "skills": [
         "databases",
         "app development"
@@ -378,7 +378,46 @@
       "demo": null,
       "case_study": null,
       "writeup": null,
-      "demo_verified": null
+      "demo_verified": null,
+      "images": [
+        {
+          "src": "images/projects/mazapan-dashboard.webp",
+          "alt": "Mazapan School admin dashboard: referrals that need a decision, active referrals, students at their limit and referrals awaiting signature, above the most recent referrals. Test data.",
+          "width": 1400,
+          "height": 768
+        },
+        {
+          "src": "images/projects/mazapan-referrals.webp",
+          "alt": "Referrals page: filter by school level, grade and quarter, with each student's count against their semester limit and whether the referral was delivered or signed. Test data.",
+          "width": 1400,
+          "height": 764
+        },
+        {
+          "src": "images/projects/mazapan-analytics.webp",
+          "alt": "Analytics: referrals by infraction type, by day of the week and over time by month. Test data.",
+          "width": 1400,
+          "height": 749
+        },
+        {
+          "src": "images/projects/mazapan-settings.webp",
+          "alt": "Settings: school year and quarter dates, and referral limits for each school level, with a notice limit and an optional disciplinary-action limit.",
+          "width": 1400,
+          "height": 790
+        },
+        {
+          "src": "images/projects/mazapan-phone-referrals.webp",
+          "alt": "Teacher phone view, in English or Spanish: my referrals, with what is awaiting signature and what is signed. Test data.",
+          "width": 600,
+          "height": 1066
+        },
+        {
+          "src": "images/projects/mazapan-phone-stats.webp",
+          "alt": "Teacher phone view: my stats, with status breakdown, repeat referrals and referrals by infraction type. Test data.",
+          "width": 600,
+          "height": 1122
+        }
+      ],
+      "image": "images/projects/mazapan-dashboard.webp"
     },
     {
       "id": "ra-manual-chatbot",

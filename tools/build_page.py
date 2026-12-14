@@ -315,7 +315,7 @@ page = f'''<!doctype html>
 <thead><tr><th scope="col">Claim</th>{headers}</tr></thead><tbody>{''.join(matrix)}</tbody></table></div></details>
 <details class="closing-details"><summary>More projects</summary>
 <ul class="more-work"><li>Conlingo with OneHope · Lead technical developer on an AI assistant for culturally adapting children's books.</li>
-<li>Mazapan School · Built the school's database and the app on top of it.</li>
+<li>Mazapan School · Built the school's database and its referral and discipline app, with a phone view for teachers in English and Spanish.</li>
 <li>RA manual chatbot · An AI chatbot that answers questions from the resident assistant manual.</li>
 <li>YouTube channel autopilot · AI content, automatic publishing and analytics reports across three channels.</li>
 <li>WalkTogether · A full-stack social Bible-reading app with streaks, goals, push reminders and a garden that grows as you read.</li>
