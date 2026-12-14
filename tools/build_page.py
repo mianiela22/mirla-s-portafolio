@@ -317,6 +317,7 @@ page = f'''<!doctype html>
 <ul class="more-work"><li>Conlingo with OneHope · Lead technical developer on an AI assistant for culturally adapting children's books.</li>
 <li>Mazapan School · Built the school's database and its referral and discipline app, with a phone view for teachers in English and Spanish.</li>
 <li>RA manual chatbot · An AI chatbot that answers questions from the resident assistant manual.</li>
+<li>Starby accountability bot · A Gemini-powered GroupMe bot that checks in on your goals and schedules its own reminders.</li>
 <li>YouTube channel autopilot · AI content, automatic publishing and analytics reports across three channels.</li>
 <li>WalkTogether · A full-stack social Bible-reading app with streaks, goals, push reminders and a garden that grows as you read.</li>
 <li>LegoWorld · Founder, web developer, marketer and database builder for the team: analyzed the company's data and built the parent web app for its LEGO robotics program.</li>
