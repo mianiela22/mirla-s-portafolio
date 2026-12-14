@@ -222,12 +222,15 @@
       "category": "nlp",
       "featured": 1,
       "role": "Lead technical developer",
-      "hook": "Led development of Conlingo, an AI assistant that culturally adapts children's books",
-      "summary": "As lead technical developer on Conlingo, a project with OneHope, I led the build of an AI assistant that adapts children's books for readers in different cultures and regions, and owned the project's technical direction.",
-      "summary_simple": "Using AI to help children's stories make sense to kids wherever they live.",
+      "hook": "Technical lead on an AI that turns months of cultural research into instant answers",
+      "summary": "As technical lead on a 10-week project with OneHope, I built Conlingo, an AI that helps ministry teams adapt materials for other cultures. It draws on a cultural database I built from Reddit discussions, OneHope survey data and live news, processed by an OpenAI model through custom prompts. Teams get a Contextualizing mode for adapting text (never Scripture itself) and a Research mode for cultural statistics and field interview questions. Field workers can correct the AI directly.",
+      "summary_simple": "Using AI to help ministry materials, like children's books, make sense to readers in any culture.",
       "skills": [
+        "ai",
         "nlp",
-        "communication"
+        "javascript",
+        "react",
+        "supabase"
       ],
       "rows": [
         "partners"
@@ -243,7 +246,15 @@
           "height": 748
         }
       ],
-      "image": "images/projects/conlingo-home.webp"
+      "image": "images/projects/conlingo-home.webp",
+      "tools": [
+        "Node.js",
+        "Supabase",
+        "OpenAI API",
+        "NewsAPI",
+        "React",
+        "Vercel"
+      ]
     },
     {
       "id": "miscio-chatbot",
