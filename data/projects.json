@@ -464,18 +464,21 @@
     },
     {
       "id": "legoworld-client",
-      "title": "LegoWorld Client Project",
+      "title": "LegoWorld",
       "year": null,
       "date_added": "2026-12-13",
       "category": "client",
       "featured": 0,
-      "role": "Class project",
-      "hook": "Analyzed a real company's data, then built software for them",
-      "summary": "In a course project with LegoWorld as the client, I analyzed the company's data and built software for them, taking a class assignment all the way to work for a real business.",
-      "summary_simple": "I worked with a real company for a class, studied their data and built a tool for them.",
+      "role": "Founder, web developer, marketer and database builder",
+      "hook": "Founded the team and built the parent web app for a LEGO robotics program",
+      "summary": "For a class project with LegoWorld, a LEGO robotics program, I was the team's founder, web developer, marketer and database builder. I analyzed the company's data, built the database, and built the web app parents use: they create a family profile, add their children, book sessions, follow every mission and badge their kids earn, and launch robot-programming missions that unlock from starter to expert.",
+      "summary_simple": "I started a team for a class, and we built a real company the website and app parents use to sign their kids up for LEGO robotics and follow their progress.",
       "skills": [
         "data analysis",
-        "software development"
+        "software development",
+        "databases",
+        "web development",
+        "marketing"
       ],
       "rows": [],
       "github": null,
