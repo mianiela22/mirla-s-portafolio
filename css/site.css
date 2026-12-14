@@ -269,20 +269,23 @@ button {cursor:pointer}
 .tile-shots {display:flex;align-items:flex-start;gap:8px;height:150px;margin-bottom:var(--space-2);overflow:hidden}
 .tile-shots img {flex:1;min-width:0;height:100%;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--rule);background:var(--surface);transition:transform .3s var(--ease)}
 .tile-shots img:nth-child(2) {transform:translateY(10px)}
+.tile-shots.is-wide img {object-position:left top;background:#11151c}
 .tile-front:hover .tile-shots img {transform:translateY(-3px)}
 .tile-front:hover .tile-shots img:nth-child(2) {transform:translateY(6px)}
 .tile-gallery-label {font:500 .68rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--quiet)}
 .tile-gallery-label span {color:var(--faint)}
 .tile-gallery {list-style:none;padding:0 0 4px;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
 .tile-gallery li {flex:0 0 64px;scroll-snap-align:start}
+.tile-gallery li.is-wide {flex-basis:150px}
 .tile-gallery a {display:block;border-radius:8px;outline-offset:2px}
 .tile-gallery img {display:block;width:64px;height:120px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--rule);transition:transform .2s var(--ease),border-color .2s}
+.tile-gallery li.is-wide img {width:150px;height:86px;object-position:left top}
 .tile-gallery a:hover img {transform:translateY(-2px);border-color:var(--cat)}
 .lightbox {border:0;padding:var(--space-4);background:rgb(10 14 20 / .94);width:100%;height:100%;max-width:none;max-height:none;color:#fff}
 .lightbox[open] {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-4)}
 .lightbox::backdrop {background:rgb(10 14 20 / .86)}
 .lightbox figure {display:flex;flex-direction:column;align-items:center;gap:var(--space-3);min-height:0}
-.lightbox img {max-width:min(92vw,420px);max-height:72vh;width:auto;height:auto;border-radius:18px;box-shadow:0 20px 60px rgb(0 0 0 / .45)}
+.lightbox img {max-width:min(92vw,1200px);max-height:72vh;width:auto;height:auto;border-radius:18px;box-shadow:0 20px 60px rgb(0 0 0 / .45)}
 .lightbox figcaption {max-width:46ch;text-align:center;font-size:.9rem;line-height:1.5;color:rgb(255 255 255 / .85)}
 .lightbox-bar {display:flex;align-items:center;gap:var(--space-3)}
 .lightbox-bar button {min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgb(255 255 255 / .35);background:rgb(255 255 255 / .08);color:#fff;font:500 .9rem/1 var(--sans)}

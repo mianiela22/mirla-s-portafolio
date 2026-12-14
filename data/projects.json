@@ -367,9 +367,9 @@
       "category": "ml",
       "featured": 0,
       "role": "Solo project",
-      "hook": "An AI autopilot that runs three YouTube channels",
-      "summary": "I built an automation system that manages three YouTube channels: it generates content with AI, publishes videos automatically and pulls each channel's analytics into performance reports.",
-      "summary_simple": "A system that writes with AI, posts the videos and reports how three channels are doing.",
+      "hook": "An AI agent that writes, builds and schedules videos for three YouTube channels",
+      "summary": "I built an AI automation system that runs three YouTube channels: it drafts scripts for my approval, builds the videos, schedules them to post on YouTube and Instagram, and tracks each channel's growth toward its goals on a live dashboard.",
+      "summary_simple": "A system that plans, makes and posts videos for three channels, and only needs me to approve the scripts.",
       "skills": [
         "automation",
         "ai",
@@ -380,7 +380,42 @@
       "demo": null,
       "case_study": null,
       "writeup": null,
-      "demo_verified": null
+      "demo_verified": null,
+      "images": [
+        {
+          "src": "images/projects/autopilot-dashboard.webp",
+          "alt": "Channel Autopilot dashboard: for each channel, scripts waiting for approval, videos being made and videos finished, above a live log of the agent building Shorts.",
+          "width": 1400,
+          "height": 748
+        },
+        {
+          "src": "images/projects/autopilot-schedule.webp",
+          "alt": "Posting schedule: finished videos queued to post automatically to YouTube and Instagram, each with a Hold button to pause it.",
+          "width": 1400,
+          "height": 815
+        },
+        {
+          "src": "images/projects/autopilot-queue.webp",
+          "alt": "Approval queue: upcoming episodes and Shorts across the channels with their scripts and descriptions, marked approved or built.",
+          "width": 1400,
+          "height": 797
+        }
+      ],
+      "image": "images/projects/autopilot-dashboard.webp",
+      "links": [
+        {
+          "label": "@InitialReactions",
+          "url": "https://www.youtube.com/@InitialReactions"
+        },
+        {
+          "label": "@theDataRef",
+          "url": "https://www.youtube.com/@theDataRef"
+        },
+        {
+          "label": "@Bible4Reel",
+          "url": "https://www.youtube.com/@Bible4Reel"
+        }
+      ]
     }
   ],
   "experience": [
