@@ -372,24 +372,53 @@
     },
     {
       "id": "flashcards",
-      "title": "Study Flashcard App",
+      "title": "Database Course Flashcards",
       "year": null,
       "date_added": "2026-12-07",
       "category": "education",
       "featured": 0,
       "role": null,
-      "hook": "A study app built for active recall",
-      "summary": "A flashcard app I built to make studying stick through active recall practice.",
-      "summary_simple": "Practice remembering what you’re studying with flashcards.",
+      "hook": "372 self-contained study cards with a mastery system, for a Rice database course",
+      "summary": "For COMP 330/543 at Rice, I built a flashcard app (as a Claude artifact) covering imperative SQL, triggers, connected components, PageRank and statistical modeling: 372 cards across 25 topics. Learn mode studies 7 cards a round and marks a card mastered only after two correct rounds in a row; a miss resets it. Browse and study-guide modes, saved progress, keyboard shortcuts, and every card notes the slide or lecture it came from.",
+      "summary_simple": "I made a study app with hundreds of flashcards for my database class that tracks which ones you really know.",
       "skills": [
-        "app development"
+        "app development",
+        "sql",
+        "teaching"
       ],
       "rows": [
         "education"
       ],
       "github": null,
       "demo": null,
-      "case_study": null
+      "case_study": null,
+      "images": [
+        {
+          "src": "images/projects/flashcards-learn.webp",
+          "alt": "Learn mode: 372 cards across 25 topics with a mastered count for each, a progress bar, and a card with its answer revealed and the lecture slide it comes from.",
+          "width": 1100,
+          "height": 900
+        },
+        {
+          "src": "images/projects/flashcards-browse.webp",
+          "alt": "Browse mode on an SQL injection card: the card carries its own table and stored procedure so it can be answered on its own, then shows the query that gets built.",
+          "width": 1100,
+          "height": 900
+        },
+        {
+          "src": "images/projects/flashcards-guide.webp",
+          "alt": "Study guide mode filtered to the PageRank topic, listing every card with its answer.",
+          "width": 1100,
+          "height": 900
+        }
+      ],
+      "image": "images/projects/flashcards-learn.webp",
+      "links": [
+        {
+          "url": "https://claude.ai/artifact/KX2cR5Fe27YPTRTpS7ASZ8",
+          "label": "Try it"
+        }
+      ]
     },
     {
       "id": "smart-todo",
