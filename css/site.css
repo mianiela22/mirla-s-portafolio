@@ -191,13 +191,11 @@ body[data-tab="data-science"] .opening-art {display:none}
 .header-simple .header-content {grid-template-columns:1fr auto;grid-template-rows:none;gap:0 var(--space-4)}
 .projects-body {--header:64px}
 .header nav a[aria-current="page"] {color:var(--ink)}
-/* Okabe-Ito colors per kind of project; text never sits on them, so all six stay readable. */
-[data-category="education"] {--cat:#0072b2}
-[data-category="nlp"] {--cat:#009e73}
+/* Okabe-Ito colors per kind of project; text never sits on them. */
+[data-category="data-science"] {--cat:#0072b2}
 [data-category="ml"] {--cat:#d55e00}
 [data-category="client"] {--cat:#3b4250}
 [data-category="teaching"] {--cat:#cc79a7}
-[data-category="fun"] {--cat:#e69f00}
 [data-category="app"] {--cat:#56b4e9}
 
 .projects-opening .opening-result figcaption {font:400 .875rem/1.5 var(--sans);color:var(--quiet)}
@@ -276,7 +274,9 @@ body[data-tab="data-science"] .opening-art {display:none}
 .tiles:not(.is-interactive) .tile-front {pointer-events:none;border-bottom:0;border-radius:var(--radius-l) var(--radius-l) 0 0}
 .tiles:not(.is-interactive) .tile-back {border-top:0;border-radius:0 0 var(--radius-l) var(--radius-l)}
 .tiles:not(.is-interactive) :is(.tile-hint,.tile-close,.tile-back h3) {display:none}
-.tiles.is-interactive .tile-back {transform:rotateY(180deg)}
+.tiles.is-interactive .tile-inner {position:relative}
+.tiles.is-interactive .tile-back {transform:rotateY(180deg);position:absolute;inset:0;overflow-y:auto}
+.tile-back > * {flex-shrink:0}
 .tiles.is-interactive .tile.is-flipped .tile-inner {transform:rotateY(180deg)}
 .tile.is-pulse .tile-back {animation:tile-pulse 1.4s var(--ease)}
 @keyframes tile-pulse {0%,40% {box-shadow:0 0 0 4px color-mix(in srgb,var(--cat) 45%,transparent)} 100% {box-shadow:0 0 0 0 transparent}}

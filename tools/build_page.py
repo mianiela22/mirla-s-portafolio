@@ -266,6 +266,18 @@ def shipped_work():
 
 
 shipped = shipped_work()
+
+
+def more_work_list():
+    """Every project not already in the opening panel, as title and one line, linked to its tile."""
+    shown = set(site["spotlight"]["projects"])
+    items = "".join(
+        f'<li><a href="projects.html#{escape(p["id"], quote=True)}">{escape(p["title"])}</a> · {escape(p["hook"])}</li>'
+        for p in read(data / "projects.json")["projects"] if p["id"] not in shown and p.get("hook"))
+    return f'<ul class="more-work">{items}</ul>'
+
+
+more_work = more_work_list()
 name = escape(site["name"])
 page = f'''<!doctype html>
 <html lang="en">
@@ -273,9 +285,16 @@ page = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(site["description"], quote=True)}">
-<meta property="og:title" content="{name} · {escape(" ".join(site["headline"]), quote=True)}">
-<meta property="og:image" content="https://mianiela22.github.io/mirla-s-portafolio/images/roc.png">
-<title>{name} · {escape(" ".join(site["headline"]))}</title>
+<title>{name} · Data Science Portfolio</title>
+<meta property="og:title" content="{name} · Data Science Portfolio">
+<meta property="og:description" content="{escape(site["description"], quote=True)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mianiela22.github.io/mirla-s-portafolio/">
+<meta property="og:image" content="https://mianiela22.github.io/mirla-s-portafolio/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
@@ -330,16 +349,7 @@ page = f'''<!doctype html>
 <div class="matrix-wrap" tabindex="0" role="region" aria-label="Evidence matrix"><table class="evidence-table">
 <thead><tr><th scope="col">Claim</th>{headers}</tr></thead><tbody>{''.join(matrix)}</tbody></table></div></details>
 <details class="closing-details"><summary>More projects</summary>
-<ul class="more-work"><li>Conlingo with OneHope · Technical lead on an AI (Node.js, Supabase, OpenAI API, React) that gives ministry teams instant cultural context.</li>
-<li>Mazapan School · Built the school's database and its referral and discipline app, with a phone view for teachers in English and Spanish.</li>
-<li>RA manual chatbot · An AI chatbot that answers questions from the resident assistant manual.</li>
-<li>Starby accountability bot · A Gemini-powered GroupMe bot that checks in on your goals and schedules its own reminders.</li>
-<li>YouTube channel autopilot · AI content, automatic publishing and analytics reports across three channels.</li>
-<li>WalkTogether · A full-stack social Bible-reading app with streaks, goals, push reminders and a garden that grows as you read.</li>
-<li>LegoWorld · Founder, web developer, marketer and database builder for the team: analyzed the company's data and built the parent web app for its LEGO robotics program.</li>
-<li>Miscio student-inquiry chatbot · Tuned tone and length using ranked staff feedback.</li>
-<li><a href="https://github.com/mianiela22/honduras-prospera">Honduras: El Costo de la Vida</a> · A browser game about raising a family on a Honduran budget.</li>
-<li>Memory-science flashcard app</li><li>Smart to-do app</li></ul></details>
+{more_work}</details>
 <p class="deeper">Want to go deeper? See the <a href="#ai">AI</a> and <a href="#math">Mathematics</a> tabs, or browse all <a href="projects.html">projects and tools</a>.</p>
 <h3>What I'm learning next</h3><p>{escape(site["learning"])}</p></section>
 <section class="contact" id="contact"><p class="kicker">Contact</p><h2>If any of this is useful to your team, I'd like to talk.</h2>{contacts()}<p class="source-note"><a href="https://github.com/mianiela22/mirla-s-portafolio">View the portfolio source ↗</a></p></section>

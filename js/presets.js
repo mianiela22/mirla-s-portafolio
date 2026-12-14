@@ -16,11 +16,11 @@ export const presets = [
     english: 'Join the projects and skills tables and show projects that use machine learning.',
   },
   {
-    label: 'Education projects',
-    sql: "SELECT title, year FROM projects WHERE category = 'education';",
-    pandas: 'projects[projects.category == "education"][["title", "year"]]',
-    r: 'projects |> filter(category == "education") |> select(title, year)',
-    english: 'Show me the title and year of every education project.',
+    label: 'Data science projects',
+    sql: "SELECT title, year FROM projects WHERE category = 'data-science';",
+    pandas: 'projects[projects.category == "data-science"][["title", "year"]]',
+    r: 'projects |> filter(category == "data-science") |> select(title, year)',
+    english: 'Show me the title and year of every data science project.',
   },
   {
     label: 'Skills I use most',
