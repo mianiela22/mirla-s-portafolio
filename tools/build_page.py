@@ -314,7 +314,7 @@ page = f'''<!doctype html>
 <div class="matrix-wrap" tabindex="0" role="region" aria-label="Evidence matrix"><table class="evidence-table">
 <thead><tr><th scope="col">Claim</th>{headers}</tr></thead><tbody>{''.join(matrix)}</tbody></table></div></details>
 <details class="closing-details"><summary>More projects</summary>
-<ul class="more-work"><li>Conlingo with OneHope · Lead technical developer on an AI assistant for culturally adapting children's books.</li>
+<ul class="more-work"><li>Conlingo with OneHope · Technical lead on an AI (Node.js, Supabase, OpenAI API, React) that gives ministry teams instant cultural context.</li>
 <li>Mazapan School · Built the school's database and its referral and discipline app, with a phone view for teachers in English and Spanish.</li>
 <li>RA manual chatbot · An AI chatbot that answers questions from the resident assistant manual.</li>
 <li>Starby accountability bot · A Gemini-powered GroupMe bot that checks in on your goals and schedules its own reminders.</li>
