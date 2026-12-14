@@ -319,7 +319,7 @@ page = f'''<!doctype html>
 <li>RA manual chatbot · An AI chatbot that answers questions from the resident assistant manual.</li>
 <li>YouTube channel autopilot · AI content, automatic publishing and analytics reports across three channels.</li>
 <li>WalkTogether · A full-stack social Bible-reading app with streaks, goals, push reminders and a garden that grows as you read.</li>
-<li>LegoWorld · Class client project: analyzed the company's data and built software for them.</li>
+<li>LegoWorld · Founder, web developer, marketer and database builder for the team: analyzed the company's data and built the parent web app for its LEGO robotics program.</li>
 <li>Miscio student-inquiry chatbot · Tuned tone and length using ranked staff feedback.</li>
 <li><a href="https://github.com/mianiela22/honduras-prospera">Honduras: El Costo de la Vida</a> · A browser game about raising a family on a Honduran budget.</li>
 <li>Study flashcard app</li><li>Smart to-do app</li></ul></details>
