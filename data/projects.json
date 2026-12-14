@@ -249,7 +249,16 @@
       ],
       "github": null,
       "demo": null,
-      "case_study": null
+      "case_study": null,
+      "images": [
+        {
+          "src": "images/projects/conlingo-home.webp",
+          "alt": "ConLingo home screen: pick a focus region and a target age group, start from quick prompts (needs, communications, cultural, social media overviews and research assistance), upload a document, or ask about cultural adaptation, translation or biblical contextualization.",
+          "width": 1400,
+          "height": 748
+        }
+      ],
+      "image": "images/projects/conlingo-home.webp"
     },
     {
       "id": "survivor-analysis",
