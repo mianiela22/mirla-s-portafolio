@@ -328,11 +328,12 @@
       "featured": 0,
       "role": "Solo project",
       "hook": "An AI agent that writes, builds and schedules videos for three YouTube channels",
-      "summary": "I built an AI automation system that runs three YouTube channels: it drafts scripts for my approval, builds the videos, schedules them to post on YouTube and Instagram, and tracks each channel's growth toward its goals on a live dashboard.",
+      "summary": "I built an AI automation system that runs three YouTube channels. It drafts scripts for my approval, voices them with ElevenLabs, checks the narration against the script with Whisper, and renders the videos in Remotion. Then it schedules posts to YouTube and Instagram and tracks each channel's growth toward its goals on a live dashboard.",
       "summary_simple": "A system that plans, makes and posts videos for three channels, and only needs me to approve the scripts.",
       "skills": [
         "automation",
         "ai",
+        "python",
         "data analysis"
       ],
       "rows": [],
@@ -375,6 +376,14 @@
           "label": "@Bible4Reel",
           "url": "https://www.youtube.com/@Bible4Reel"
         }
+      ],
+      "tools": [
+        "Python",
+        "Claude Code",
+        "Remotion",
+        "ElevenLabs",
+        "Whisper",
+        "ffmpeg"
       ]
     },
     {
