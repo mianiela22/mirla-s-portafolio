@@ -546,7 +546,16 @@
       "demo": null,
       "case_study": null,
       "writeup": null,
-      "demo_verified": null
+      "demo_verified": null,
+      "images": [
+        {
+          "src": "images/projects/accountability-chat.webp",
+          "alt": "The bot in a GroupMe chat: a daily check-in, Mirla asking to be reminded about a signup tomorrow, the bot confirming, and its follow-up arriving the next day.",
+          "width": 600,
+          "height": 963
+        }
+      ],
+      "image": "images/projects/accountability-chat.webp"
     },
     {
       "id": "legoworld-client",
