@@ -14,8 +14,8 @@ groups = catalog["profile"]["skill_groups"]
 
 # Each category has an Okabe-Ito color in css/site.css (.tile[data-category] and friends).
 CATEGORIES = {
-    "education": "Education", "nlp": "Language", "ml": "AI & machine learning",
-    "client": "Client work", "teaching": "Teaching", "fun": "Just for fun", "app": "Apps",
+    "data-science": "Data science", "ml": "AI & LLM apps", "client": "Client work",
+    "teaching": "Teaching", "app": "Apps & games",
 }
 ACRONYMS = {"ai", "nlp", "sql", "pwa"}
 display = {tool.lower(): tool for tools in groups.values() for tool in tools}
@@ -166,8 +166,17 @@ page = f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Projects and tools from {name}: data science, language, teaching and small apps.">
-<title>Projects and tools · {name}</title>
+<meta name="description" content="{len(projects)} projects by {name}: data science and machine learning, AI and LLM apps, client work, teaching and apps, with the tools behind each one.">
+<title>Projects · {name}</title>
+<meta property="og:title" content="Projects · {name}">
+<meta property="og:description" content="{len(projects)} projects: data science and machine learning, AI and LLM apps, client work, teaching and apps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mianiela22.github.io/mirla-s-portafolio/projects.html">
+<meta property="og:image" content="https://mianiela22.github.io/mirla-s-portafolio/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
@@ -214,7 +223,7 @@ page = f'''<!DOCTYPE html>
 <figure><img src="" alt=""><figcaption></figcaption></figure>
 <div class="lightbox-bar"><button type="button" data-step="-1" aria-label="Previous screenshot">←</button><span class="lightbox-count"></span><button type="button" data-step="1" aria-label="Next screenshot">→</button><button type="button" class="lightbox-close" aria-label="Close">Close</button></div>
 </dialog>
-<footer class="shell footer"><span>Built from <code>data/projects.json</code>.</span><a href="https://github.com/mianiela22/mirla-s-portafolio">View source ↗</a></footer>
+<footer class="shell footer"><span>Each tile lists the languages and tools I used. Code links go to public repositories.</span><a href="https://github.com/mianiela22/mirla-s-portafolio">View source ↗</a></footer>
 </body></html>
 '''
 (root / "projects.html").write_text(page, encoding="utf-8")

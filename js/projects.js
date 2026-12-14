@@ -13,11 +13,19 @@ function setFlipped(tile, flipped, moveFocus = true) {
   const front = tile.querySelector('.tile-front');
   const back = tile.querySelector('.tile-back');
   tile.classList.toggle('is-flipped', flipped);
+  // The tile is as tall as its front; while open, it grows to fit the back.
+  tile.querySelector('.tile-inner').style.minHeight = flipped ? back.scrollHeight + 'px' : '';
   front.setAttribute('aria-expanded', String(flipped));
   front.inert = flipped;
   back.inert = !flipped;
   if (moveFocus) (flipped ? back.querySelector('.tile-close') : front).focus({ preventScroll: true });
 }
+
+addEventListener('resize', () => tiles.filter(tile => tile.classList.contains('is-flipped')).forEach(tile => {
+  const inner = tile.querySelector('.tile-inner');
+  inner.style.minHeight = '';
+  inner.style.minHeight = tile.querySelector('.tile-back').scrollHeight + 'px';
+}));
 
 grid.addEventListener('click', event => {
   const tile = event.target.closest('.tile');
