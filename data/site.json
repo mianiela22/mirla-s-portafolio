@@ -98,5 +98,14 @@
       "label": "Rice AI workshops",
       "url": null
     }
+  },
+  "spotlight": {
+    "title": "What I've built",
+    "projects": [
+      "onehope-localization",
+      "bible-nlp",
+      "dropout-prediction",
+      "mazapan-school"
+    ]
   }
 }

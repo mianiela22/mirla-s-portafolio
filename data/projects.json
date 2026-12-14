@@ -55,10 +55,10 @@
       "image": "images/projects/dropout-timing.webp",
       "tools": [
         "Python",
-        "pandas",
-        "scikit-learn",
         "XGBoost",
         "SHAP",
+        "scikit-learn",
+        "pandas",
         "Streamlit"
       ]
     },
@@ -557,9 +557,9 @@
       ],
       "image": "images/projects/mazapan-dashboard.webp",
       "tools": [
+        "PostgreSQL",
         "React",
         "Node.js",
-        "PostgreSQL",
         "Supabase",
         "WhatsApp API",
         "Claude Code"
