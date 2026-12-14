@@ -272,6 +272,9 @@ button {cursor:pointer}
 .tile-shots.is-wide img {object-position:left top;background:#11151c}
 .tile-front:hover .tile-shots img {transform:translateY(-3px)}
 .tile-front:hover .tile-shots img:nth-child(2) {transform:translateY(6px)}
+.tile-visual {position:relative;display:block}
+.tile-tags {position:absolute;left:8px;right:8px;bottom:calc(var(--space-2) + 8px);display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}
+.tile-tags > span:not(.visually-hidden) {padding:3px 7px;border-radius:999px;background:rgb(12 16 22 / .82);color:#fff;font:500 .64rem/1.2 var(--mono);letter-spacing:.02em;box-shadow:0 1px 3px rgb(0 0 0 / .25);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .tile-gallery-label {font:500 .68rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--quiet)}
 .tile-gallery-label span {color:var(--faint)}
 .tile-gallery {list-style:none;padding:0 0 4px;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}

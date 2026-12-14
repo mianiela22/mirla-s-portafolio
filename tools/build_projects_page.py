@@ -63,13 +63,24 @@ def gallery(project):
     return f'<p class="tile-gallery-label">Screens <span>{len(project["images"])}</span></p><ul class="tile-gallery">{items}</ul>'
 
 
+def visual(project):
+    """The tile's picture (screens, or the square pattern) with the languages and tools used laid over it."""
+    art = shots(project) if project.get("images") else pattern(project["id"])
+    tags = project.get("tools") or []
+    if not tags:
+        return art
+    chips = "".join(f'<span>{escape(tool)}</span>' for tool in tags)
+    return (f'<span class="tile-visual">{art}<span class="tile-tags">'
+            f'<span class="visually-hidden">Built with: </span>{chips}</span></span>')
+
+
 def link(url, text):
     return f'<a href="{attr(url)}">{text} <span aria-hidden="true">↗</span></a>'
 
 
 projects = catalog["projects"]
-ordered = sorted((p for p in projects if p.get("featured")), key=lambda p: -(p.get("year") or 0))
-ordered += [p for p in projects if not p.get("featured")]
+# data/projects.json lists projects in order of relevance to data science roles; the page keeps that order.
+ordered = list(projects)
 counts = Counter(p.get("category") for p in projects)
 skill_use = Counter(skill for p in projects for skill in p["skills"])
 
@@ -93,7 +104,7 @@ def tile(index, project):
     return f'''<li class="tile" id="{pid}" data-category="{attr(category)}" data-skills="{attr("|".join(project["skills"]))}">
 <div class="tile-inner">
 <button type="button" class="tile-face tile-front" aria-expanded="false" aria-controls="{pid}-back">
-{shots(project) if project.get("images") else pattern(project["id"])}
+{visual(project)}
 <span class="tile-meta"><span class="tile-number">{number}</span>{escape(" · ".join(m for m in meta if m))}</span>
 <span class="tile-title">{title}</span>
 {f'<span class="tile-hook">{escape(project["hook"])}</span>' if project.get("hook") else ""}
