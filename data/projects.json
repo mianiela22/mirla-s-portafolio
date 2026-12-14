@@ -485,7 +485,22 @@
       "demo": null,
       "case_study": null,
       "writeup": null,
-      "demo_verified": null
+      "demo_verified": null,
+      "images": [
+        {
+          "src": "images/projects/legoworld-dashboard.webp",
+          "alt": "LegoWorld parent dashboard: a Play a mission button to build a robot program and unlock five missions from starter to expert, counts of children and upcoming sessions, and links to follow mission progress and browse sessions.",
+          "width": 1400,
+          "height": 776
+        },
+        {
+          "src": "images/projects/legoworld-getting-started.webp",
+          "alt": "LegoWorld getting-started page for a new parent account: three steps to complete your profile, add your children and explore the dashboard.",
+          "width": 1400,
+          "height": 785
+        }
+      ],
+      "image": "images/projects/legoworld-dashboard.webp"
     },
     {
       "id": "walktogether",
