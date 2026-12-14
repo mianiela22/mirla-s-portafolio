@@ -126,11 +126,11 @@ def book_spread(tab, index, chapter, title_id, cards, notes=""):
 <p class="chapter-kicker"><span class="chapter-count">{index + 1:02d}<span> / {total:02d}</span></span><span class="chapter-area">{escape(chapter.get("area", ""))}</span></p>
 <h2 id="{title_id}">{title}</h2>
 <p class="chapter-intro">{intro}</p>
-<p class="chapter-understanding" hidden></p>
 <div class="step-list-block">
 <p class="step-list-heading" id="{title_id}-steps">Problems to fix</p>
 <ol class="step-list" aria-labelledby="{title_id}-steps">{steps}</ol>
 </div>
+<p class="chapter-understanding" hidden></p>
 <details class="chapter-notes"><summary>Takeaway and sources</summary>
 <p class="chapter-takeaway">{escape(chapter["takeaway"])}</p>
 {references}

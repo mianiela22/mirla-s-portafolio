@@ -1,7 +1,5 @@
 import { element as el } from './data.js';
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const stepDuration = 2400;
 
 function action(label, symbol = label) {
   return el('button', { type: 'button', class: 'button', 'aria-label': label, title: label }, symbol);
@@ -11,21 +9,18 @@ export function chapterControls(section, cards, render) {
   const scene = section.querySelector('.chapter-scene');
   const figure = scene.querySelector('[data-exhibit]');
   const heading = scene.querySelector('h2');
-  const previous = action('Previous problem', '←');
-  const next = action('Next problem', '→');
-  const fix = action('Fix this problem', 'Fix this problem');
+  // Two controls that never move: Back on the left, one main action on the right
+  const previous = action('Previous problem', ['← ', el('span', { class: 'back-text' }, 'Back')]);
+  previous.classList.add('back-button');
+  const fix = action('Fix this problem', 'Fix this problem →');
   fix.classList.add('button-primary', 'fix-button');
-  const reset = action('Start over with the original chart', 'Start over');
-  const replay = action('Replay');
-  reset.classList.add('button-quiet');
-  replay.classList.add('button-quiet');
   const label = el('span', { class: 'chapter-step-label', tabindex: '-1' });
   const status = el('p', { class: 'visually-hidden', role: 'status', 'aria-atomic': 'true' });
   const share = action('Copy step link', 'Copy link');
   const meter = el('span', { class: 'step-meter', 'aria-hidden': 'true' }, cards.map(() => el('i')));
   const controls = el('div', { class: 'chapter-controls', role: 'group', 'aria-label': 'Chart fixes' },
-    el('div', { class: 'chapter-step-picker' }, previous, el('span', { class: 'step-counter' }, label, meter), next),
-    el('div', { class: 'chapter-actions' }, fix, replay, reset));
+    el('div', { class: 'chapter-step-picker' }, previous, el('span', { class: 'step-counter' }, label, meter)),
+    el('div', { class: 'chapter-actions' }, fix));
   const evidence = el('div', { class: 'chapter-evidence' });
   figure.after(controls, evidence, status);
   const stepButtons = [...section.querySelectorAll('.step-item')];
@@ -35,10 +30,8 @@ export function chapterControls(section, cards, render) {
 
   let step = 0;
   let revision = 0;
-  let playing = false;
-  let timer;
   let touch;
-  let autoplayed = false;
+  let tallest = 0;
 
   function syncControls() {
     const card = cards[step];
@@ -55,23 +48,28 @@ export function chapterControls(section, cards, render) {
       else button.removeAttribute('aria-current');
       button.setAttribute('aria-label', button.querySelector('.step-name').textContent + (state === 'done' ? ', fixed' : state === 'current' ? ', current problem' : ''));
     });
-    fix.textContent = card ? 'Fix this problem' : 'Fixed';
-    fix.hidden = !card;
-    reset.hidden = step === 0;
+    const restart = !card;
+    fix.textContent = restart ? '↺ Start over' : 'Fix this problem →';
+    fix.setAttribute('aria-label', restart ? 'Start over with the original chart' : 'Fix this problem');
+    fix.title = fix.getAttribute('aria-label');
+    fix.classList.toggle('button-primary', !restart);
+    fix.classList.toggle('is-restart', restart);
     previous.setAttribute('aria-disabled', String(step === 0));
-    next.setAttribute('aria-disabled', String(!card));
-    fix.setAttribute('aria-disabled', String(!card));
-    const playback = playing ? 'Pause' : 'Replay';
-    replay.textContent = playback;
-    replay.setAttribute('aria-label', playback);
-    replay.title = playback;
+    previous.disabled = step === 0;
   }
 
-  function stop() {
-    playing = false;
-    clearTimeout(timer);
-    syncControls();
+  // Keep the chart box from shrinking between steps, so the page below it doesn't jump
+  function holdHeight() {
+    const height = figure.offsetHeight;
+    if (height > tallest) {
+      tallest = height;
+      figure.style.minHeight = height + 'px';
+    }
   }
+  addEventListener('resize', () => {
+    tallest = 0;
+    figure.style.minHeight = '';
+  });
 
   async function show(destination, announce = true) {
     const ticket = ++revision;
@@ -83,42 +81,28 @@ export function chapterControls(section, cards, render) {
     figure.removeAttribute('aria-busy');
     const failed = !result.ok;
     evidence.replaceChildren(...(result.evidence ? [result.evidence] : []));
-    if (step === cards.length || failed) stop();
     syncControls();
+    holdHeight();
     if (announce) status.textContent = failed ? 'The chart could not load.' : [
       applied && 'Fixed ' + applied + '.',
       label.textContent,
       cards[step]?.querySelector('.step-fix span').textContent,
     ].filter(Boolean).join(' ');
-    if (playing) timer = setTimeout(() => show(step + 1), stepDuration);
   }
 
   function jump(destination, moveFocus = true) {
-    stop();
-    if (moveFocus) {
-      (destination === cards.length ? label : fix).focus({ preventScroll: true });
-    }
+    if (moveFocus) fix.focus({ preventScroll: true });
     show(destination);
   }
 
   function advance(direction) {
-    stop();
     const destination = Math.max(0, Math.min(cards.length, step + direction));
     if (destination !== step) show(destination);
   }
 
-  function start() {
-    playing = true;
-    syncControls();
-    show(0);
-  }
-
   previous.onclick = () => advance(-1);
-  next.onclick = fix.onclick = () => advance(1);
-  reset.onclick = () => jump(0, false);
-  replay.onclick = () => playing ? stop() : start();
+  fix.onclick = () => step === cards.length ? jump(0, false) : advance(1);
   share.onclick = async () => {
-    stop();
     const url = new URL(location.href);
     url.hash = section.id + '/' + step;
     try {
@@ -138,13 +122,6 @@ export function chapterControls(section, cards, render) {
       advance(event.key === 'ArrowRight' ? 1 : -1);
     }
   });
-  scene.addEventListener('click', event => {
-    if (playing && !replay.contains(event.target)) stop();
-  }, { capture: true });
-  scene.addEventListener('focusin', event => {
-    if ((evidence.contains(event.target) || figure.contains(event.target)) &&
-        !event.target.closest('.annotation-marker')) stop();
-  });
   figure.addEventListener('touchstart', event => {
     touch = null;
     if (event.touches.length !== 1 || event.target.closest('input, button, select, a, textarea')) return;
@@ -163,19 +140,11 @@ export function chapterControls(section, cards, render) {
 
   return {
     preload() {
-      if (!revision) show(reducedMotion.matches ? cards.length : 0, false);
+      if (!revision) show(0, false);
     },
-    initialize() {
-      if (autoplayed) return;
-      autoplayed = true;
-      if (reducedMotion.matches || step > 0) return;
-      playing = true;
-      syncControls();
-      timer = setTimeout(() => show(step + 1), stepDuration * .6);
-    },
-    pause() {
-      if (playing) stop();
-    },
+    // Chapters no longer play by themselves: the visitor fixes each problem
+    initialize() {},
+    pause() {},
     open(destination) {
       jump(destination, false);
       heading.tabIndex = -1;
