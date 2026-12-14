@@ -269,7 +269,10 @@
       "summary_simple": "A chatbot that helps students ask questions and find answers.",
       "skills": [
         "machine learning",
-        "nlp"
+        "nlp",
+        "ai",
+        "chatbots",
+        "javascript"
       ],
       "rows": [
         "partners",
@@ -277,7 +280,15 @@
       ],
       "github": null,
       "demo": null,
-      "case_study": null
+      "case_study": null,
+      "tools": [
+        "Node.js",
+        "Express",
+        "Gemini API",
+        "Redis",
+        "Prompt engineering",
+        "Fine-tuning"
+      ]
     },
     {
       "id": "legoworld-client",
@@ -567,14 +578,23 @@
       "summary_simple": "Ask a question and get the answer from the RA manual right away.",
       "skills": [
         "ai",
-        "chatbots"
+        "chatbots",
+        "javascript"
       ],
       "rows": [],
       "github": null,
       "demo": null,
       "case_study": null,
       "writeup": null,
-      "demo_verified": null
+      "demo_verified": null,
+      "tools": [
+        "Node.js",
+        "Express",
+        "Gemini API",
+        "Redis",
+        "Prompt engineering",
+        "Fine-tuning"
+      ]
     },
     {
       "id": "accountability-bot",
