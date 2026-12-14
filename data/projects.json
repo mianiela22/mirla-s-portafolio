@@ -525,6 +525,30 @@
       "demo_verified": null
     },
     {
+      "id": "accountability-bot",
+      "title": "Starby, an Accountability Bot",
+      "year": null,
+      "date_added": "2026-12-14",
+      "category": "ml",
+      "featured": 0,
+      "role": null,
+      "hook": "A group-chat friend who checks in on your goals",
+      "summary": "A GroupMe bot powered by Gemini that texts like a warm, honest friend, with a voice modeled on real text exchanges. It checks in once a day at an unpredictable time, and skips the message if you already talked. Ask it to check on you in two hours and it really schedules that through function calling. Its memory lives in Redis, so it survives a free server going to sleep.",
+      "summary_simple": "A chat buddy in your group text that remembers your goals and checks in on you.",
+      "skills": [
+        "ai",
+        "chatbots",
+        "javascript",
+        "automation"
+      ],
+      "rows": [],
+      "github": null,
+      "demo": null,
+      "case_study": null,
+      "writeup": null,
+      "demo_verified": null
+    },
+    {
       "id": "legoworld-client",
       "title": "LegoWorld",
       "year": null,
