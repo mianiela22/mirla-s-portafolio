@@ -480,10 +480,15 @@
       "featured": 1,
       "role": null,
       "hook": "Built a school's database and its referral and discipline app, nursery to grade 12",
-      "summary": "For Mazapan School, I designed the school's database from the ground up and built the app that runs on it: a student referral and suspension system for every level from nursery to grade 12. Teachers file referrals from their phones in English or Spanish. Administrators track signatures and decisions, set per-semester referral limits for each school level that automatically notify the parent, teacher and administration, and see analytics by infraction type, day of the week and month.",
+      "summary": "For Mazapan School, I designed the database and built the referral and suspension app that runs on it, nursery to grade 12. Teachers file referrals from their phones in English or Spanish. Administrators track signatures, set per-semester limits that notify everyone automatically, and see analytics. Parents sign through WhatsApp links, and records export as PDFs.",
       "summary_simple": "I gave a school one organized place for student discipline records, and an app teachers and staff use every day.",
       "skills": [
         "databases",
+        "sql",
+        "javascript",
+        "react",
+        "supabase",
+        "pwa",
         "app development"
       ],
       "rows": [],
@@ -530,7 +535,15 @@
           "height": 1122
         }
       ],
-      "image": "images/projects/mazapan-dashboard.webp"
+      "image": "images/projects/mazapan-dashboard.webp",
+      "tools": [
+        "React",
+        "Node.js",
+        "PostgreSQL",
+        "Supabase",
+        "WhatsApp API",
+        "Claude Code"
+      ]
     },
     {
       "id": "ra-manual-chatbot",
