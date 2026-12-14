@@ -42,16 +42,23 @@ def pattern(project_id):
         f'<i class="l{bits[index] % 4}"></i>' for index in range(32)) + "</span>"
 
 
+def wide(image):
+    return image["width"] > image["height"]
+
+
 def shots(project):
-    """Front preview: the first three screenshots, decorative (the back has the labelled gallery)."""
-    return '<span class="tile-shots" aria-hidden="true">' + "".join(
+    """Front preview, decorative (the back has the labelled gallery): three phone screens,
+    or the first screen alone when it is a wide desktop shot."""
+    images = project["images"]
+    chosen = images[:1] if wide(images[0]) else images[:3]
+    return f'<span class="tile-shots{" is-wide" if wide(images[0]) else ""}" aria-hidden="true">' + "".join(
         f'<img src="{attr(i["src"])}" alt="" width="{i["width"]}" height="{i["height"]}" loading="lazy">'
-        for i in project["images"][:3]) + "</span>"
+        for i in chosen) + "</span>"
 
 
 def gallery(project):
     items = "".join(
-        f'<li><a href="{attr(i["src"])}" data-shot><img src="{attr(i["src"])}" alt="{attr(i["alt"])}" width="{i["width"]}" height="{i["height"]}" loading="lazy"></a></li>'
+        f'<li{' class="is-wide"' if wide(i) else ""}><a href="{attr(i["src"])}" data-shot><img src="{attr(i["src"])}" alt="{attr(i["alt"])}" width="{i["width"]}" height="{i["height"]}" loading="lazy"></a></li>'
         for i in project["images"])
     return f'<p class="tile-gallery-label">Screens <span>{len(project["images"])}</span></p><ul class="tile-gallery">{items}</ul>'
 
@@ -77,6 +84,7 @@ def tile(index, project):
     if project.get("writeup"):
         same_repo = project["writeup"].split("#")[0] == (project.get("github") or "")
         links.append(link(project["writeup"], "Read more" if same_repo else "Write-up"))
+    links += [link(item["url"], escape(item["label"])) for item in project.get("links", [])]
     result = (project.get("case_study") or {}).get("result")
     role = project.get("role")
     pid = attr(project["id"])
