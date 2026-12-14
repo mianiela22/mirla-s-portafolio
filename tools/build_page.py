@@ -247,6 +247,25 @@ def spotlight():
     return f'<details class="best-work" id="best-work" data-discipline-opening="data-science"><summary>Selected work</summary><div>{"".join(cards)}</div></details>'
 
 highlight = spotlight()
+
+
+def shipped_work():
+    """The opening panel on the Data Science tab: a few real projects, each linked to its tile on projects.html."""
+    catalog = {p["id"]: p for p in read(data / "projects.json")["projects"]}
+    total = len(catalog)
+    items = []
+    for pid in site["spotlight"]["projects"]:
+        p = catalog[pid]
+        picture = f'<img src="{escape(p["image"], quote=True)}" alt="" width="96" height="72" loading="lazy">' if p.get("image") else ""
+        tags = "".join(f"<span>{escape(tool)}</span>" for tool in (p.get("tools") or [])[:3])
+        items.append(f'<li><a href="projects.html#{escape(pid, quote=True)}">{picture}<span class="shipped-text">'
+                     f'<strong>{escape(p["title"])}</strong><span>{escape(p["hook"])}</span>'
+                     f'<span class="shipped-tags">{tags}</span></span></a></li>')
+    return (f'<div class="shipped" data-discipline-opening="data-science"><p class="shipped-title">{escape(site["spotlight"]["title"])}</p>'
+            f'<ul>{"".join(items)}</ul><a class="shipped-all" href="projects.html">See all {total} projects <span aria-hidden="true">→</span></a></div>')
+
+
+shipped = shipped_work()
 name = escape(site["name"])
 page = f'''<!doctype html>
 <html lang="en">
@@ -286,20 +305,17 @@ page = f'''<!doctype html>
 {"".join(f'<div class="opening-copy" data-discipline-opening="{key}" hidden><p class="promise">{escape(promises[key])}</p><div class="opening-actions"><a class="button button-primary" href="{first_chapter(key)}">Start chapter one <span aria-hidden="true">→</span></a></div></div>' for key in tab_sources)}
 </div>
 <figure class="opening-result">
-<div class="result-heading" data-discipline-opening="data-science"><strong>{recall_percent}</strong><span>{escape(featured["label"])}</span></div>
+{shipped}
 <p class="opening-art-title" data-discipline-opening="ai" hidden>The pattern in the points</p>
 <p class="opening-art-title" data-discipline-opening="mathematics" hidden>Averages take shape</p>
 <div class="opening-art" data-opening-art>
   <canvas hidden aria-hidden="true"></canvas>
   <div class="recall-grid" data-columns="24" aria-hidden="true" data-discipline-opening="data-science">{recall_squares}</div>
 </div>
-<div class="recall-legend" data-discipline-opening="data-science"><span><i aria-hidden="true"></i>{recall["numerator"]} caught</span><span><i class="missed" aria-hidden="true"></i>{missed} missed</span></div>
 <figcaption>
-<span data-discipline-opening="data-science">{escape(featured["caption"].format(caught=recall["numerator"], total=recall["denominator"]))}</span>
 <span class="opening-art-caption" data-discipline-opening="ai" hidden>Simulated two-moons observations, colored by class, with the fitted decision regions behind them.</span>
 <span class="opening-art-caption" data-discipline-opening="mathematics" hidden>Each dot represents the mean of a repeated sample from the student dataset.</span>
 </figcaption>
-{step_link(featured["step"], featured["link_label"], ' data-discipline-opening="data-science"')}
 {step_link("ai/ch1_s2", "See how I tuned the model", ' data-discipline-opening="ai" hidden')}
 {step_link("math/ch2_s2", "Explore the Central Limit Theorem", ' data-discipline-opening="mathematics" hidden')}</figure>
 </section>
