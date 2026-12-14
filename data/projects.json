@@ -204,7 +204,28 @@
       "rows": [],
       "github": null,
       "demo": null,
-      "case_study": null
+      "case_study": null,
+      "images": [
+        {
+          "src": "images/projects/rice-workshops-page.webp",
+          "alt": "Rice University Fondren Library page for the Data @ Rice workshop series, free hands-on training sponsored by Fondren Library and the Center for Research Computing.",
+          "width": 1400,
+          "height": 860
+        },
+        {
+          "src": "images/projects/rice-workshops-ai.webp",
+          "alt": "The series' Working with Generative AI sessions, including Addressing Environmental Impacts of AI and Introduction to Local and Self-Hosted AI Models.",
+          "width": 1010,
+          "height": 344
+        }
+      ],
+      "image": "images/projects/rice-workshops-page.webp",
+      "links": [
+        {
+          "url": "https://library.rice.edu/services/data-workshops",
+          "label": "Workshop series"
+        }
+      ]
     },
     {
       "id": "miscio-chatbot",
