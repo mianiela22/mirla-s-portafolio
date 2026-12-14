@@ -71,11 +71,10 @@
       "featured": 1,
       "role": null,
       "hook": "Topic models and sentiment across all 66 books of the King James Bible",
-      "summary": "An end-to-end NLP pipeline in Python and R. I turned the raw text into a verse-level dataset, then layered on word-frequency analysis with custom tokenization, LDA topic models, book-by-book VADER sentiment and an Old vs. New Testament term comparison.",
+      "summary": "An end-to-end NLP pipeline in Python. I turned the raw text into a verse-level dataset, then layered on word-frequency analysis with custom tokenization, LDA topic models, book-by-book VADER sentiment and an Old vs. New Testament term comparison.",
       "summary_simple": "I used code to find the patterns, themes and moods in the words of the King James Bible.",
       "skills": [
         "python",
-        "r",
         "nlp"
       ],
       "rows": [],
@@ -147,7 +146,6 @@
       "image": "images/projects/bible-sentiment.webp",
       "tools": [
         "Python",
-        "R",
         "NLTK",
         "scikit-learn",
         "React",
