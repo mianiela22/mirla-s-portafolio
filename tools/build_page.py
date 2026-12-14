@@ -313,6 +313,7 @@ page = f'''<!doctype html>
 <main id="main" class="shell">
 <section class="opening" aria-labelledby="page-title">
 <div class="opening-text">
+<img class="opening-avatar" src="images/mirla-avatar.webp" width="120" height="120" alt="Cartoon of Mirla waving, in round glasses and a striped top">
 <p class="opening-kicker" data-discipline-opening="data-science">Portfolio · Data Science</p>
 <p class="opening-kicker" data-discipline-opening="ai" hidden>Portfolio · Artificial Intelligence</p>
 <p class="opening-kicker" data-discipline-opening="mathematics" hidden>Portfolio · Mathematics</p>
