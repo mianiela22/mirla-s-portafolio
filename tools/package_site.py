@@ -41,7 +41,7 @@ for tab, chapters in published_chapters().items():
 for build_script in ("build_stages.py", "build_ai_stages.py", "build_math_stages.py", "stage_writer.py"):
     copy(Path("tools") / build_script)
 site = read(DATA / "site.json")
-for asset in [site["contact"]["resume"], *(item.get("code") for item in site["best_work"])]:
+for asset in [site["contact"]["resume"], site["contact"].get("cv"), *(item.get("code") for item in site["best_work"])]:
     if asset and not urlsplit(asset).scheme:
         copy(asset)
 print(f"Packaged the portfolio in {output}")

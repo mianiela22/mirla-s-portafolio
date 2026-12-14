@@ -1,7 +1,7 @@
 {
   "name": "Mirla Irias",
-  "bio": "Mirla Irias · M.S. in Data Science, Rice University · B.S. in Mathematics and B.S. in Data Science and AI, University of Miami · from Honduras · looking for a summer 2027 data science internship.",
-  "description": "Mirla Irias, M.S. Data Science at Rice University, seeking a summer 2027 data science internship. Explore the evidence on real data.",
+  "bio": "Mirla Irias · M.S. in Data Science, Rice University · B.S. in Mathematics and B.S. in Data Science and AI, University of Miami · from Honduras · looking for a summer 2027 data science role.",
+  "description": "Mirla Irias, M.S. Data Science at Rice University, seeking a summer 2027 data science role. Explore the evidence on real data.",
   "headline": [
     "Why should",
     "you hire me?"
@@ -9,8 +9,9 @@
   "contact": {
     "email": "mirla.irias@gmail.com",
     "linkedin": "https://www.linkedin.com/in/mirla-irias-carbajal-917168295/",
-    "resume": null,
-    "github": "https://github.com/mianiela22"
+    "resume": "files/Mirla_Irias_Carbajal_Resume.pdf",
+    "github": "https://github.com/mianiela22",
+    "cv": "files/Mirla_Irias_Carbajal_CV.pdf"
   },
   "learning": "I’ve built MLPs and CNNs in PyTorch for coursework. A standalone deep learning project is next.",
   "tabs": {
