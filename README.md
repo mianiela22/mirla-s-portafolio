@@ -17,6 +17,10 @@ A scroll-through portfolio on GitHub Pages with annotated Data Science, AI, and 
 
 For the first deployment with this workflow, set **Settings → Pages → Build and deployment → Source → GitHub Actions** after the workflow file is in `main`. Then open **Actions → Portfolio → Run workflow**. This is a one-time setup. The workflow checks generated links, stage files, and numerical consistency. Confirmed broken public evidence links fail the build; temporary external outages are listed in the check log.
 
+## Résumé and CV
+
+The downloadable PDFs in `files/` are rendered from `cv/resume.html` (one page) and `cv/cv.html` (full CV). Edit the HTML, then run `node tools/build_cv.cjs` (it needs Playwright with Chromium) and commit the new PDFs. `contact.resume` and `contact.cv` in `data/site.json` point to them.
+
 ## Work locally
 
 Run these commands from the repository:

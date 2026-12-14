@@ -62,7 +62,8 @@ def proof(key, path=""):
 
 def contacts(primary=True):
     buttons = [("Email", f'mailto:{profile["email"]}' if profile["email"] else None),
-               ("LinkedIn", profile["linkedin"]), ("Résumé", profile["resume"]), ("GitHub", profile["github"])]
+               ("Résumé (PDF)", profile["resume"]), ("Full CV (PDF)", profile.get("cv")),
+               ("LinkedIn", profile["linkedin"]), ("GitHub", profile["github"])]
     return '<div class="actions">' + ''.join(
         f'<a class="button{(' button-primary' if primary and title == 'Email' else '')}" href="{escape(url, quote=True)}">{title} <span aria-hidden="true">↗</span></a>'
         for title, url in buttons if url) + '</div>'
@@ -228,7 +229,7 @@ for chapter in claims:
         cells.append(f'<td><a href="#claim-{n}/{match}" aria-label="{escape(label)} evidence">●</a></td>' if match else '<td></td>')
     matrix.append(f'<tr><th scope="row"><a href="#claim-{n}">{escape(chapter["short"])}</a></th>{"".join(cells)}</tr>')
 headers = ''.join(f'<th scope="col">{escape(reference["label"])}</th>' for reference in links.values())
-resume = f'<a href="{escape(profile["resume"], quote=True)}">Résumé</a>' if profile["resume"] else ''
+resume = f'<a href="{escape(profile["resume"], quote=True)}" download>Résumé</a>' if profile["resume"] else ''
 def spotlight():
     cards = []
     for item in site["best_work"]:

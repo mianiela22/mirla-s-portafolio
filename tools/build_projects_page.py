@@ -154,7 +154,8 @@ spoken = groups.get("Spoken", [])
 emails = f'mailto:{contact["email"]}' if contact.get("email") else None
 buttons = "".join(
     f'<a class="button{" button-primary" if title == "Email" else ""}" href="{attr(url)}">{title} <span aria-hidden="true">↗</span></a>'
-    for title, url in (("Email", emails), ("LinkedIn", contact.get("linkedin")), ("GitHub", contact.get("github"))) if url
+    for title, url in (("Email", emails), ("Résumé (PDF)", contact.get("resume")), ("Full CV (PDF)", contact.get("cv")),
+                        ("LinkedIn", contact.get("linkedin")), ("GitHub", contact.get("github"))) if url
 )
 extras = "".join(
     f"<div><dt>{escape(term)}</dt><dd>{chips(items)}</dd></div>"
@@ -186,7 +187,7 @@ page = f'''<!DOCTYPE html>
 <body class="projects-body" data-tab="data-science">
 <a class="skip" href="#main">Skip to content</a>
 <header class="header header-simple"><div class="shell header-content"><a class="wordmark" href="index.html"><span class="wordmark-mark" aria-hidden="true">MI</span><span>{name}</span></a>
-<nav aria-label="Main navigation"><a href="index.html">Portfolio</a><a href="projects.html" aria-current="page">Projects</a><a href="index.html#contact">Contact</a></nav></div></header>
+<nav aria-label="Main navigation"><a href="index.html">Portfolio</a><a href="projects.html" aria-current="page">Projects</a><a href="index.html#contact">Contact</a>{f'<a href="{attr(contact["resume"])}" download>Résumé</a>' if contact.get("resume") else ""}</nav></div></header>
 
 <main id="main" class="shell projects-page">
 <section class="opening projects-opening" aria-labelledby="page-title">

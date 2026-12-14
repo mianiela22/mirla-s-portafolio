@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mirla Irías Carbajal · Curriculum Vitae</title><link rel="stylesheet" href="cv.css"></head>
+<body>
+<header><h1>Mirla Irías Carbajal</h1>
+<p class="contact">Houston, TX | <a href="mailto:mirla.irias@gmail.com">mirla.irias@gmail.com</a> | <a href="https://www.linkedin.com/in/mirla-irias-carbajal-917168295/">linkedin.com/in/mirla-irias-carbajal-917168295</a> | <a href="https://github.com/mianiela22">github.com/mianiela22</a> | <a href="https://mianiela22.github.io/mirla-s-portafolio/">mianiela22.github.io/mirla-s-portafolio</a></p></header>
+
+<h2>Education</h2>
+<div class="row"><span><b>Rice University</b>, Houston, TX</span><span class="d">Expected December 2027</span></div>
+<ul><li>Master of Science in Data Science, Business Analytics track</li>
+<li>Coursework: Machine Learning; Tools and Models (SQL and relational databases); Software Engineering (COMP 539)</li></ul>
+<div class="row"><span><b>University of Miami</b>, Miami, FL</span><span class="d">May 2026</span></div>
+<ul><li>B.S. in Mathematics and B.S. in Data Science and Artificial Intelligence | GPA: 3.8</li></ul>
+<div class="row"><span><b>Mazapan Bilingual School</b>, La Ceiba, Honduras</span><span class="d"></span></div>
+<ul><li>High school diploma | Valedictorian</li></ul>
+
+<h2>Technical Skills</h2>
+<ul class="skills">
+<li><b>Languages:</b> Python, SQL, R, TypeScript/JavaScript, Java, HTML/CSS</li>
+<li><b>Data and ML:</b> pandas, NumPy, scikit-learn, XGBoost, SHAP, imbalanced-learn, NLTK, VADER, LDA topic modeling, matplotlib, seaborn, tidyverse, ggplot2, Jupyter, R Markdown, Streamlit; PyTorch, TensorFlow (coursework)</li>
+<li><b>AI and LLMs:</b> LLM APIs (OpenAI GPT-4, Google Gemini, HuggingFace), local LLMs, RAG pipelines, Sentence Transformers, embeddings and semantic search, function calling, prompt engineering, fine-tuning, model output evaluation, responsible AI, Whisper, ElevenLabs, AI-assisted development (Claude Code)</li>
+<li><b>Databases:</b> PostgreSQL (Supabase), SQLite, Redis (Upstash), relational data modeling, Drizzle ORM, row-level security, role-based access control, audit logging</li>
+<li><b>Web and apps:</b> React, React Native, Next.js, Node.js, Express, Vite, Progressive Web Apps, Tailwind CSS, D3, Recharts, REST APIs, Supabase Auth, Firebase Authentication, WhatsApp Business API, NewsAPI, OneSignal push notifications</li>
+<li><b>Video and automation:</b> Remotion, ffmpeg, Playwright, Buffer, YouTube Analytics</li>
+<li><b>Deployment and tools:</b> Git and GitHub, Vercel, Cloudflare Workers, Render, Firebase Hosting, Google Cloud Run (team project), Excel, Microsoft Teams, Google Drive, Adobe Premiere Pro, StarRez, Onity; AWS (coursework)</li>
+<li><b>Other:</b> data cleaning and validation, statistical analysis, technical documentation, workshop facilitation</li>
+</ul>
+
+<h2>Experience</h2>
+<div class="entry"><div class="row"><span><b>Graduate Consultant, AI, Data &amp; Computation Services</b>, Rice University | Houston, TX</span><span class="d">Fall 2026 – Present</span></div>
+<p class="sub">Joint service of Fondren Library and the Center for Research Computing</p>
+<ul>
+<li>Hold consulting hours helping faculty, staff, and students use generative AI (local LLMs, APIs, RAG), machine learning, and data analysis in their research</li>
+<li>Troubleshoot Python and R code and data workflows, and recommend tools that fit each project</li>
+<li>Design and lead hands-on workshops on machine learning, local LLMs, and API data retrieval, including "Addressing the Environmental Impact of AI"</li>
+<li>Write user guides, tutorials, and Jupyter and R Markdown notebooks for self-paced learning</li>
+<li>Advise on responsible AI: data privacy, copyright, algorithmic bias, output verification, and institutional data policies</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>App and Data Systems Developer</b>, Mazapan Bilingual School | Remote</span><span class="d">September 2026 – Present</span></div>
+<ul>
+<li>Sole developer of a bilingual (English/Spanish) student behavior referral and notification system for my former high school, a 500-student, 30-teacher school, built over 47 commits from data model to deployed app</li>
+<li>Replaced a fully paper-based referral process with a digital workflow where parents review and sign referrals, with timestamped audit logging</li>
+<li>Designed the relational data model (students, teachers, referrals, infractions, guardians, notification log) with a many-to-many teacher–student relationship, using Drizzle ORM on PostgreSQL (Supabase) in production and SQLite for local testing, with a swappable data layer for future integration with the school's production database</li>
+<li>Built grade-band escalation logic across three threshold tiers (grades 1–6, 7–8, 9–12) that triggers automated alerts to staff and families, plus a separate severity-flagged workflow for high-priority incidents</li>
+<li>Built a Node.js and Express API with Supabase Auth for staff and secure token links for parents, with role-based access so teachers, administrators, and guardians each see only their own data</li>
+<li>Built a mobile-first React Progressive Web App so teachers can submit referrals from their phones and parents can sign with a drawn signature</li>
+<li>Integrated the WhatsApp Business API and email notifications, sent in the background with log, test, and live modes so real families are never messaged by accident</li>
+<li>Built a school-wide analytics dashboard (by teacher, grade, infraction, at-risk students, repeat students, day of week) based on PBIS/SWIS "Big 5" research</li>
+<li>Added roster import and bulk tools (grade promotion, staff invites, semester rollover) and downloadable PDF student records</li>
+<li>Validated the design with interactive prototypes to get stakeholder sign-off before building, and scoped a phased plan to publish to the Apple App Store and Google Play from a single codebase using Capacitor</li>
+<li>Wrote automated tests for thresholds, referrals, roster, notifications, and the API, and documented the system for handoff</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>AI Developer and Data Scientist</b>, OneHope (Conlingo) | Pompano Beach, FL</span><span class="d">May 2025 – October 2025</span></div>
+<ul>
+<li>Sole technical lead on Conlingo, a production AI application that helps global ministry teams adapt materials for other cultures, owning architecture, integration, and iteration from idea to launch</li>
+<li>Built an ETL pipeline that processed 436 Tanzania survey responses (104 columns) with data quality checks, sustaining 95%+ data completeness across 5 regions</li>
+<li>Built transformation pipelines that turned raw survey data into structured cultural insights with geographic context, demographic segmentation, and linguistic analysis</li>
+<li>Built a cultural intelligence database on Supabase (PostgreSQL) that combines OneHope survey data, Reddit discussions, and live NewsAPI feeds of current cultural events, with batch processing (25 records per batch), error handling, and logging</li>
+<li>Integrated OpenAI GPT-4, 4+ HuggingFace cultural datasets, and Sentence Transformers embeddings into a RAG pipeline with semantic search and a custom citation system, so every answer can be checked</li>
+<li>Built a real-time AI chat app in React and TypeScript with user authentication, source-citation tracking, chat history, folder organization, and custom UI components</li>
+<li>Designed two modes: a Contextualizing Mode for adapting product text (with safeguards so it is never applied to Scripture itself) and a Research Mode for gathering cultural statistics and writing interview questions for field teams</li>
+<li>Built a field-worker feedback system so ministry teams living in each region can correct the AI and add lived cultural knowledge</li>
+<li>Deployed on Vercel with API rate limiting, LRU caching, performance monitoring across several external APIs, and an evaluation loop tested against real usage data</li>
+<li>Briefed the VP on AI risks (bias, hallucination, privacy) and legal issues around AI training data</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>Data Science and AI Intern</b>, OneHope | Pompano Beach, FL</span><span class="d">May 2024 – August 2024</span></div>
+<ul>
+<li>Helped develop an AI assistant for online college administrators, evaluating its outputs, analyzing failure cases, and using prompt engineering and sentiment analysis to improve tone and response quality</li>
+<li>Automated data entry for enrollment and payment records, improving accuracy and saving staff time, and validated the results with the team</li>
+<li>Found a systematic naming error in a student database that broke enrollment matching and made it look like over half the students had dropped out; fixing it showed the crisis was not real, and the reserved budget went to a mentorship program instead</li>
+<li>Presented a project on outcome-based ministry strategies in the Eurasia region</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>Lead Residential Assistant</b>, Housing and Residential Life, University of Miami</span><span class="d">April 2025 – May 2026</span></div>
+<ul>
+<li>Selected as 1 of 7 from 100+ RAs to pilot the role; supervised 13 RAs across communities of 500+ students, coordinating schedules and delegating tasks</li>
+<li>Designed a duty scheduling model with staff input that balanced workload across 13 RAs, achieving equitable hour allocation and zero scheduling conflicts for the first time in the program; presented the change to leadership and documented it</li>
+<li>Analyzed attendance patterns, peak availability times, and resident preferences to retime programming, raising average weekly attendance from 3 to 60 residents</li>
+<li>Built a chatbot that answers staff questions from the housing policy manual in real time, with source pointers and a human fallback</li>
+<li>Used z-score normalization to remove rater bias between reviewers in RA hiring, making candidate scores fairer</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>Residential Assistant</b>, Housing and Residential Life, University of Miami</span><span class="d">August 2023 – April 2025</span></div>
+<ul>
+<li>Supported a community of 40 residents, promoting a positive and inclusive living environment</li>
+<li>Tracked location, timing, and turnout for every hall event for a semester and found lobby events and the 5–7 pm slot drew best; redesigned programming and grew attendance from 5–10 residents to 100+</li>
+<li>Planned and hosted monthly engagement events with fellow RAs and hall staff</li>
+<li>Staffed the reception desk weekly: greeted residents and visitors and handled a multi-line phone system</li>
+<li>Handled administrative support and confidential resident records in StarRez, Onity, Excel, Microsoft Teams, and Google Drive, troubleshooting data issues to prevent record discrepancies</li>
+<li>Enforced emergency protocols calmly in high-stress situations to keep residents safe</li>
+<li>Communicated daily in English and Spanish with a diverse resident community</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>Pre-Calculus, Calculus I, Calculus II, and Spanish Tutor</b>, University of Miami</span><span class="d">December 2023; April 2024</span></div>
+<ul><li>Gave individualized tutoring in Pre-Calculus, Calculus I and II, and Spanish during finals season at a university-sponsored course wrap-up</li></ul></div>
+<div class="entry"><div class="row"><span><b>Teaching Assistant</b>, Student Affairs, University of Miami | Miami, FL</span><span class="d">August 2023 – December 2023</span></div>
+<ul>
+<li>Co-instructed a first-year seminar for STEM students</li>
+<li>Designed and led sessions on study techniques for math and computer science courses, contributing to higher test results</li>
+<li>Led sessions on diversity and inclusion to build a more welcoming classroom</li>
+</ul></div>
+
+<h2>Projects</h2>
+<p class="sub">Screenshots, code and details for each project: <a href="https://mianiela22.github.io/mirla-s-portafolio/projects.html">mianiela22.github.io/mirla-s-portafolio/projects.html</a></p>
+<div class="entry"><div class="row"><span><b>Student Dropout Prediction</b> | Python, scikit-learn, XGBoost, SHAP, Streamlit | <a href="https://github.com/mianiela22/student-dropout-prediction">Code</a></span><span class="d">June 2026</span></div>
+<ul>
+<li>Predicted university dropout risk on 4,424 student records with 36 features (UCI dataset), comparing Logistic Regression, Random Forest, and XGBoost with cross-validation (best AUC-ROC 0.973)</li>
+<li>Tested how early the model could flag students and found the after-semester-1 model was the useful one: AUC 0.948, catching 89% of at-risk students while there is still time to act</li>
+<li>Used SHAP to explain the drivers (first-semester courses passed, tuition status, scholarships) and turned them into recommendations for an advising team</li>
+<li>Deployed an interactive Streamlit app that toggles between the early-warning and full models with SHAP explanations</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>Bible NLP Analysis</b> | Python, R, NLTK, scikit-learn, React, Recharts | <a href="https://github.com/mianiela22/bible-nlp-analysis">Code</a></span><span class="d">2026</span></div>
+<ul>
+<li>Built an end-to-end NLP pipeline in Python and R that turns the raw King James text into a verse-level dataset</li>
+<li>Layered word-frequency analysis with custom tokenization, LDA topic models, book-by-book VADER sentiment, and an Old vs. New Testament TF-IDF term comparison across all 66 books</li>
+<li>Presented the results in an interactive React dashboard with 10 views</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>Survivor Gameplay Analysis</b> | R, tidyverse, ggplot2, R Markdown</span><span class="d">April 2025</span></div>
+<ul>
+<li>Built my own strategic, physical, and social scores for every player in every season from votes, idols, challenge results, and alliances in the survivoR data</li>
+<li>Tested them with 15+ visualizations, linear regression, standardized coefficients, and bootstrap confidence intervals: voting accuracy was the strongest predictor of success, and challenge dominance hurt players' chances</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>Outwit, Outplay, Outcompute: Data Science Through Survivor</b> | JavaScript, D3, HTML/CSS | <a href="https://github.com/mianiela22/Data_Science_For_Everyone">Code</a></span><span class="d">Fall 2026</span></div>
+<ul><li>Designed and built an introductory data science course taught through real Survivor data, with short lessons, interactive D3 explanations, real vote records, and a check-for-understanding quiz in every lesson</li></ul></div>
+<div class="entry"><div class="row"><span><b>YouTube Channel Autopilot</b> | Python, Remotion, ElevenLabs, Whisper, ffmpeg, Buffer, YouTube Analytics, Claude Code</span><span class="d"></span></div>
+<ul>
+<li>Built an AI automation system that runs three YouTube channels: it drafts scripts for my approval, voices them with ElevenLabs, and renders the videos in Remotion and ffmpeg</li>
+<li>Transcribes the narration with Whisper to check it against the script before rendering, schedules posts to YouTube and Instagram, and tracks each channel's growth toward its goals on a live dashboard</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>LegoWorld: LEGO Robotics Club Portal</b> | Team project, Rice COMP 539</span><span class="d">Fall 2026</span></div>
+<ul>
+<li>Team of 10+ students building a full-stack system for families and coaches: React Native mobile app, React web app, and a shared Express API on PostgreSQL and Firebase Authentication, deployed on Firebase Hosting and Google Cloud Run</li>
+<li>Integrated Firebase Authentication into the web app's sign-up and sign-in flow and backend, with unit tests</li>
+<li>Built enrollment and cancellation emails for parents and web cancellation, with a 250-line automated test suite</li>
+<li>Connected the early frontend to the backend API</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>WalkTogether</b> | React, Vite, Supabase (PostgreSQL), Vercel, PWA</span><span class="d">2026</span></div>
+<ul><li>Designed and built an installable full-stack Bible-reading app that tracks every chapter with streaks, progress, and weekly and yearly goals, plus friends, a social feed, scheduled push reminders, and a garden that grows as you read, protected by Postgres row-level security and server-side reward rules</li></ul></div>
+<div class="entry"><div class="row"><span><b>Starby, an Accountability Bot</b> | Node.js, Express, Gemini API, Redis, Render</span><span class="d">2026</span></div>
+<ul><li>Built a GroupMe bot that texts like a supportive friend, sends a daily check-in at an unpredictable time (skipping it if a conversation already happened), schedules on-demand reminders through Gemini function calling, and keeps its memory in Redis so it survives server restarts</li></ul></div>
+<div class="entry"><div class="row"><span><b>Honduras: El Costo de la Vida</b> | JavaScript, HTML, CSS | <a href="https://github.com/mianiela22/honduras-prospera">Code</a></span><span class="d">January – March 2026</span></div>
+<ul>
+<li>Built a browser-based simulation game in Spanish where players guide a Honduran family through work, school, health care, and living costs season by season</li>
+<li>Refactored a 3,174-line single file into 6 modules (data, events, UI, game logic, helpers, styles) with developer documentation</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>Memory-Science Flashcard App</b> | JavaScript, HTML, CSS</span><span class="d"></span></div>
+<ul><li>Built a study app on learning research: retrieval practice, rounds of 7 cards, interleaved review of missed cards, and a mastery rule of two correct answers in a row, with saved progress and a 372-card demo deck</li></ul></div>
+<div class="entry"><div class="row"><span><b>Interactive Data Science Portfolio</b> | Python, JavaScript, D3, sql.js | <a href="https://mianiela22.github.io/mirla-s-portafolio/">Live site</a></span><span class="d">2026</span></div>
+<ul><li>Built a portfolio where each chapter is a claim proven on real project data, with interactive charts and in-browser SQL so readers can verify the numbers themselves</li></ul></div>
+<div class="entry"><div class="row"><span><b>OneHope Cultural Adaptation Chat</b> | Next.js, React, TypeScript, OpenAI API, Tailwind, Vercel</span><span class="d">July 2025</span></div>
+<ul><li>Built a chat app with user authentication that helps with cultural adaptation, translation, and contextualizing content, connected to the OpenAI API</li></ul></div>
+
+<h2>Volunteering and Community Service</h2>
+<div class="entry"><div class="row"><span><b>Co-Director of Community Service</b>, Rotary International | La Ceiba, Honduras</span><span class="d">June 2020 – August 2022</span></div>
+<ul>
+<li>Organized and ran nationwide video game tournament fundraisers and virtual lotteries that raised money for charities in La Ceiba</li>
+<li>Designed and built a self-sustaining aquaponics system for a local senior home, using a data-driven approach to improve food production and helping keep the home from closing for lack of funding</li>
+<li>Served as a medical translator on American Red Cross mission trips to Honduras, contributing 100+ hours</li>
+<li>Wrote a math curriculum for gifted students and volunteered as a substitute teacher at a low-income school in Antigua, Guatemala</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>Volunteer Advertisement Creator</b>, Mazapan Bilingual School | La Ceiba, Honduras</span><span class="d">August 2019</span></div>
+<ul>
+<li>Ran a market study of what parents look for when choosing a school, and used the findings to write the school's advertising script</li>
+<li>Directed, recorded, and edited the ad in Adobe Premiere Pro</li>
+<li>Secured a yearly agreement with a local TV station to broadcast the ad, which still airs today</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>Intern</b>, SHIN Consulting Services | La Ceiba, Honduras</span><span class="d">August 2019</span></div>
+<ul>
+<li>Helped plan and host a nationwide high school leadership conference for 200 students</li>
+<li>Presented at the conference on teamwork in leadership</li>
+<li>Collected participant feedback and wrote a summary of results with suggestions for future events</li>
+</ul></div>
+<div class="entry"><div class="row"><span><b>Other service</b></span><span class="d"></span></div>
+<ul><li>Virtual Volunteer, University of Miami Office of Disabilities (100+ hours)</li><li>Founder, online English course for low-income adults</li></ul></div>
+
+<h2>Leadership and Activities</h2>
+<div class="entry"><div class="row"><span><b>Founder and President</b>, InterVarsity Christian Fellowship, University of Miami</span><span class="d">August 2023 – May 2026</span></div>
+<ul><li>Made the case to the university board and won approval to start a new chapter</li><li>Led weekly worship gatherings and prayer nights for residential students</li></ul></div>
+<div class="entry"><div class="row"><span><b>Master of Ceremonies and Comedian</b>, Hammond-Butler Gospel Choir | Miami, FL</span><span class="d">Dec 2022, Dec 2023</span></div>
+<ul><li>Hosted the annual "As We Worship" performance and wrote and performed an 11-minute comedy set</li></ul></div>
+<div class="row"><span><b>Sustainability Club Advocate and Beach Clean-Up Organizer</b></span><span class="d"></span></div>
+
+<h2>Certifications</h2>
+<ul>
+<li>Smart Ways to Use AI at Work: Cut Costs, Carbon, and Complexity | LinkedIn Learning | November 2026</li>
+<li>Excel: Managing and Analyzing Data | LinkedIn Learning</li>
+<li>Web Analytics | Accenture</li>
+<li>Code for Web | University of Leeds and Institute of Coding</li>
+<li>Introduction to Business Management | King's College</li>
+<li>The Psychology of Learning | Monash University</li>
+<li>First Aid / CPR / AED | American Red Cross</li>
+</ul>
+
+<h2>Languages and Interests</h2>
+<ul class="skills">
+<li><b>Languages:</b> English (fluent), Spanish (native)</li>
+<li><b>Background:</b> first-generation college student from La Ceiba, Honduras</li>
+<li><b>Interests:</b> teaching and tutoring, public speaking, probability and statistics, Python, reading</li>
+</ul>
+</body></html>
