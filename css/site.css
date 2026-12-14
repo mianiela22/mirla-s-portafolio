@@ -143,6 +143,8 @@ button {cursor:pointer}
   font:500 .75rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--quiet);
 }
 .opening-kicker {margin-bottom:var(--space-4)}
+.opening-avatar {display:block;width:120px;height:120px;border-radius:50%;background:#fff;margin-bottom:var(--space-4);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent)}
+@media (max-width:640px){.opening-avatar{width:88px;height:88px}}
 .opening h1 {font-size:clamp(3rem,6.2vw,5.6rem);line-height:.98;letter-spacing:calc(var(--heading-track) * 1.6)}
 .opening h1 br {display:block}
 .opening-copy {margin-top:var(--space-5);max-width:520px}
