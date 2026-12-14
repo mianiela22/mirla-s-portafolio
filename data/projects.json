@@ -372,18 +372,18 @@
     },
     {
       "id": "flashcards",
-      "title": "Database Course Flashcards",
+      "title": "Memory-Science Flashcard App",
       "year": null,
       "date_added": "2026-12-07",
       "category": "education",
       "featured": 0,
       "role": null,
-      "hook": "372 self-contained study cards with a mastery system, for a Rice database course",
-      "summary": "For COMP 330/543 at Rice, I built a flashcard app (as a Claude artifact) covering imperative SQL, triggers, connected components, PageRank and statistical modeling: 372 cards across 25 topics. Learn mode studies 7 cards a round and marks a card mastered only after two correct rounds in a row; a miss resets it. Browse and study-guide modes, saved progress, keyboard shortcuts, and every card notes the slide or lecture it came from.",
-      "summary_simple": "I made a study app with hundreds of flashcards for my database class that tracks which ones you really know.",
+      "hook": "A study app built on how memory actually works",
+      "summary": "A study app built on memory research. You recall each answer before you see it (retrieval practice). Rounds of 7 keep working memory from overloading. Missed cards return shuffled in with new ones (interleaving). A card is only mastered after two right in a row, and one miss resets it.",
+      "summary_simple": "A flashcard app that uses memory psychology to help you actually remember what you study, not just recognize it.",
       "skills": [
         "app development",
-        "sql",
+        "javascript",
         "teaching"
       ],
       "rows": [
@@ -395,19 +395,19 @@
       "images": [
         {
           "src": "images/projects/flashcards-learn.webp",
-          "alt": "Learn mode: 372 cards across 25 topics with a mastered count for each, a progress bar, and a card with its answer revealed and the lecture slide it comes from.",
+          "alt": "Learn mode: topic filters with a mastered count for each, a progress bar, and a card answered from memory before the answer is revealed.",
           "width": 1100,
           "height": 900
         },
         {
           "src": "images/projects/flashcards-browse.webp",
-          "alt": "Browse mode on an SQL injection card: the card carries its own table and stored procedure so it can be answered on its own, then shows the query that gets built.",
+          "alt": "Browse mode: a card on SQL injection with its own example table and highlighted code, so the card can be answered on its own.",
           "width": 1100,
           "height": 900
         },
         {
           "src": "images/projects/flashcards-guide.webp",
-          "alt": "Study guide mode filtered to the PageRank topic, listing every card with its answer.",
+          "alt": "Study guide mode: every card in one topic listed with its answer, for a quick review.",
           "width": 1100,
           "height": 900
         }
