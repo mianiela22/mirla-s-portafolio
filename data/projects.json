@@ -129,6 +129,48 @@
           "height": 860
         },
         {
+          "src": "images/projects/bible-verse-colors.webp",
+          "alt": "Color Reading tab: Psalms 22 read verse by verse, each verse shaded by its sentiment score, under a map of every chapter in the book.",
+          "width": 1400,
+          "height": 860
+        },
+        {
+          "src": "images/projects/bible-topics.webp",
+          "alt": "Topic Modeling tab: twelve themes LDA found across all 1,189 chapters, such as Faith & Salvation and Exodus & the Promised Land, each with its top words.",
+          "width": 1400,
+          "height": 860
+        },
+        {
+          "src": "images/projects/bible-divine-names.webp",
+          "alt": "Divine Names tab: how often LORD, Jesus, Christ and God appear in each of the 66 books, with the handoff from LORD in the Old Testament to Jesus and Christ in the New.",
+          "width": 1400,
+          "height": 860
+        },
+        {
+          "src": "images/projects/bible-commands.webp",
+          "alt": "Commands & Promises tab: 695 command verses and 412 promise verses found by pattern matching, sorted into themes like Prayer & Worship and Faith & Trust.",
+          "width": 1400,
+          "height": 860
+        },
+        {
+          "src": "images/projects/bible-word-tracker.webp",
+          "alt": "Word Tracker tab: \"love\" appears 310 times, 131 in the Old Testament and 179 in the New, peaking in 1 John.",
+          "width": 1400,
+          "height": 860
+        },
+        {
+          "src": "images/projects/bible-readability.webp",
+          "alt": "Readability tab: Flesch reading ease for all 66 books, with Psalms the easiest to read and Jude the hardest.",
+          "width": 1400,
+          "height": 860
+        },
+        {
+          "src": "images/projects/bible-books.webp",
+          "alt": "Book Explorer tab: 66 books, 1,189 chapters and 31,102 verses, with every book compared by word count.",
+          "width": 1400,
+          "height": 860
+        },
+        {
           "src": "images/projects/bible-words.webp",
           "alt": "Word frequency tab: 789,634 total words and 12,514 unique words, with the top 25 meaningful words charted.",
           "width": 1400,
