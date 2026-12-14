@@ -289,9 +289,9 @@
       "category": "fun",
       "featured": 0,
       "role": null,
-      "hook": "Statistics on how Survivor is really played",
-      "summary": "A statistical deep dive into Survivor gameplay in R Markdown, using data and visualization to look for the patterns behind how players compete.",
-      "summary_simple": "Explore the game using data about how people play it.",
+      "hook": "Tested whether strategy, strength or social play wins Survivor",
+      "summary": "Using every season's data from the survivoR package, I built my own strategic, physical and social scores for each player from votes, idols, challenge results and alliances, then tested them with 15 visualizations, linear regression, standardized coefficients and bootstrap confidence intervals. Voting accuracy came out as the strongest predictor of success, and challenge dominance actually hurt players' chances.",
+      "summary_simple": "I used data from every season of Survivor to find out what really wins the game: smart voting, not winning challenges.",
       "skills": [
         "r",
         "statistics",
@@ -300,7 +300,40 @@
       "rows": [],
       "github": null,
       "demo": null,
-      "case_study": null
+      "case_study": null,
+      "images": [
+        {
+          "src": "images/projects/survivor-dimensions.webp",
+          "alt": "Standardized coefficients from the full regression model: strategic score has the strongest positive link to how far a player gets, social score a smaller positive one, and physical score a negative one.",
+          "width": 1344,
+          "height": 960
+        },
+        {
+          "src": "images/projects/survivor-strategic-winners.webp",
+          "alt": "Strategic elements, winners vs. non-winners: winners average higher overall strategic, voting and advantage scores.",
+          "width": 1400,
+          "height": 840
+        },
+        {
+          "src": "images/projects/survivor-win-probability.webp",
+          "alt": "Winning probability by strategic factor level: win rates climb as voting strategy and advantage strategy scores rise.",
+          "width": 1400,
+          "height": 1120
+        },
+        {
+          "src": "images/projects/survivor-strategy-seasons.webp",
+          "alt": "Evolution of strategic gameplay across seasons, with each season's winner's score against the cast average.",
+          "width": 1400,
+          "height": 840
+        },
+        {
+          "src": "images/projects/survivor-report.webp",
+          "alt": "The rendered R Markdown report: introduction, methods for the strategic, physical and social scores, regression and bootstrap results, and discussion.",
+          "width": 1400,
+          "height": 860
+        }
+      ],
+      "image": "images/projects/survivor-dimensions.webp"
     },
     {
       "id": "honduras-game",
