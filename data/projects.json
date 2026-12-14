@@ -31,7 +31,28 @@
         "next": "Check how recall and false alarms vary across student groups and evaluate the model on a new cohort."
       },
       "writeup": "https://github.com/mianiela22/student-dropout-prediction#readme",
-      "demo_verified": false
+      "demo_verified": false,
+      "images": [
+        {
+          "src": "images/projects/dropout-timing.webp",
+          "alt": "Prediction by intervention timing: AUC rises from 0.824 at enrollment to 0.948 after semester 1 and 0.973 after semester 2.",
+          "width": 1400,
+          "height": 489
+        },
+        {
+          "src": "images/projects/dropout-models.webp",
+          "alt": "ROC curves for logistic regression, random forest and XGBoost (AUC 0.967 to 0.973), with confusion matrices for the two tree models.",
+          "width": 1400,
+          "height": 384
+        },
+        {
+          "src": "images/projects/dropout-shap.webp",
+          "alt": "SHAP feature importance: approved and enrolled curricular units, tuition status and grades carry the most weight in the dropout predictions.",
+          "width": 1400,
+          "height": 875
+        }
+      ],
+      "image": "images/projects/dropout-timing.webp"
     },
     {
       "id": "survivor-course",
@@ -63,7 +84,22 @@
         "result": "The first lessons, Day One and the history of data science, are published with interactive examples and a check for understanding in each.",
         "next": "Build the planned lessons on relational databases, SQL and gradient descent."
       },
-      "writeup": "https://github.com/mianiela22/Data_Science_For_Everyone#readme"
+      "writeup": "https://github.com/mianiela22/Data_Science_For_Everyone#readme",
+      "images": [
+        {
+          "src": "images/projects/course-home.webp",
+          "alt": "Course home page: \"Outwit, Outplay, Outcompute: Data Science Through Survivor\", with 11 chapters, 51 seasons of data, 5,882 real votes and 12,501 challenge results, above the chapter cards.",
+          "width": 1400,
+          "height": 860
+        },
+        {
+          "src": "images/projects/course-history.webp",
+          "alt": "Chapter 1, \"Previously on Data Science\": thirteen short episodes, each with a Tribal Check that lights a torch in the header.",
+          "width": 1400,
+          "height": 860
+        }
+      ],
+      "image": "images/projects/course-home.webp"
     },
     {
       "id": "bible-nlp",
@@ -84,7 +120,28 @@
       "rows": [],
       "github": "https://github.com/mianiela22/bible-nlp-analysis",
       "demo": null,
-      "case_study": null
+      "case_study": null,
+      "images": [
+        {
+          "src": "images/projects/bible-sentiment.webp",
+          "alt": "Bible NLP dashboard, sentiment tab: average sentiment for the Old and New Testaments and the emotional arc of every book from Genesis to Revelation.",
+          "width": 1400,
+          "height": 860
+        },
+        {
+          "src": "images/projects/bible-words.webp",
+          "alt": "Word frequency tab: 789,634 total words and 12,514 unique words, with the top 25 meaningful words charted.",
+          "width": 1400,
+          "height": 860
+        },
+        {
+          "src": "images/projects/bible-citations.webp",
+          "alt": "OT to NT connections tab: 68 citation verses found by phrase matching and TF-IDF cosine similarity, with filters to browse each match.",
+          "width": 1400,
+          "height": 860
+        }
+      ],
+      "image": "images/projects/bible-sentiment.webp"
     },
     {
       "id": "rice-ai-workshops",
@@ -191,7 +248,22 @@
       "rows": [],
       "github": "https://github.com/mianiela22/honduras-prospera",
       "demo": null,
-      "case_study": null
+      "case_study": null,
+      "images": [
+        {
+          "src": "images/projects/honduras-home.webp",
+          "alt": "Start screen of \"Honduras: El Costo de la Vida\": guide the Rodríguez family through 16 seasons in rural Honduras by choosing a main goal.",
+          "width": 1400,
+          "height": 860
+        },
+        {
+          "src": "images/projects/honduras-play.webp",
+          "alt": "A season in play: money, living standard and diplomas across the top, each family member's health, education and happiness, and job choices with their pay and health cost.",
+          "width": 1400,
+          "height": 860
+        }
+      ],
+      "image": "images/projects/honduras-home.webp"
     },
     {
       "id": "flashcards",
