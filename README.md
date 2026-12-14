@@ -1,6 +1,12 @@
-# Mirla Irias · Why should you hire me?
+# Mirla Irías Carbajal · Data Science Portfolio
 
-A scroll-through portfolio on GitHub Pages with annotated Data Science, AI, and Mathematics exhibits.
+**Live site: [mianiela22.github.io/mirla-s-portafolio](https://mianiela22.github.io/mirla-s-portafolio/)** · [Projects](https://mianiela22.github.io/mirla-s-portafolio/projects.html) · [Résumé (PDF)](https://mianiela22.github.io/mirla-s-portafolio/files/Mirla_Irias_Carbajal_Resume.pdf)
+
+An interactive portfolio where each chapter is one claim about what I can do, proven on real project data. Readers fix the flaws in a chart to see the evidence, and can check the numbers themselves with SQL that runs in the browser. It covers Data Science, AI and Mathematics, plus a page for all 16 of my projects.
+
+Built with Python (the build scripts), JavaScript, D3 and sql.js, and deployed with GitHub Actions to GitHub Pages.
+
+The rest of this README explains how to edit and rebuild the site.
 
 ## Edit from GitHub
 
