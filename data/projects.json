@@ -52,54 +52,15 @@
           "height": 875
         }
       ],
-      "image": "images/projects/dropout-timing.webp"
-    },
-    {
-      "id": "survivor-course",
-      "title": "Outwit, Outplay, Outcompute: Data Science Through Survivor",
-      "year": 2026,
-      "date_added": "2026-12-07",
-      "category": "education",
-      "featured": 0,
-      "role": null,
-      "hook": "An interactive data science course, taught through Survivor",
-      "summary": "I designed and built an intro course that teaches data science through real Survivor data: short episodes, interactive D3 explanations, real vote records, and a Tribal Check quiz in every lesson. The first lessons are live, with databases, SQL and gradient descent next.",
-      "summary_simple": "Learn to work with data by digging into the votes, tribes and twists of Survivor.",
-      "skills": [
-        "visualization",
-        "communication",
-        "javascript",
-        "d3",
-        "sql"
-      ],
-      "rows": [
-        "education"
-      ],
-      "github": "https://github.com/mianiela22/Data_Science_For_Everyone",
-      "demo": null,
-      "case_study": {
-        "problem": "Make introductory data science approachable for learners who are new to the subject.",
-        "data": "The course uses real Survivor data to connect concepts to a familiar setting.",
-        "method": "Pair short explanations with interactive examples and a quick check for understanding.",
-        "result": "The first lessons, Day One and the history of data science, are published with interactive examples and a check for understanding in each.",
-        "next": "Build the planned lessons on relational databases, SQL and gradient descent."
-      },
-      "writeup": "https://github.com/mianiela22/Data_Science_For_Everyone#readme",
-      "images": [
-        {
-          "src": "images/projects/course-home.webp",
-          "alt": "Course home page: \"Outwit, Outplay, Outcompute: Data Science Through Survivor\", with 11 chapters, 51 seasons of data, 5,882 real votes and 12,501 challenge results, above the chapter cards.",
-          "width": 1400,
-          "height": 860
-        },
-        {
-          "src": "images/projects/course-history.webp",
-          "alt": "Chapter 1, \"Previously on Data Science\": thirteen short episodes, each with a Tribal Check that lights a torch in the header.",
-          "width": 1400,
-          "height": 860
-        }
-      ],
-      "image": "images/projects/course-home.webp"
+      "image": "images/projects/dropout-timing.webp",
+      "tools": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "XGBoost",
+        "SHAP",
+        "Streamlit"
+      ]
     },
     {
       "id": "bible-nlp",
@@ -183,103 +144,15 @@
           "height": 860
         }
       ],
-      "image": "images/projects/bible-sentiment.webp"
-    },
-    {
-      "id": "rice-ai-workshops",
-      "title": "Rice AI Workshops",
-      "year": null,
-      "date_added": "2026-12-07",
-      "category": "teaching",
-      "featured": 0,
-      "role": "Graduate consultant",
-      "hook": "Teaching researchers what AI really costs, and how to run it locally",
-      "summary": "As a graduate consultant at Rice University, I lead workshops for researchers on AI's environmental impact and on running models on their own computers, turning a fast-moving topic into practical decisions.",
-      "summary_simple": "I help people understand what using AI costs and show them how AI can run on their own computers.",
-      "skills": [
-        "communication",
-        "teaching",
-        "ai"
-      ],
-      "rows": [],
-      "github": null,
-      "demo": null,
-      "case_study": null,
-      "images": [
-        {
-          "src": "images/projects/rice-workshops-page.webp",
-          "alt": "Rice University Fondren Library page for the Data @ Rice workshop series, free hands-on training sponsored by Fondren Library and the Center for Research Computing.",
-          "width": 1400,
-          "height": 860
-        },
-        {
-          "src": "images/projects/rice-workshops-ai.webp",
-          "alt": "The series' Working with Generative AI sessions, including Addressing Environmental Impacts of AI and Introduction to Local and Self-Hosted AI Models.",
-          "width": 1010,
-          "height": 344
-        }
-      ],
-      "image": "images/projects/rice-workshops-page.webp",
-      "links": [
-        {
-          "url": "https://library.rice.edu/services/data-workshops",
-          "label": "Workshop series"
-        }
+      "image": "images/projects/bible-sentiment.webp",
+      "tools": [
+        "Python",
+        "R",
+        "NLTK",
+        "scikit-learn",
+        "React",
+        "Recharts"
       ]
-    },
-    {
-      "id": "miscio-chatbot",
-      "title": "Miscio Student-Inquiry Chatbot",
-      "year": null,
-      "date_added": "2026-12-07",
-      "category": "ml",
-      "featured": 0,
-      "role": null,
-      "hook": "A student-support chatbot tuned with real staff feedback",
-      "summary": "I worked on Miscio's chatbot for student questions, tuning its tone and answer length from ranked staff feedback so its replies matched what the people answering students actually wanted.",
-      "summary_simple": "A chatbot that helps students ask questions and find answers.",
-      "skills": [
-        "machine learning",
-        "nlp"
-      ],
-      "rows": [
-        "partners",
-        "education"
-      ],
-      "github": null,
-      "demo": null,
-      "case_study": null
-    },
-    {
-      "id": "onehope-localization",
-      "title": "Conlingo (OneHope)",
-      "year": null,
-      "date_added": "2026-12-07",
-      "category": "nlp",
-      "featured": 1,
-      "role": "Lead technical developer",
-      "hook": "Led development of Conlingo, an AI assistant that culturally adapts children's books",
-      "summary": "As lead technical developer on Conlingo, a project with OneHope, I led the build of an AI assistant that adapts children's books for readers in different cultures and regions, and owned the project's technical direction.",
-      "summary_simple": "Using AI to help children's stories make sense to kids wherever they live.",
-      "skills": [
-        "nlp",
-        "communication"
-      ],
-      "rows": [
-        "partners"
-      ],
-      "github": null,
-      "demo": null,
-      "case_study": null,
-      "images": [
-        {
-          "src": "images/projects/conlingo-home.webp",
-          "alt": "ConLingo home screen: pick a focus region and a target age group, start from quick prompts (needs, communications, cultural, social media overviews and research assistance), upload a document, or ask about cultural adaptation, translation or biblical contextualization.",
-          "width": 1400,
-          "height": 748
-        }
-      ],
-      "image": "images/projects/conlingo-home.webp"
     },
     {
       "id": "survivor-analysis",
@@ -333,113 +206,259 @@
           "height": 860
         }
       ],
-      "image": "images/projects/survivor-dimensions.webp"
+      "image": "images/projects/survivor-dimensions.webp",
+      "tools": [
+        "R",
+        "tidyverse",
+        "ggplot2",
+        "R Markdown"
+      ]
     },
     {
-      "id": "honduras-game",
-      "title": "Honduras: El Costo de la Vida",
-      "year": 2026,
+      "id": "onehope-localization",
+      "title": "Conlingo (OneHope)",
+      "year": null,
       "date_added": "2026-12-07",
-      "category": "fun",
-      "featured": 0,
-      "role": null,
-      "hook": "A browser game about raising a family on a Honduran budget",
-      "summary": "I designed and built an interactive JavaScript game where players make the everyday choices of raising a family on a Honduran budget, turning the cost of living into decisions they have to make themselves.",
-      "summary_simple": "Try to make ends meet as a family in Honduras, one decision at a time.",
+      "category": "nlp",
+      "featured": 1,
+      "role": "Lead technical developer",
+      "hook": "Led development of Conlingo, an AI assistant that culturally adapts children's books",
+      "summary": "As lead technical developer on Conlingo, a project with OneHope, I led the build of an AI assistant that adapts children's books for readers in different cultures and regions, and owned the project's technical direction.",
+      "summary_simple": "Using AI to help children's stories make sense to kids wherever they live.",
       "skills": [
-        "javascript",
+        "nlp",
         "communication"
       ],
-      "rows": [],
-      "github": "https://github.com/mianiela22/honduras-prospera",
+      "rows": [
+        "partners"
+      ],
+      "github": null,
       "demo": null,
       "case_study": null,
       "images": [
         {
-          "src": "images/projects/honduras-home.webp",
-          "alt": "Start screen of \"Honduras: El Costo de la Vida\": guide the Rodríguez family through 16 seasons in rural Honduras by choosing a main goal.",
+          "src": "images/projects/conlingo-home.webp",
+          "alt": "ConLingo home screen: pick a focus region and a target age group, start from quick prompts (needs, communications, cultural, social media overviews and research assistance), upload a document, or ask about cultural adaptation, translation or biblical contextualization.",
           "width": 1400,
-          "height": 860
-        },
-        {
-          "src": "images/projects/honduras-play.webp",
-          "alt": "A season in play: money, living standard and diplomas across the top, each family member's health, education and happiness, and job choices with their pay and health cost.",
-          "width": 1400,
-          "height": 860
+          "height": 748
         }
       ],
-      "image": "images/projects/honduras-home.webp"
+      "image": "images/projects/conlingo-home.webp"
     },
     {
-      "id": "flashcards",
-      "title": "Memory-Science Flashcard App",
+      "id": "miscio-chatbot",
+      "title": "Miscio Student-Inquiry Chatbot",
       "year": null,
       "date_added": "2026-12-07",
-      "category": "education",
+      "category": "ml",
       "featured": 0,
       "role": null,
-      "hook": "A study app built on how memory actually works",
-      "summary": "A study app built on memory research. You recall each answer before you see it (retrieval practice). Rounds of 7 keep working memory from overloading. Missed cards return shuffled in with new ones (interleaving). A card is only mastered after two right in a row, and one miss resets it.",
-      "summary_simple": "A flashcard app that uses memory psychology to help you actually remember what you study, not just recognize it.",
+      "hook": "A student-support chatbot tuned with real staff feedback",
+      "summary": "I worked on Miscio's chatbot for student questions, tuning its tone and answer length from ranked staff feedback so its replies matched what the people answering students actually wanted.",
+      "summary_simple": "A chatbot that helps students ask questions and find answers.",
       "skills": [
-        "app development",
-        "javascript",
-        "teaching"
+        "machine learning",
+        "nlp"
       ],
       "rows": [
+        "partners",
         "education"
       ],
       "github": null,
       "demo": null,
+      "case_study": null
+    },
+    {
+      "id": "legoworld-client",
+      "title": "LegoWorld",
+      "year": null,
+      "date_added": "2026-12-13",
+      "category": "client",
+      "featured": 0,
+      "role": "Founder, web developer, marketer and database builder",
+      "hook": "Founded the team and built the parent web app for a LEGO robotics program",
+      "summary": "For a class project with LegoWorld, a LEGO robotics program, I was the team's founder, web developer, marketer and database builder. I analyzed the company's data, built the database, and built the web app parents use: they create a family profile, add their children, book sessions, follow every mission and badge their kids earn, and launch robot-programming missions that unlock from starter to expert.",
+      "summary_simple": "I started a team for a class, and we built a real company the website and app parents use to sign their kids up for LEGO robotics and follow their progress.",
+      "skills": [
+        "data analysis",
+        "software development",
+        "databases",
+        "web development",
+        "marketing"
+      ],
+      "rows": [],
+      "github": null,
+      "demo": null,
       "case_study": null,
+      "writeup": null,
+      "demo_verified": null,
       "images": [
         {
-          "src": "images/projects/flashcards-learn.webp",
-          "alt": "Learn mode: topic filters with a mastered count for each, a progress bar, and a card answered from memory before the answer is revealed.",
-          "width": 1100,
-          "height": 900
+          "src": "images/projects/legoworld-dashboard.webp",
+          "alt": "LegoWorld parent dashboard: a Play a mission button to build a robot program and unlock five missions from starter to expert, counts of children and upcoming sessions, and links to follow mission progress and browse sessions.",
+          "width": 1400,
+          "height": 776
         },
         {
-          "src": "images/projects/flashcards-browse.webp",
-          "alt": "Browse mode: a card on SQL injection with its own example table and highlighted code, so the card can be answered on its own.",
-          "width": 1100,
-          "height": 900
-        },
-        {
-          "src": "images/projects/flashcards-guide.webp",
-          "alt": "Study guide mode: every card in one topic listed with its answer, for a quick review.",
-          "width": 1100,
-          "height": 900
+          "src": "images/projects/legoworld-getting-started.webp",
+          "alt": "LegoWorld getting-started page for a new parent account: three steps to complete your profile, add your children and explore the dashboard.",
+          "width": 1400,
+          "height": 785
         }
       ],
-      "image": "images/projects/flashcards-learn.webp",
+      "image": "images/projects/legoworld-dashboard.webp"
+    },
+    {
+      "id": "youtube-autopilot",
+      "title": "YouTube Channel Autopilot",
+      "year": null,
+      "date_added": "2026-12-13",
+      "category": "ml",
+      "featured": 0,
+      "role": "Solo project",
+      "hook": "An AI agent that writes, builds and schedules videos for three YouTube channels",
+      "summary": "I built an AI automation system that runs three YouTube channels: it drafts scripts for my approval, builds the videos, schedules them to post on YouTube and Instagram, and tracks each channel's growth toward its goals on a live dashboard.",
+      "summary_simple": "A system that plans, makes and posts videos for three channels, and only needs me to approve the scripts.",
+      "skills": [
+        "automation",
+        "ai",
+        "data analysis"
+      ],
+      "rows": [],
+      "github": null,
+      "demo": null,
+      "case_study": null,
+      "writeup": null,
+      "demo_verified": null,
+      "images": [
+        {
+          "src": "images/projects/autopilot-dashboard.webp",
+          "alt": "Channel Autopilot dashboard: for each channel, scripts waiting for approval, videos being made and videos finished, above a live log of the agent building Shorts.",
+          "width": 1400,
+          "height": 748
+        },
+        {
+          "src": "images/projects/autopilot-schedule.webp",
+          "alt": "Posting schedule: finished videos queued to post automatically to YouTube and Instagram, each with a Hold button to pause it.",
+          "width": 1400,
+          "height": 815
+        },
+        {
+          "src": "images/projects/autopilot-queue.webp",
+          "alt": "Approval queue: upcoming episodes and Shorts across the channels with their scripts and descriptions, marked approved or built.",
+          "width": 1400,
+          "height": 797
+        }
+      ],
+      "image": "images/projects/autopilot-dashboard.webp",
       "links": [
         {
-          "url": "https://claude.ai/artifact/KX2cR5Fe27YPTRTpS7ASZ8",
-          "label": "Try it"
+          "label": "@InitialReactions",
+          "url": "https://www.youtube.com/@InitialReactions"
+        },
+        {
+          "label": "@theDataRef",
+          "url": "https://www.youtube.com/@theDataRef"
+        },
+        {
+          "label": "@Bible4Reel",
+          "url": "https://www.youtube.com/@Bible4Reel"
         }
       ]
     },
     {
-      "id": "smart-todo",
-      "title": "Smart To-Do App",
-      "year": null,
+      "id": "survivor-course",
+      "title": "Outwit, Outplay, Outcompute: Data Science Through Survivor",
+      "year": 2026,
       "date_added": "2026-12-07",
-      "category": "app",
+      "category": "education",
       "featured": 0,
       "role": null,
-      "hook": "A task manager that keeps everything in one place",
-      "summary": "A to-do app I built for capturing and organizing tasks, so nothing that needs doing gets lost.",
-      "summary_simple": "Keep the things you need to do in one place.",
+      "hook": "An interactive data science course, taught through Survivor",
+      "summary": "I designed and built an intro course that teaches data science through real Survivor data: short episodes, interactive D3 explanations, real vote records, and a Tribal Check quiz in every lesson. The first lessons are live, with databases, SQL and gradient descent next.",
+      "summary_simple": "Learn to work with data by digging into the votes, tribes and twists of Survivor.",
       "skills": [
-        "app development"
+        "visualization",
+        "communication",
+        "javascript",
+        "d3",
+        "sql"
       ],
       "rows": [
-        "fun"
+        "education"
       ],
+      "github": "https://github.com/mianiela22/Data_Science_For_Everyone",
+      "demo": null,
+      "case_study": {
+        "problem": "Make introductory data science approachable for learners who are new to the subject.",
+        "data": "The course uses real Survivor data to connect concepts to a familiar setting.",
+        "method": "Pair short explanations with interactive examples and a quick check for understanding.",
+        "result": "The first lessons, Day One and the history of data science, are published with interactive examples and a check for understanding in each.",
+        "next": "Build the planned lessons on relational databases, SQL and gradient descent."
+      },
+      "writeup": "https://github.com/mianiela22/Data_Science_For_Everyone#readme",
+      "images": [
+        {
+          "src": "images/projects/course-home.webp",
+          "alt": "Course home page: \"Outwit, Outplay, Outcompute: Data Science Through Survivor\", with 11 chapters, 51 seasons of data, 5,882 real votes and 12,501 challenge results, above the chapter cards.",
+          "width": 1400,
+          "height": 860
+        },
+        {
+          "src": "images/projects/course-history.webp",
+          "alt": "Chapter 1, \"Previously on Data Science\": thirteen short episodes, each with a Tribal Check that lights a torch in the header.",
+          "width": 1400,
+          "height": 860
+        }
+      ],
+      "image": "images/projects/course-home.webp",
+      "tools": [
+        "JavaScript",
+        "D3",
+        "HTML/CSS"
+      ]
+    },
+    {
+      "id": "rice-ai-workshops",
+      "title": "Rice AI Workshops",
+      "year": null,
+      "date_added": "2026-12-07",
+      "category": "teaching",
+      "featured": 0,
+      "role": "Graduate consultant",
+      "hook": "Teaching researchers what AI really costs, and how to run it locally",
+      "summary": "As a graduate consultant at Rice University, I lead workshops for researchers on AI's environmental impact and on running models on their own computers, turning a fast-moving topic into practical decisions.",
+      "summary_simple": "I help people understand what using AI costs and show them how AI can run on their own computers.",
+      "skills": [
+        "communication",
+        "teaching",
+        "ai"
+      ],
+      "rows": [],
       "github": null,
       "demo": null,
-      "case_study": null
+      "case_study": null,
+      "images": [
+        {
+          "src": "images/projects/rice-workshops-page.webp",
+          "alt": "Rice University Fondren Library page for the Data @ Rice workshop series, free hands-on training sponsored by Fondren Library and the Center for Research Computing.",
+          "width": 1400,
+          "height": 860
+        },
+        {
+          "src": "images/projects/rice-workshops-ai.webp",
+          "alt": "The series' Working with Generative AI sessions, including Addressing Environmental Impacts of AI and Introduction to Local and Self-Hosted AI Models.",
+          "width": 1010,
+          "height": 344
+        }
+      ],
+      "image": "images/projects/rice-workshops-page.webp",
+      "links": [
+        {
+          "url": "https://library.rice.edu/services/data-workshops",
+          "label": "Workshop series"
+        }
+      ]
     },
     {
       "id": "mazapan-school",
@@ -555,47 +574,13 @@
           "height": 963
         }
       ],
-      "image": "images/projects/accountability-chat.webp"
-    },
-    {
-      "id": "legoworld-client",
-      "title": "LegoWorld",
-      "year": null,
-      "date_added": "2026-12-13",
-      "category": "client",
-      "featured": 0,
-      "role": "Founder, web developer, marketer and database builder",
-      "hook": "Founded the team and built the parent web app for a LEGO robotics program",
-      "summary": "For a class project with LegoWorld, a LEGO robotics program, I was the team's founder, web developer, marketer and database builder. I analyzed the company's data, built the database, and built the web app parents use: they create a family profile, add their children, book sessions, follow every mission and badge their kids earn, and launch robot-programming missions that unlock from starter to expert.",
-      "summary_simple": "I started a team for a class, and we built a real company the website and app parents use to sign their kids up for LEGO robotics and follow their progress.",
-      "skills": [
-        "data analysis",
-        "software development",
-        "databases",
-        "web development",
-        "marketing"
-      ],
-      "rows": [],
-      "github": null,
-      "demo": null,
-      "case_study": null,
-      "writeup": null,
-      "demo_verified": null,
-      "images": [
-        {
-          "src": "images/projects/legoworld-dashboard.webp",
-          "alt": "LegoWorld parent dashboard: a Play a mission button to build a robot program and unlock five missions from starter to expert, counts of children and upcoming sessions, and links to follow mission progress and browse sessions.",
-          "width": 1400,
-          "height": 776
-        },
-        {
-          "src": "images/projects/legoworld-getting-started.webp",
-          "alt": "LegoWorld getting-started page for a new parent account: three steps to complete your profile, add your children and explore the dashboard.",
-          "width": 1400,
-          "height": 785
-        }
-      ],
-      "image": "images/projects/legoworld-dashboard.webp"
+      "image": "images/projects/accountability-chat.webp",
+      "tools": [
+        "Node.js",
+        "Express",
+        "Gemini API",
+        "Redis"
+      ]
     },
     {
       "id": "walktogether",
@@ -653,64 +638,129 @@
           "height": 1220
         }
       ],
-      "image": "images/projects/walktogether-read.webp"
+      "image": "images/projects/walktogether-read.webp",
+      "tools": [
+        "React",
+        "Supabase",
+        "PostgreSQL",
+        "Vercel"
+      ]
     },
     {
-      "id": "youtube-autopilot",
-      "title": "YouTube Channel Autopilot",
-      "year": null,
-      "date_added": "2026-12-13",
-      "category": "ml",
+      "id": "honduras-game",
+      "title": "Honduras: El Costo de la Vida",
+      "year": 2026,
+      "date_added": "2026-12-07",
+      "category": "fun",
       "featured": 0,
-      "role": "Solo project",
-      "hook": "An AI agent that writes, builds and schedules videos for three YouTube channels",
-      "summary": "I built an AI automation system that runs three YouTube channels: it drafts scripts for my approval, builds the videos, schedules them to post on YouTube and Instagram, and tracks each channel's growth toward its goals on a live dashboard.",
-      "summary_simple": "A system that plans, makes and posts videos for three channels, and only needs me to approve the scripts.",
+      "role": null,
+      "hook": "A browser game about raising a family on a Honduran budget",
+      "summary": "I designed and built an interactive JavaScript game where players make the everyday choices of raising a family on a Honduran budget, turning the cost of living into decisions they have to make themselves.",
+      "summary_simple": "Try to make ends meet as a family in Honduras, one decision at a time.",
       "skills": [
-        "automation",
-        "ai",
-        "data analysis"
+        "javascript",
+        "communication"
       ],
       "rows": [],
+      "github": "https://github.com/mianiela22/honduras-prospera",
+      "demo": null,
+      "case_study": null,
+      "images": [
+        {
+          "src": "images/projects/honduras-home.webp",
+          "alt": "Start screen of \"Honduras: El Costo de la Vida\": guide the Rodríguez family through 16 seasons in rural Honduras by choosing a main goal.",
+          "width": 1400,
+          "height": 860
+        },
+        {
+          "src": "images/projects/honduras-play.webp",
+          "alt": "A season in play: money, living standard and diplomas across the top, each family member's health, education and happiness, and job choices with their pay and health cost.",
+          "width": 1400,
+          "height": 860
+        }
+      ],
+      "image": "images/projects/honduras-home.webp",
+      "tools": [
+        "JavaScript",
+        "HTML/CSS"
+      ]
+    },
+    {
+      "id": "flashcards",
+      "title": "Memory-Science Flashcard App",
+      "year": null,
+      "date_added": "2026-12-07",
+      "category": "education",
+      "featured": 0,
+      "role": null,
+      "hook": "A study app built on how memory actually works",
+      "summary": "A study app built on memory research. You recall each answer before you see it (retrieval practice). Rounds of 7 keep working memory from overloading. Missed cards return shuffled in with new ones (interleaving). A card is only mastered after two right in a row, and one miss resets it.",
+      "summary_simple": "A flashcard app that uses memory psychology to help you actually remember what you study, not just recognize it.",
+      "skills": [
+        "app development",
+        "javascript",
+        "teaching"
+      ],
+      "rows": [
+        "education"
+      ],
       "github": null,
       "demo": null,
       "case_study": null,
-      "writeup": null,
-      "demo_verified": null,
       "images": [
         {
-          "src": "images/projects/autopilot-dashboard.webp",
-          "alt": "Channel Autopilot dashboard: for each channel, scripts waiting for approval, videos being made and videos finished, above a live log of the agent building Shorts.",
-          "width": 1400,
-          "height": 748
+          "src": "images/projects/flashcards-learn.webp",
+          "alt": "Learn mode: topic filters with a mastered count for each, a progress bar, and a card answered from memory before the answer is revealed.",
+          "width": 1100,
+          "height": 900
         },
         {
-          "src": "images/projects/autopilot-schedule.webp",
-          "alt": "Posting schedule: finished videos queued to post automatically to YouTube and Instagram, each with a Hold button to pause it.",
-          "width": 1400,
-          "height": 815
+          "src": "images/projects/flashcards-browse.webp",
+          "alt": "Browse mode: a card on SQL injection with its own example table and highlighted code, so the card can be answered on its own.",
+          "width": 1100,
+          "height": 900
         },
         {
-          "src": "images/projects/autopilot-queue.webp",
-          "alt": "Approval queue: upcoming episodes and Shorts across the channels with their scripts and descriptions, marked approved or built.",
-          "width": 1400,
-          "height": 797
+          "src": "images/projects/flashcards-guide.webp",
+          "alt": "Study guide mode: every card in one topic listed with its answer, for a quick review.",
+          "width": 1100,
+          "height": 900
         }
       ],
-      "image": "images/projects/autopilot-dashboard.webp",
+      "image": "images/projects/flashcards-learn.webp",
       "links": [
         {
-          "label": "@InitialReactions",
-          "url": "https://www.youtube.com/@InitialReactions"
-        },
-        {
-          "label": "@theDataRef",
-          "url": "https://www.youtube.com/@theDataRef"
-        },
-        {
-          "label": "@Bible4Reel",
-          "url": "https://www.youtube.com/@Bible4Reel"
+          "url": "https://claude.ai/artifact/KX2cR5Fe27YPTRTpS7ASZ8",
+          "label": "Try it"
         }
+      ],
+      "tools": [
+        "JavaScript",
+        "HTML/CSS"
+      ]
+    },
+    {
+      "id": "smart-todo",
+      "title": "Smart To-Do App",
+      "year": null,
+      "date_added": "2026-12-07",
+      "category": "app",
+      "featured": 0,
+      "role": null,
+      "hook": "A task manager that keeps everything in one place",
+      "summary": "A to-do app I built for capturing and organizing tasks, so nothing that needs doing gets lost.",
+      "summary_simple": "Keep the things you need to do in one place.",
+      "skills": [
+        "app development"
+      ],
+      "rows": [
+        "fun"
+      ],
+      "github": null,
+      "demo": null,
+      "case_study": null,
+      "tools": [
+        "React"
       ]
     }
   ],
