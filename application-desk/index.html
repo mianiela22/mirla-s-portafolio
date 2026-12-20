@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application desk</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Paste a job posting, check eligibility, and write a tailored resume, cover letter and application answers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d6170,#a3a6b8);--line:light-dark(#dcdee6,#2b2e44);--soft:light-dark(#f3f4f8,#161828);--blue:light-dark(#1d2bd8,#8b95ff);--blue-ink:#fff;--stop:light-dark(#b3122e,#ff7d8f);--warn:light-dark(#8a5a00,#f2c063);--ok:light-dark(#1d2bd8,#8b95ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,48px)}
+h2{font-size:24px}
+h3{font-size:19px}
+.band{padding:clamp(22px,3vw,40px) max(4vw,16px)}
+header.band{border-bottom:3px solid var(--ink);padding-bottom:18px}
+header p{margin:8px 0 0;color:var(--mute);max-width:70ch}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:1320px;margin:0 auto}
+@media(min-width:980px){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}#left{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;padding-right:6px}}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+label small{font-weight:400;color:var(--mute)}
+input,textarea,select{width:100%;font:16px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical}
+#f-posting{min-height:240px}
+#f-questions{min-height:110px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+button:disabled{opacity:.45;cursor:default}
+button.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#status{display:none;margin-top:14px;padding:10px 12px;border-radius:8px;background:var(--soft);font-size:15px}
+#status.on{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#status.err{color:var(--stop)}
+.muted{color:var(--mute);font-size:14px}
+section.card{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:26px}
+/* eligibility */
+#elig h2{margin-bottom:10px}
+#verdict{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.big{font-family:Spectral,Georgia,serif;font-size:clamp(28px,4vw,40px);font-weight:600;line-height:1.05}
+.v-stop{color:var(--stop)}.v-warn{color:var(--warn)}.v-ok{color:var(--ok)}
+#flags{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+#flags li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;border:1.5px solid currentColor;justify-self:start;align-self:start}
+#flags q{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.fit{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+@media(min-width:640px){.fit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.fit ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink);overflow-x:auto}
+.tabs button{border:0;border-radius:8px 8px 0 0;background:transparent;flex:none}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.panel{padding-top:16px}
+.panel[hidden]{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.revise{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:14px}
+.notes{background:var(--soft);border-radius:8px;padding:12px 14px;margin-top:14px;font-size:15px}
+.notes ul{margin:6px 0 0;padding-left:18px}
+.empty{color:var(--mute);padding:28px 0}
+/* paper */
+.paperwrap{background:var(--soft);border-radius:10px;padding:14px;overflow:hidden}
+.paper{--k:1;position:relative;background:#fff;color:#111;width:8.5in;min-height:11in;margin:0 auto;padding:.38in .45in;box-shadow:0 1px 4px rgba(0,0,0,.18);font:calc(9.1pt * var(--k))/1.25 Inter,Arial,sans-serif;color-scheme:light}
+.paper::after{content:"Page 1 ends here";position:absolute;left:0;right:0;top:11in;border-top:2px dashed #c4122e;color:#c4122e;font:600 11px Inter,sans-serif;text-align:right;padding:2px 8px}
+.paper h1{font-size:1.868em;font-weight:700;text-align:center;margin:0 0 2px;line-height:1.25;font-family:Inter,Arial,sans-serif}
+.paper .contact{text-align:center;font-size:.945em;margin-bottom:6px}
+.paper a{color:#1a4fa0;text-decoration:none}
+.paper .summary{margin:0 0 4px}
+.paper h2{font:700 1.121em/1.25 Inter,Arial,sans-serif;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid #222;margin:6px 0 2px;padding-bottom:1px}
+.paper ul{margin:1px 0 3px;padding-left:15px}.paper li{margin:0 0 1px}
+.paper .r{display:flex;justify-content:space-between;margin-top:3px}
+.paper .r i{white-space:nowrap;padding-left:8px}
+.paper p{margin:0}
+.letter{font-size:10.3pt;line-height:1.4;padding:.7in .9in}
+.letter h1{text-align:left}.letter .contact{text-align:left;font-size:9pt;margin-bottom:18px}
+.letter p{margin:0 0 10px}
+.fitnote{font-size:14px;color:var(--mute);margin:0 0 10px}.fitnote.bad{color:var(--stop);font-weight:600}
+/* answers */
+.ans{border-bottom:1px solid var(--line);padding:14px 0}
+.ans h3{font-family:Inter,system-ui,sans-serif;font-size:16px;font-weight:700}
+.ans .txt{white-space:pre-wrap;margin:8px 0}
+.ans .meta{font-size:13px;color:var(--mute);margin-bottom:8px}
+/* saved */
+#saved{list-style:none;padding:0;margin:0}
+#saved li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+#saved b{display:block}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+#p-text{min-height:380px;font-size:14px;font-family:ui-monospace,Menlo,monospace}
+.gate{border:2px solid var(--stop);border-radius:10px;padding:16px;margin-bottom:14px}
+@media(prefers-reduced-motion:no-preference){.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:s 0.8s linear infinite}@keyframes s{to{transform:rotate(1turn)}}}
+
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px}
+#gate[hidden]{display:none}
+#gate form{width:min(420px,100%)}
+#gate p{color:var(--mute)}
+#gate button{width:100%;margin-top:14px}
+.setup{border:2px solid var(--blue);border-radius:10px;padding:14px 16px;margin-bottom:20px}
+.setup p{margin:6px 0 10px;font-size:15px}
+.fine{font-size:13px;margin-top:18px}
+textarea.mono{font-family:ui-monospace,Menlo,monospace;font-size:14px}
+textarea.short{min-height:110px}
+details.sub{margin-top:16px;border-top:1px solid var(--line);padding-top:4px}
+details.sub summary{font-size:15px}
+button.link{border:0;background:none;padding:0;min-height:32px;color:var(--mute);text-decoration:underline;font-weight:500}
+</style>
+</head>
+<body>
+<div id="gate" hidden>
+  <form id="gate-form">
+    <h1>Application desk</h1>
+    <p>Enter the password you were given to use this desk.</p>
+    <label for="g-pass">Password</label>
+    <input id="g-pass" type="password" autocomplete="current-password" required>
+    <button class="pri" id="g-go" type="submit">Open the desk</button>
+    <p class="muted" id="g-msg" role="alert"></p>
+  </form>
+</div>
+
+<header class="band">
+  <h1>Application desk</h1>
+  <p>Paste a posting. It checks whether you can apply, then writes the resume, cover letter or answers from your own experience, in your voice.</p>
+</header>
+
+<main class="band">
+  <div id="left">
+    <div id="needprof" class="setup" hidden>
+      <h3>Start with your profile</h3>
+      <p>Everything is written from what you tell it about yourself. Add your profile once and it stays in this browser.</p>
+      <button class="sm pri" id="b-goprof">Set up my profile</button>
+    </div>
+    <h2>The posting</h2>
+    <div class="two">
+      <div><label for="f-company">Company</label><input id="f-company" autocomplete="off" placeholder="Filled in after the check"></div>
+      <div><label for="f-role">Role</label><input id="f-role" autocomplete="off" placeholder="Filled in after the check"></div>
+    </div>
+    <label for="f-posting">Job description <small>paste the whole thing, requirements included</small></label>
+    <textarea id="f-posting" placeholder="Paste the job posting here…"></textarea>
+    <label for="f-questions">Application questions <small>optional, one per line or separated by a blank line</small></label>
+    <textarea id="f-questions" placeholder="Why are you interested in this role? (150 words)&#10;&#10;Describe a time you worked with messy data."></textarea>
+    <label for="f-notes">Anything to stress or avoid <small>optional</small></label>
+    <input id="f-notes" autocomplete="off" placeholder="e.g. lead with my capstone project, mention I'm open to relocating">
+    <div class="two">
+      <div><label for="f-tone">Letter tone <small>warmer uses contractions</small></label>
+        <select id="f-tone"><option value="polished">Polished</option><option value="warm">Warmer</option></select></div>
+      <div><label for="f-limit">Default answer length</label>
+        <select id="f-limit"><option value="150">About 150 words</option><option value="100">About 100 words</option><option value="250">About 250 words</option><option value="60">2 to 3 sentences</option></select></div>
+    </div>
+    <div class="acts">
+      <button id="b-check">Check eligibility</button>
+      <button id="b-resume" class="pri">Make resume</button>
+      <button id="b-letter" class="pri">Write cover letter</button>
+      <button id="b-answers" class="pri">Answer questions</button>
+    </div>
+    <div id="status" role="status"><span id="status-t"></span><button id="b-stop" class="sm">Stop</button></div>
+    <p class="muted fine">Drafts are written by Google's Gemini on the free plan. Google may keep and review what is sent, so leave out anything you would not want stored, like ID numbers. Read every draft before you send it.</p>
+  </div>
+
+  <div id="right">
+    <section class="card" id="elig">
+      <h2>Can you apply?</h2>
+      <div id="elig-body"></div>
+    </section>
+
+    <section class="card">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="t-resume" aria-selected="true" aria-controls="p-resume">Resume</button>
+        <button role="tab" id="t-letter" aria-selected="false" aria-controls="p-letter">Cover letter</button>
+        <button role="tab" id="t-answers" aria-selected="false" aria-controls="p-answers">Answers</button>
+      </div>
+      <div class="panel" id="p-resume" role="tabpanel"></div>
+      <div class="panel" id="p-letter" role="tabpanel" hidden></div>
+      <div class="panel" id="p-answers" role="tabpanel" hidden></div>
+    </section>
+
+    <section class="card">
+      <h2>Saved applications</h2>
+      <p class="muted" id="saved-note">Every check and draft is saved in this browser automatically.</p>
+      <ul id="saved"></ul>
+      <div class="row" style="margin-top:12px"><button id="b-new" class="sm">Start a new application</button></div>
+    </section>
+
+    <section class="card">
+      <details id="prof">
+        <summary>Your profile&nbsp;<span class="muted" id="prof-who"></span></summary>
+        <p class="muted">Everything is written from this. It is saved only in this browser. Gemini is told never to claim anything that is not in it, so the more real detail you add (jobs, projects, numbers, tools, dates), the better the drafts.</p>
+        <div class="two">
+          <div><label for="p-name">Your name <small>as it goes on the resume</small></label><input id="p-name" autocomplete="name"></div>
+          <div><label for="p-status">Work authorization in the US</label>
+            <select id="p-status">
+              <option value="sponsor">I need visa sponsorship (e.g. F-1, CPT/OPT)</option>
+              <option value="gc">Permanent resident (green card)</option>
+              <option value="citizen">US citizen</option>
+            </select></div>
+        </div>
+        <label for="p-target">What you are looking for <small>include the term, like "Summer 2027", so postings can be checked against it</small></label>
+        <input id="p-target" placeholder="Summer 2027 internship in data analytics or machine learning">
+        <label for="p-contact">Contact line <small>one item per line: text, or text | link, or text | link | short label for letters</small></label>
+        <textarea id="p-contact" class="mono short" spellcheck="false" placeholder="Houston, TX&#10;you@email.com&#10;linkedin.com/in/your-name | https://www.linkedin.com/in/your-name/ | LinkedIn&#10;Portfolio | https://your-site.com"></textarea>
+        <label for="p-text">About you <small>education, jobs, projects, skills, numbers, dates; paste your current resume to start</small></label>
+        <textarea id="p-text" class="mono" spellcheck="false" placeholder="EDUCATION&#10;- University, degree, dates, GPA, coursework&#10;&#10;EXPERIENCE&#10;Title, Organization | City | Month Year – Month Year&#10;- What you did, with real numbers&#10;&#10;PROJECTS&#10;- Name | tools. What it does and results&#10;&#10;SKILLS&#10;- Languages: …"></textarea>
+        <label for="p-elig">Eligibility facts <small>optional: graduation date, visa details, anything a posting might screen on</small></label>
+        <textarea id="p-elig" class="short" placeholder="Graduating May 2028. F-1 student: can work through CPT now and OPT after; will need H-1B sponsorship later."></textarea>
+        <details class="sub">
+          <summary>Your writing voice and examples <small class="muted">optional, makes drafts sound like you</small></summary>
+          <label for="p-voice">How you write <small>a few lines on your style and words you never use</small></label>
+          <textarea id="p-voice" class="short" placeholder="Plain and direct. Short sentences. I tell one concrete story instead of listing traits. Never: passionate, leverage, spearhead."></textarea>
+          <label for="p-examples">Cover letters or essays you wrote and liked</label>
+          <textarea id="p-examples" class="short" placeholder="Paste one or two whole letters."></textarea>
+          <label for="p-resumeex">A resume of yours whose format you like <small>plain text is fine</small></label>
+          <textarea id="p-resumeex" class="short mono" spellcheck="false"></textarea>
+          <label for="p-rules">Extra resume rules</label>
+          <textarea id="p-rules" class="short" placeholder="e.g. Always list Education last. Keep my GPA. Never drop the research assistant role."></textarea>
+        </details>
+        <div class="row" style="margin-top:14px">
+          <button id="b-psave" class="sm pri">Save profile</button>
+          <button id="b-import" class="sm">Load from a file</button>
+          <button id="b-export" class="sm">Save to a file</button>
+          <button id="b-pclear" class="sm">Clear</button>
+          <input type="file" id="p-file" accept=".json,application/json" hidden>
+        </div>
+        <p class="muted" id="p-status" role="status"></p>
+      </details>
+      <p class="row" style="margin-top:6px"><button class="sm link" id="b-lock">Sign out of this device</button></p>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FIELDS = ['company','role','posting','questions','notes','tone','limit'];
+const PFIELDS = ['name','status','target','contact','text','elig','voice','examples','resumeex','rules'];
+const today = () => new Date().toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'});
+const K = {pass:'desk.password', prof:'desk.profile', apps:'desk.apps', draft:'desk.current'};
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ localStorage.setItem(k, JSON.stringify(v)); },
+  del(k){ try { localStorage.removeItem(k); } catch {} }
+};
+
+let S = {company:'',role:'',posting:'',questions:'',notes:'',tone:'polished',limit:'150',tab:'resume',check:null,checkKey:'',resume:null,letter:null,answers:null,appId:null,gate:null};
+let P = blankProfile(), ctl = null, busy = false, password = store.get(K.pass, '');
+
+/* ---------- profile ---------- */
+function blankProfile(){ return {name:'', status:'sponsor', target:'', contact:'', text:'', elig:'', voice:'', examples:'', resumeex:'', rules:''}; }
+const hasProfile = () => !!(P.name.trim() && P.text.trim());
+const NAME = () => P.name.trim() || 'Your Name';
+function contactItems(){
+  return P.contact.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const [text, link, short] = l.split('|').map(s => s.trim());
+    let url = link || '';
+    if (!url && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(text)) url = 'mailto:' + text;
+    else if (!url && /^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(text) && !/\s/.test(text)) url = /^https?:/i.test(text) ? text : 'https://' + text;
+    if (url && !/^(https?:|mailto:)/i.test(url)) url = /@/.test(url) ? 'mailto:' + url : 'https://' + url;
+    return {text, url, short: short || text};
+  });
+}
+const LINKS = () => contactItems().map(c => [c.text, c.url]);
+const LETTER_LINKS = () => contactItems().map(c => [c.short, c.url]);
+const CONTACT = () => contactItems().map(c => c.url && c.text !== c.url && !/^mailto:/.test(c.url) && !c.url.includes(c.text) ? c.text + ' (' + c.url + ')' : c.text).join(' | ');
+const TERM = () => { const m = /\b(summer|fall|spring|winter|autumn)\s+(20\d\d)\b/i.exec(P.target); return m ? m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() + ' ' + m[2] : ''; };
+const WANTS_INTERN = () => !P.target.trim() || /\bintern|co-?op\b/i.test(P.target);
+const STATUS_TEXT = () => ({
+  sponsor: 'Needs US visa sponsorship (now or in the future). Not a US citizen, not a permanent resident, not a "U.S. person" under ITAR/EAR, so cannot hold a security clearance.',
+  gc: 'US permanent resident (green card holder). Does not need sponsorship. Counts as a "U.S. person" under ITAR/EAR. Not a US citizen, so roles that require citizenship or most security clearances are out.',
+  citizen: 'US citizen. Does not need sponsorship. Can meet citizenship, export-control and (in principle) security clearance requirements.'
+})[P.status] || '';
+
+function fillProfile(){ for (const f of PFIELDS) $('p-' + f).value = P[f] ?? ''; renderProfileState(); }
+function readProfile(){ const o = {}; for (const f of PFIELDS) o[f] = $('p-' + f).value; return o; }
+function renderProfileState(){
+  $('prof-who').textContent = hasProfile() ? '· ' + P.name.trim() : '· not set up yet';
+  $('needprof').hidden = hasProfile();
+  setBusy(busy);
+}
+function normProfile(o){
+  const b = blankProfile();
+  if (!o || typeof o !== 'object') return b;
+  for (const f of PFIELDS) if (typeof o[f] === 'string') b[f] = o[f];
+  if (!['sponsor','gc','citizen'].includes(b.status)) b.status = 'sponsor';
+  return b;
+}
+function saveProfile(msg){
+  P = normProfile(readProfile());
+  try { store.set(K.prof, P); $('p-status').textContent = msg || 'Saved in this browser. New drafts will use it.'; }
+  catch { $('p-status').textContent = 'Could not save (browser storage is full or blocked). It is used for this visit only.'; }
+  renderProfileState(); renderElig();
+}
+$('b-psave').onclick = () => {
+  const o = readProfile();
+  if (!o.name.trim() || !o.text.trim()){ $('p-status').textContent = 'Add at least your name and the About you section.'; return; }
+  saveProfile();
+};
+$('b-goprof').onclick = () => { $('prof').open = true; $('prof').scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(() => $('p-name').focus(), 300); };
+$('b-import').onclick = () => $('p-file').click();
+$('p-file').onchange = async () => {
+  const f = $('p-file').files[0]; $('p-file').value = ''; if (!f) return;
+  try {
+    const o = JSON.parse(await f.text());
+    const p = normProfile(o.profile || o);
+    if (!p.name && !p.text) throw new Error('empty');
+    for (const k of PFIELDS) $('p-' + k).value = p[k];
+    saveProfile('Loaded ' + (p.name || 'the profile') + ' from the file and saved it in this browser.');
+  } catch { $('p-status').textContent = 'That file is not a saved profile. Use a file made with "Save to a file".'; }
+};
+$('b-export').onclick = () => {
+  const p = normProfile(readProfile());
+  const name = (p.name.trim() || 'profile').replace(/[^\w\-]+/g, '_');
+  download(name + '_application_desk_profile.json', new Blob([JSON.stringify({kind:'application-desk-profile', version:1, profile:p}, null, 2)], {type:'application/json'}));
+  $('p-status').textContent = 'Saved a copy. Load it on another browser or computer with "Load from a file".';
+};
+$('b-pclear').onclick = e => {
+  const b = e.currentTarget;
+  if (!b.dataset.sure){ b.dataset.sure = 1; b.textContent = 'Clear everything in the profile?'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'Clear'; }, 4000); return; }
+  delete b.dataset.sure; b.textContent = 'Clear';
+  P = blankProfile(); store.del(K.prof); fillProfile(); $('p-status').textContent = 'Profile cleared.'; renderElig();
+};
+
+/* ---------- instant checks ---------- */
+function rules(){
+  const R = [], st = P.status;
+  if (st !== 'citizen') R.push([/\b(u\.?s\.?|united states|american)\s+citizen(ship)?\b/i, 'stop', 'Citizenship', 'Asks for US citizenship.']);
+  if (st === 'sponsor') R.push([/\b(permanent resident|green card|lawful permanent)\b/i, 'stop', 'Citizenship', 'Mentions permanent residency (green card).']);
+  R.push([/\b(security clearance|clearance (is )?required|secret clearance|ts\/sci|top secret|public trust|obtain (and maintain )?a (security )?clearance)\b/i, st === 'citizen' ? 'warn' : 'stop', 'Clearance', st === 'citizen' ? 'Mentions a security clearance. Make sure you can get one.' : 'Mentions a security clearance, which needs US citizenship.']);
+  if (st === 'sponsor'){
+    R.push([/\b(itar|ear\b|export[- ]control|u\.?s\.? persons?\b)/i, 'stop', 'Export control', 'Export-control (ITAR/EAR) wording. "U.S. person" means citizen, green card holder or asylee.']);
+    R.push([/\b(now or in the future|current or future|now and in the future)\b[^.]{0,80}sponsor|sponsor[^.]{0,80}\b(now or in the future|current or future|now and in the future)\b/i, 'stop', 'Sponsorship', 'Says no sponsorship now or in the future. You would have to answer yes, so this is likely a screen-out.']);
+    R.push([/\b(not|unable to|will not|won't|cannot|can't|does not|do not|no)\b[^.]{0,40}\bsponsor/i, 'warn', 'Sponsorship', 'Says it does not sponsor visas. CPT/OPT internships are sometimes still fine, so check the exact wording.']);
+    R.push([/\b(cpt|opt|f-?1|international students?)\b/i, 'ok', 'Sponsorship', 'Mentions CPT, OPT, F-1 or international students.']);
+  }
+  if (WANTS_INTERN()){
+    R.push([/\bfull[- ]time\b(?![^.]{0,30}intern)/i, 'warn', 'Role type', 'Mentions full-time. Make sure it is an internship.']);
+    R.push([/\b(new grad|new graduate|entry[- ]level)\b/i, 'warn', 'Role type', 'Looks like a new-grad or entry-level role, not an internship.']);
+    R.push([/\bco-?op\b/i, 'warn', 'Timing', 'Co-ops often run in fall or spring. Check the dates.']);
+  }
+  if (TERM()) R.push([/\b(summer|fall|spring|winter|autumn)\s+(20\d\d)\b/i, 'term', 'Timing', '']);
+  R.push([/\b(pursuing|enrolled in|working towards?)\s+(a\s+)?(bachelor'?s|undergraduate|b\.?s\.?)\b|\bundergraduate students? only\b/i, 'warn', 'Degree', 'May be for undergraduates only. Check that your degree level fits.']);
+  R.push([/\b(ph\.?d\.?|doctoral)\s+(students?|candidates?|program)\b/i, 'warn', 'Degree', 'Mentions PhD students. Check whether your degree level qualifies.']);
+  return R;
+}
+function around(text, i, len){ const s = Math.max(0, text.lastIndexOf('.', i) + 1, i - 110); let e = text.indexOf('.', i + len); e = e < 0 || e - i > 160 ? Math.min(text.length, i + len + 110) : e + 1; return text.slice(s, e).replace(/\s+/g,' ').trim(); }
+function localFlags(text){
+  const out = [], seen = new Set(), term = TERM();
+  for (const [re, level, topic, msg] of rules()){
+    const m = re.exec(text); if (!m) continue;
+    let lv = level, finding = msg;
+    if (level === 'term'){
+      const all = [...text.matchAll(/\b(summer|fall|spring|winter|autumn)\s+(20\d\d)\b/ig)].map(x => x[0]);
+      const want = new RegExp(term.replace(' ', '\\s+'), 'i');
+      const good = all.some(t => want.test(t));
+      lv = good ? 'ok' : 'warn';
+      finding = good ? 'Says ' + term + '.' : 'Mentions ' + [...new Set(all)].join(', ') + ', not ' + term + '.';
+    }
+    if (topic === 'Sponsorship' && seen.has('Sponsorship')) continue;
+    seen.add(topic);
+    out.push({level: lv, topic, finding, quote: around(text, m.index, m[0].length)});
+  }
+  if (WANTS_INTERN() && text.trim().length > 200 && !/\bintern(ship)?s?\b/i.test(text)) out.push({level:'warn', topic:'Role type', finding:'Never says "intern" or "internship".', quote:''});
+  if (TERM() && text.trim().length > 200 && !/20\d\d/.test(text)) out.push({level:'warn', topic:'Timing', finding:'No year or term given. Confirm it is for ' + TERM() + '.', quote:''});
+  return out;
+}
+
+/* ---------- eligibility panel ---------- */
+const LV = {stop:['No','v-stop'], warn:['Check','v-warn'], ok:['OK','v-ok']};
+function renderElig(){
+  const box = $('elig-body'), c = S.check, text = S.posting.trim();
+  if (!text && !c){ box.innerHTML = '<p class="empty">Paste a posting and the obvious red flags (citizenship, clearance, sponsorship, wrong term) show up here as you type, based on your profile. Check eligibility for the full read.</p>'; return; }
+  const fresh = c && S.checkKey === key();
+  const local = localFlags(text);
+  const flags = fresh ? [...(c.flags || []), ...local.filter(f => f.level === 'stop' && !(c.flags || []).some(g => g.level === 'stop' && g.topic === f.topic)).map(f => ({...f, finding: f.finding + ' (found by the instant scan)'}))] : local;
+  let worst = fresh ? ({apply:'ok', check:'warn', skip:'stop'}[c.verdict] || 'warn') : 'ok';
+  if (flags.some(f => f.level === 'stop')) worst = 'stop'; else if (worst === 'ok' && flags.some(f => f.level === 'warn')) worst = 'warn';
+  const word = {stop:"Probably can't apply", warn:'Apply, but check these', ok:'Looks good to apply'}[worst];
+  const head = fresh ? c.headline : (flags.length ? 'Instant scan of the text only. Check eligibility for the full read.' : 'Nothing obvious in the text. Check eligibility for the full read.');
+  const order = {stop:0, warn:1, ok:2};
+  const list = [...flags].sort((a,b) => (order[a.level] ?? 1) - (order[b.level] ?? 1)).map(f => `<li><span class="tag ${(LV[f.level]||LV.warn)[1]}">${(LV[f.level]||LV.warn)[0]}</span><div><b>${esc(f.topic)}.</b> ${esc(f.finding)}${f.quote ? `<q>${esc(f.quote)}</q>` : ''}</div></li>`).join('');
+  const fit = fresh && c.fit ? `<div class="fit"><div><h3>Where you match</h3><ul>${(c.fit.strong||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>Gaps to address</h3><ul>${(c.fit.gaps||[]).map(x=>`<li>${esc(x)}</li>`).join('') || '<li>None that stand out</li>'}</ul></div></div>` : '';
+  const facts = fresh ? `<p class="muted" style="margin:6px 0 0">${[c.company, c.role, c.location, c.term].filter(Boolean).map(esc).join(' · ')}</p>` : '';
+  box.innerHTML = `<div id="verdict"><div><div class="big ${LV[worst][1]}">${word}</div>${facts}<p style="margin:8px 0 0">${esc(head)}</p></div></div><ul id="flags">${list}</ul>${fit}`;
+}
+
+/* ---------- Gemini (through the site's own server function) ---------- */
+const key = () => S.posting.trim().slice(0, 4000).length + ':' + S.posting.trim().slice(0, 300);
+const ERR = {bad_password:'The password was not accepted. Enter it again.', rate_limited:'The free Gemini plan has hit its limit for now. Wait a minute and try again (it resets daily too).', invalid_json:'The answer came back garbled. Try again.', refused:'Gemini declined this request. Try rewording your notes.', prompt_too_large:'The posting is too long. Trim it to the description and requirements.', not_configured:'The site is missing its Gemini key or password. Ask the person who shared it to finish setup.', bad_key:'The Gemini key on the site is not valid. Ask the person who shared it to check it.', timeout:'Gemini took too long. Try again.', network:'Could not reach the site. Check your connection and try again.', upstream:'Gemini had a problem. Try again in a moment.'};
+function status(msg, err){ const s = $('status'); s.className = msg ? 'on' + (err ? ' err' : '') : ''; $('status-t').innerHTML = msg ? (err ? esc(msg) : '<span class="spin"></span> ' + esc(msg)) : ''; $('b-stop').hidden = !!err || !msg; }
+function setBusy(b){ busy = b; for (const id of ['b-check','b-resume','b-letter','b-answers']) $(id).disabled = b || !hasProfile(); }
+async function api(body, signal){
+  let r;
+  try { r = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json', 'X-Desk-Password': password}, body: JSON.stringify(body), signal}); }
+  catch (e) { throw {code: e && e.name === 'AbortError' ? 'cancelled' : 'network'}; }
+  const out = await r.json().catch(() => ({}));
+  if (!r.ok || out.error) { const code = out.error || (r.status === 504 ? 'timeout' : 'upstream'); if (code === 'bad_password') lock(ERR.bad_password); throw {code}; }
+  return out;
+}
+async function ask(prompt, tier, label){
+  ctl = new AbortController();
+  status(label);
+  try { const out = await api({prompt, tier}, ctl.signal); if (!out.data || typeof out.data !== 'object') throw {code:'invalid_json'}; return out.data; }
+  finally { ctl = null; }
+}
+const who = () => NAME();
+const CTX = () => `TODAY: ${today()}
+
+CANDIDATE: ${who()}
+WHAT THEY ARE LOOKING FOR: ${P.target.trim() || 'not stated'}
+WORK AUTHORIZATION: ${STATUS_TEXT()}
+${P.elig.trim() ? 'ELIGIBILITY FACTS:\n' + P.elig.trim() + '\n' : ''}
+CANDIDATE PROFILE (the only source of facts about them; never invent experience, numbers, tools or dates that are not here):
+<<<
+${P.text.trim()}
+>>>
+
+JOB POSTING:
+<<<
+${S.posting.trim().slice(0, 40000)}
+>>>
+${S.company ? 'Company (as they typed it): ' + S.company + '\n' : ''}${S.role ? 'Role (as they typed it): ' + S.role + '\n' : ''}${S.notes ? 'THEIR NOTES (follow them): ' + S.notes + '\n' : ''}`;
+
+const DEFAULT_VOICE = `Plain, specific and warm. Sounds like a real student or early-career professional talking to a person, not a brochure.
+- One concrete story beats a list of traits. Use real numbers and names from the profile.
+- Mix short and longer sentences. No filler openers ("I am writing to express my interest").
+- Never use: passionate, leverage, spearhead, synergy, cutting-edge, delve, tapestry, testament, thrilled, dynamic, fast-paced, "I believe I would be a great fit".
+- No flattery of the company. Mention one specific thing from the posting instead.
+- Avoid em dashes.`;
+const VOICE = () => P.voice.trim() || DEFAULT_VOICE;
+
+function checkPrompt(){ const term = TERM(); return `You screen job postings for one candidate, ${who()}. They are looking for: ${P.target.trim().replace(/\.$/, '') || 'a role that fits their profile'}. Read their profile and the posting and report whether they can apply.
+
+${CTX()}
+Rules for flags:
+- Their status: ${STATUS_TEXT()}
+- "stop": the posting requires something their work authorization rules out${P.status === 'sponsor' ? ' (US citizenship, permanent residency, a security clearance, ITAR/EAR U.S.-person status, or applicants who will not need sponsorship now OR in the future)' : P.status === 'gc' ? ' (US citizenship, or a clearance that needs citizenship)' : ''}.${WANTS_INTERN() ? ' Also "stop" if it is clearly not an internship (full-time, new grad).' : ''}${term ? ` Also "stop" if it is clearly not ${term} (a different year or season).` : ''}
+- "warn": ${P.status === 'sponsor' ? 'says it does not sponsor visas without the "now or in the future" wording (CPT/OPT may still work), ' : ''}term or year missing or ambiguous, dates that do not fit what they are looking for, degree-level wording they may not meet, a graduation-date window they may not meet, a hard "required" skill they clearly lack, or anything else they should confirm before applying.
+- "ok": a positive confirmation worth seeing (it matches the term and role type, it welcomes their work status, their degree level is eligible).
+- Quote the exact words from the posting (at most 25 words) in "quote", or "" if the flag is about something missing.
+- Always include one flag each for Sponsorship/work authorization, Timing, and Role type, even if ok.
+- verdict: "skip" if any stop flag, "check" if any warn flag, else "apply".
+- Write findings and the headline to them as "you".
+
+Reply with only this JSON:
+{"company":"","role":"","location":"","term":"e.g. Summer 2027, 10–12 weeks","verdict":"apply|check|skip","headline":"one plain sentence telling them whether to apply and why","flags":[{"level":"stop|warn|ok","topic":"Sponsorship|Citizenship|Clearance|Export control|Timing|Role type|Degree|Graduation date|Skills|Location|Other","finding":"one short sentence","quote":""}],"fit":{"strong":["3–5 specific matches between their profile and the posting"],"gaps":["0–4 honest gaps"]},"keywords":["8–15 words and phrases from the posting a recruiter or ATS will look for that they can truthfully claim"]}`; }
+
+function resumePrompt(prev, change){ return `You tailor ${who()}'s one-page resume to a job posting. Write it as JSON that the page renders.
+
+${CTX()}
+${S.check ? 'Keywords from the posting they can truthfully claim: ' + (S.check.keywords||[]).join(', ') + '\nGaps to work around honestly: ' + ((S.check.fit||{}).gaps||[]).join('; ') + '\n' : ''}
+Rules:
+- It must fit ONE letter page at about 9pt with tight margins. Sections: summary, Technical Skills, Experience, Projects, Education.
+- Summary: 3–4 lines, 55–75 words, resume voice with no "I", naming what this role needs and ending with how they work.
+- Skills: 4–6 rows, each a short bold label and a comma or semicolon list of at most about 25 words; put the posting's tools first when they have them; leave out tools they lack.
+- Experience: the 3–4 most relevant roles from the profile (all of them if fewer), ordered by relevance to this posting (current roles near the top unless far less relevant). Use the exact titles, organizations, locations and dates from the profile. 2–3 bullets each, 9–11 bullets in total, each bullet 20–35 words (two printed lines at most). If they have few roles, give projects more room instead.
+- Projects: the 2 most relevant (or 3 if experience is thin), each with one bullet of 25–40 words. Leave the list empty if the profile has no projects.
+- Education: every school in the profile with its exact name, location, degree and dates; "detail" holds relevant coursework, GPA or honors from the profile, picking what fits the posting.
+- Dates use full month names and an en dash: "September 2026 – Present".
+- Bullets: start with a strong past- or present-tense verb, keep their real numbers, mirror the posting's wording where it is true, no first person, no period at the end, no buzzwords (leverage, spearhead, synergy, passionate, cutting-edge), no em dashes.
+- Never invent experience, metrics, tools or employers. If the posting wants something they lack, do not add it.
+${P.rules.trim() ? 'THEIR OWN RESUME RULES (follow them; they override the defaults above):\n' + P.rules.trim() + '\n' : ''}${P.resumeex.trim() ? `A RESUME THEY APPROVED, FOR STYLE (a different posting; copy its format, length and tone, not its emphasis):
+<<<
+${P.resumeex.trim()}
+>>>
+` : ''}${prev ? '\nCURRENT DRAFT (revise it, keep everything they did not ask to change):\n' + JSON.stringify(prev) + '\n\nTHEIR REQUESTED CHANGES: ' + change + '\n' : ''}
+Reply with only this JSON:
+{"summary":"","skills":[{"label":"","items":""}],"experience":[{"title":"","org":"","location":"","dates":"","bullets":[""]}],"projects":[{"name":"","stack":"","bullet":""}],"education":[{"school":"","location":"","degree":"","date":"","detail":""}],"notes":["2–4 short notes to them, as 'you': what you emphasized for this posting and anything they should double-check"]}`; }
+
+function letterPrompt(prev, change){ return `You write a cover letter as ${who()}, in their own voice, for this posting.
+
+${CTX()}
+THEIR VOICE GUIDE (follow it closely; this is a formal/professional piece):
+<<<
+${VOICE()}
+>>>
+${P.examples.trim() ? `
+LETTERS OR ESSAYS THEY WROTE AND LIKED (match this voice and shape; do not copy sentences unless the story genuinely fits):
+<<<
+${P.examples.trim()}
+>>>
+` : ''}
+Rules:
+- ${S.tone === 'warm' ? 'Contractions are fine. Warm and direct.' : 'No contractions. Polished but still plainly theirs.'}
+- 4–5 paragraphs, 280–380 words. Paragraph 1: the role (with term and any job ID in the posting), where they are now (from the profile), and one specific detail from the posting that drew them in. Paragraph 2: one story from their profile told concretely, chosen for this posting. Paragraph 3: two or three pieces of evidence with real numbers that match what the posting asks for. Paragraph 4: one honest complication (something in the posting that would be new to them) and how they handle new things, with a concrete example. Last paragraph: short thanks and a modest, forward-looking line about the team, not a slogan.
+- Never invent facts about them or the company beyond the posting. Do not mention visa status unless their notes ask. No em dashes more than twice. None of the words their voice guide bans.
+${prev ? '\nCURRENT DRAFT (revise it, keep what they did not ask to change):\n' + JSON.stringify(prev) + '\n\nTHEIR REQUESTED CHANGES: ' + change + '\n' : ''}
+Reply with only this JSON:
+{"date":"${today()}","recipient":["Hiring Team line","Company line","City, State if the posting gives one"],"greeting":"Dear Hiring Team,","paragraphs":[""],"closing":"Sincerely,"}`; }
+
+function splitQs(t){ const parts = t.includes('\n\n') ? t.split(/\n\s*\n/) : t.split('\n'); return parts.map(s => s.trim()).filter(Boolean); }
+function answersPrompt(qs, extra){ return `You answer job application questions as ${who()}, in their own voice.
+
+${CTX()}
+THEIR VOICE GUIDE:
+<<<
+${VOICE()}
+>>>
+
+QUESTIONS:
+${qs.map((q,i) => (i+1) + '. ' + q).join('\n')}
+
+Rules:
+- Use a word or character limit if the question states one; otherwise aim for ${S.limit === '60' ? '2 to 3 sentences' : 'about ' + S.limit + ' words'}.
+- Short-answer and essay questions: their formal/professional voice (warmer and more personal if the question is clearly personal, like "tell us about yourself"). Specific stories and numbers from their profile, chosen for this company. One honest complication where it fits. End looking forward, modestly.
+- Factual questions (work authorization, sponsorship, graduation date, start date, location, relocation, salary, how did you hear) get a plain, short, true answer from the work authorization line and the profile. If the profile does not have the fact, answer "" and say so in "note".
+- Never invent experience. No em dashes more than once per answer. None of the words their voice guide bans.
+${extra ? 'EXTRA INSTRUCTION: ' + extra + '\n' : ''}
+Reply with only this JSON:
+{"answers":[{"question":"the question as given","answer":"","note":"empty, or one short line on anything they should check"}]}`; }
+
+function failed(e){ status(e && e.code === 'cancelled' ? '' : (ERR[e && e.code] || 'Something went wrong. Try again.'), !(e && e.code === 'cancelled')); }
+async function run(kind, force){
+  if (busy) return;
+  if (!hasProfile()){ $('b-goprof').click(); return; }
+  if (!S.posting.trim() && kind !== 'answers'){ status('Paste the job description first.', true); $('f-posting').focus(); return; }
+  if (kind === 'answers' && !splitQs(S.questions).length){ status('Add at least one question first.', true); $('f-questions').focus(); return; }
+  setBusy(true);
+  try {
+    if (S.posting.trim() && (!S.check || S.checkKey !== key())){
+      const c = await ask(checkPrompt(), 'default', 'Reading the posting and checking eligibility…');
+      S.check = c; S.checkKey = key();
+      if (c.company && !S.company) S.company = $('f-company').value = c.company;
+      if (c.role && !S.role) S.role = $('f-role').value = c.role;
+      renderElig(); save();
+    }
+    if (kind === 'check'){ status(''); return; }
+    if (S.check && (S.check.verdict === 'skip' || localFlags(S.posting).some(f => f.level === 'stop')) && !force){ S.gate = kind; tab(kind); renderOut(); status(''); return; }
+    S.gate = null;
+    tab(kind);
+    if (kind === 'resume'){ S.resume = await ask(resumePrompt(), 'complex', 'Writing your resume…'); S.fit = null; S.trimmed = false; }
+    if (kind === 'letter') S.letter = await ask(letterPrompt(), 'complex', 'Writing your cover letter…');
+    if (kind === 'answers'){ const r = await ask(answersPrompt(splitQs(S.questions)), 'complex', 'Answering in your voice…'); S.answers = r.answers || []; }
+    renderOut(); save(); status('');
+    if (kind === 'resume') { setBusy(false); checkFit(true); }
+  } catch (e) { failed(e); }
+  finally { setBusy(false); }
+}
+async function revise(kind, auto){
+  const box = $('rv-' + kind), change = box.value.trim(); if (!change || (busy && !auto)) return;
+  setBusy(true);
+  try {
+    if (kind === 'resume'){ S.resume = await ask(resumePrompt(S.resume, change), 'complex', auto ? 'Trimming it to one page…' : 'Revising your resume…'); S.fit = null; }
+    if (kind === 'letter') S.letter = await ask(letterPrompt(S.letter, change), 'complex', 'Revising your letter…');
+    renderOut(); save(); status('');
+    if (kind === 'resume') { setBusy(false); checkFit(true); }
+  } catch (e) { failed(e); }
+  finally { setBusy(false); }
+}
+async function redoAnswer(i, how){
+  if (busy) return;
+  setBusy(true);
+  try {
+    const q = S.answers[i].question;
+    const extra = how === 'short' ? 'Make it noticeably shorter than this earlier version, keeping the best specifics: ' + S.answers[i].answer : 'Write a fresh version with a different story or angle than this earlier one: ' + S.answers[i].answer;
+    const r = await ask(answersPrompt([q], extra), 'complex', 'Rewriting that answer…');
+    if (r.answers && r.answers[0]) S.answers[i] = r.answers[0];
+    renderOut(); save(); status('');
+  } catch (e) { failed(e); }
+  finally { setBusy(false); }
+}
+
+/* ---------- documents ---------- */
+const contactHTML = list => list.map(([t, u]) => u ? `<a href="${esc(u)}">${esc(t)}</a>` : esc(t)).join(' | ');
+function resumeHTML(r){
+  const sec = (t, b) => b ? `<h2>${t}</h2>${b}` : '';
+  return `<h1>${esc(NAME())}</h1><div class="contact">${contactHTML(LINKS())}</div>
+<p class="summary">${esc(r.summary)}</p>
+${sec('Technical Skills', (r.skills||[]).length ? '<ul>' + r.skills.map(s => `<li><b>${esc(s.label)}:</b> ${esc(s.items)}</li>`).join('') + '</ul>' : '')}
+${sec('Experience', (r.experience||[]).map(x => `<div class="r"><span><b>${esc(x.title)}</b>, ${esc(x.org)}${x.location ? ' | ' + esc(x.location) : ''}</span><i>${esc(x.dates)}</i></div><ul>${(x.bullets||[]).map(b => `<li>${esc(b)}</li>`).join('')}</ul>`).join(''))}
+${sec('Projects', (r.projects||[]).map(p => `<div class="r"><span><b>${esc(p.name)}</b>${p.stack ? ' | ' + esc(p.stack) : ''}</span></div><ul><li>${esc(p.bullet)}</li></ul>`).join(''))}
+${sec('Education', (r.education||[]).map(e => `<div class="r"><span><b>${esc(e.school)}</b>${e.location ? ', ' + esc(e.location) : ''} · ${esc(e.degree)}</span><i>${esc(e.date)}</i></div>${e.detail ? `<ul><li>${esc(e.detail)}</li></ul>` : ''}`).join(''))}`;
+}
+function letterHTML(l){
+  return `<h1>${esc(NAME())}</h1><div class="contact">${contactHTML(LETTER_LINKS())}</div><p>${esc(l.date)}</p><p>${(l.recipient||[]).filter(Boolean).map(esc).join('<br>')}</p><p>${esc(l.greeting)}</p>${(l.paragraphs||[]).map(p => `<p>${esc(p)}</p>`).join('')}<p>${esc(l.closing || 'Sincerely,')}<br>${esc(NAME())}</p>`;
+}
+function resumeText(r){
+  return [NAME(), CONTACT(), '', r.summary, '', 'TECHNICAL SKILLS', ...(r.skills||[]).map(s => s.label + ': ' + s.items), '', 'EXPERIENCE',
+    ...(r.experience||[]).flatMap(x => [x.title + ', ' + x.org + (x.location ? ' | ' + x.location : '') + '    ' + x.dates, ...(x.bullets||[]).map(b => '• ' + b), '']),
+    ...((r.projects||[]).length ? ['PROJECTS', ...r.projects.flatMap(p => [p.name + (p.stack ? ' | ' + p.stack : ''), '• ' + p.bullet, ''])] : []),
+    'EDUCATION', ...(r.education||[]).flatMap(e => [e.school + (e.location ? ', ' + e.location : '') + ' · ' + e.degree + '    ' + e.date, ...(e.detail ? ['• ' + e.detail] : [])])].join('\n');
+}
+function letterText(l){ return [l.date, '', ...(l.recipient||[]).filter(Boolean), '', l.greeting, '', ...(l.paragraphs||[]).flatMap(p => [p, '']), l.closing || 'Sincerely,', NAME()].join('\n'); }
+const PAPER_CSS = {
+  resume: k => `@page{size:letter;margin:.38in .45in}*{box-sizing:border-box}body{font-family:Inter,Arial,sans-serif;font-size:${(9.1*k).toFixed(2)}pt;line-height:1.25;color:#111;margin:0}h1{font-size:${(17*k).toFixed(2)}pt;text-align:center;margin:0 0 2px;font-weight:700}.contact{text-align:center;font-size:${(8.6*k).toFixed(2)}pt;margin-bottom:6px}.contact a{color:#1a4fa0;text-decoration:none}.summary{margin:0 0 4px}h2{font-size:${(10.2*k).toFixed(2)}pt;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid #222;margin:6px 0 2px;padding-bottom:1px}ul{margin:1px 0 3px;padding-left:15px}li{margin:0 0 1px}.r{display:flex;justify-content:space-between;margin-top:3px}.r i{white-space:nowrap;padding-left:8px}`,
+  letter: () => `@page{size:letter;margin:.7in .9in}body{font-family:Inter,Arial,sans-serif;font-size:10.3pt;line-height:1.4;color:#111;margin:0}h1{font-size:17pt;margin:0 0 2px;font-weight:700}.contact{font-size:9pt;margin-bottom:18px}.contact a{color:#1a4fa0;text-decoration:none}p{margin:0 0 10px}`
+};
+const standalone = (kind, body, k) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(NAME())} · ${kind === 'resume' ? 'Résumé' : 'Cover Letter'}</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400&display=swap"><style>${PAPER_CSS[kind](k || 1)}</style></head><body>${body}</body></html>`;
+const fname = (kind, ext) => [NAME(), kind === 'resume' ? 'Resume' : 'Cover_Letter', S.company, S.role].filter(Boolean).join('_').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w\-]+/g, '_').replace(/_+/g,'_').slice(0, 120) + '.' + ext;
+
+/* PDF: pdfmake with the Inter font, same page size and margins as the printed HTML */
+let pdfReady = null;
+function loadPdf(){
+  if (pdfReady) return pdfReady;
+  const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+  const b64 = buf => { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); };
+  const font = n => fetch('fonts/Inter-' + n + '.ttf').then(r => { if (!r.ok) throw new Error('font'); return r.arrayBuffer(); }).then(b => ['Inter-' + n + '.ttf', b64(b)]);
+  pdfReady = Promise.all([add('vendor/pdfmake.min.js'), ...['Regular','Bold','Italic','BoldItalic'].map(font)]).then(([, ...files]) => {
+    pdfMake.vfs = Object.fromEntries(files);
+    pdfMake.fonts = {Inter:{normal:'Inter-Regular.ttf', bold:'Inter-Bold.ttf', italics:'Inter-Italic.ttf', bolditalics:'Inter-BoldItalic.ttf'}};
+  }).catch(e => { pdfReady = null; throw e; });
+  return pdfReady;
+}
+const PX = .75; /* 1 CSS px in pt */
+const LH = 1.0;
+function pdfContact(list, size, align, mb){
+  return {text: list.flatMap(([t, u], i) => [...(i ? [{text:' | '}] : []), u ? {text:t, link:u, color:'#1a4fa0'} : {text:t}]), fontSize:size, alignment:align, margin:[0,0,0,mb]};
+}
+function resumeDoc(r, k){
+  const W = 612 - 2 * 32.4;
+  const h = t => [{text:t.toUpperCase(), bold:true, fontSize:10.2*k, characterSpacing:.4*PX, margin:[0,6*PX,0,0]}, {canvas:[{type:'line', x1:0, y1:0, x2:W, y2:0, lineWidth:.75, lineColor:'#222'}], margin:[0,1*PX,0,2*PX]}];
+  const row = (l, d) => ({columns:[{text:l, width:'*'}, {text:d||'', italics:true, width:'auto', margin:[8*PX,0,0,0]}], columnGap:0, margin:[0,3*PX,0,0]});
+  const ul = a => ({ul:a.map(t => ({text:t, margin:[0,0,0,1*PX]})), margin:[2,1*PX,0,3*PX]});
+  const c = [{text:NAME(), fontSize:17*k, bold:true, alignment:'center', margin:[0,0,0,2*PX]}, pdfContact(LINKS(), 8.6*k, 'center', 6*PX), {text:r.summary||'', margin:[0,0,0,4*PX]}];
+  if ((r.skills||[]).length) c.push(...h('Technical Skills'), ul(r.skills.map(s => [{text:s.label + ': ', bold:true}, s.items])));
+  c.push(...h('Experience')); for (const x of r.experience||[]) c.push(row([{text:x.title, bold:true}, ', ' + x.org + (x.location ? ' | ' + x.location : '')], x.dates), ul(x.bullets||[]));
+  if ((r.projects||[]).length){ c.push(...h('Projects')); for (const p of r.projects) c.push(row([{text:p.name, bold:true}, p.stack ? ' | ' + p.stack : ''], ''), ul([p.bullet])); }
+  c.push(...h('Education')); for (const e of r.education||[]) { c.push(row([{text:e.school, bold:true}, (e.location ? ', ' + e.location : '') + ' · ' + e.degree], e.date)); if (e.detail) c.push(ul([e.detail])); }
+  return {pageSize:'LETTER', pageMargins:[32.4,27.4,32.4,27.4], content:c, defaultStyle:{font:'Inter', fontSize:9.1*k, lineHeight:LH, color:'#111'}, info:{title: NAME() + ' Résumé', author: NAME()}};
+}
+function letterDoc(l){
+  const p = t => ({text:t, margin:[0,0,0,10*PX]});
+  const c = [{text:NAME(), fontSize:17, bold:true, margin:[0,0,0,2*PX]}, pdfContact(LETTER_LINKS(), 9, 'left', 18*PX), p(l.date), p((l.recipient||[]).filter(Boolean).join('\n')), p(l.greeting), ...(l.paragraphs||[]).map(p), {text:(l.closing || 'Sincerely,') + '\n' + NAME()}];
+  return {pageSize:'LETTER', pageMargins:[64.8,50.4,64.8,50.4], content:c, defaultStyle:{font:'Inter', fontSize:10.3, lineHeight:1.4/1.21, color:'#111'}, info:{title: NAME() + ' Cover Letter', author: NAME()}};
+}
+function renderPdf(dd){
+  let pages = 1;
+  dd.footer = (cur, total) => { pages = total; return ''; };
+  return new Promise(ok => pdfMake.createPdf(dd).getBlob(blob => ok({blob, pages})));
+}
+const SCALES = [1, .98, .96];
+async function fitResume(r){
+  await loadPdf();
+  let last;
+  for (const k of SCALES){ last = {...await renderPdf(resumeDoc(r, k)), k}; if (last.pages <= 1) return last; }
+  return last;
+}
+async function checkFit(auto){
+  if (!S.resume) return;
+  const res = S.resume;
+  S.fit = {state:'checking'}; renderFit();
+  try {
+    const f = await fitResume(res);
+    if (res !== S.resume) return;
+    S.fit = {k:f.k, pages:f.pages}; renderFit();
+    if (f.pages > 1 && auto && !S.trimmed){
+      S.trimmed = true;
+      $('rv-resume').value = 'It runs past one letter page. Cut it to fit one page: drop the least relevant bullet or project and tighten the longest bullets. Keep every fact true.';
+      await revise('resume', true);
+    }
+  } catch { S.fit = {state:'error'}; renderFit(); }
+}
+function renderFit(){
+  const el = $('fit'); if (!el) return;
+  const f = S.fit || {};
+  el.className = 'fitnote';
+  if (f.state === 'checking') el.textContent = 'Checking that it fits on one page…';
+  else if (f.state === 'error') el.textContent = 'Could not check the page length. The HTML download prints the same way.';
+  else if (f.pages > 1){ el.textContent = 'Too long for one page, even with slightly smaller text. Ask Revise to cut a bullet or two.'; el.className = 'fitnote bad'; }
+  else if (f.k && f.k < 1) el.textContent = `Fits on one page (text set at ${Math.round(f.k*100)}% so it fits).`;
+  else if (f.k) el.textContent = 'Fits on one page at the normal size.';
+  else el.textContent = '';
+  const paper = document.querySelector('#p-resume .paper'); if (paper) paper.style.setProperty('--k', f.k || 1);
+}
+function download(name, blob){
+  const a = document.createElement('a'), url = URL.createObjectURL(blob);
+  a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+function flash(btn, text, ms){ const old = btn.dataset.label || btn.textContent; btn.textContent = text; setTimeout(() => btn.textContent = old, ms || 1800); }
+async function dl(kind, ext, btn){
+  const obj = kind === 'resume' ? S.resume : S.letter; if (!obj) return;
+  const k = kind === 'resume' && S.fit && S.fit.k || 1;
+  if (ext === 'html'){ download(fname(kind, 'html'), new Blob([standalone(kind, kind === 'resume' ? resumeHTML(obj) : letterHTML(obj), k)], {type:'text/html'})); return flash(btn, 'Downloaded'); }
+  btn.dataset.label = btn.textContent; btn.textContent = 'Preparing…';
+  try {
+    const out = kind === 'resume' ? await fitResume(obj) : (await loadPdf(), await renderPdf(letterDoc(obj)));
+    download(fname(kind, 'pdf'), out.blob); flash(btn, 'Downloaded');
+  } catch { flash(btn, 'PDF failed, try HTML', 2500); }
+}
+async function copy(text, btn){ try { await navigator.clipboard.writeText(text); flash(btn, 'Copied', 1500); } catch { flash(btn, 'Copy blocked', 1500); } }
+
+/* ---------- output panels ---------- */
+function gateHTML(kind){
+  return `<div class="gate"><h3>This posting looks like a no for you</h3><p>${esc(S.check.verdict === 'skip' ? S.check.headline : 'The posting has wording that usually rules you out. See the flags above.')}</p><div class="row"><button class="sm" data-act="force" data-kind="${kind}">Write it anyway</button></div></div>`;
+}
+function tools(kind){
+  return `<div class="tools"><button class="sm pri" data-act="pdf" data-kind="${kind}">Download PDF</button><button class="sm" data-act="html" data-kind="${kind}">Download HTML</button><button class="sm" data-act="copy" data-kind="${kind}">Copy text</button><button class="sm" data-act="regen" data-kind="${kind}">Write a new version</button></div>`;
+}
+const revBox = (kind, ph) => `<div class="revise"><input id="rv-${kind}" placeholder="${ph}" aria-label="What to change"><button class="sm pri" data-act="revise" data-kind="${kind}">Revise</button></div>`;
+function renderOut(){
+  const r = S.resume, l = S.letter, a = S.answers;
+  $('p-resume').innerHTML = (S.gate === 'resume' ? gateHTML('resume') : '') + (r ? tools('resume') + `<p id="fit" class="fitnote"></p><div class="paperwrap"><div class="paper">${resumeHTML(r)}</div></div>` + revBox('resume', 'e.g. lead with my research job, drop the oldest project, shorten the summary') + ((r.notes||[]).length ? `<div class="notes"><b>Notes on this draft</b><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></div>` : '') : (S.gate === 'resume' ? '' : '<p class="empty">Your tailored one-page resume shows up here, ready to download as a PDF. Check the length before sending; trim with Revise if it spills onto a second page.</p>'));
+  $('p-letter').innerHTML = (S.gate === 'letter' ? gateHTML('letter') : '') + (l ? tools('letter') + `<div class="paperwrap"><div class="paper letter">${letterHTML(l)}</div></div>` + revBox('letter', 'e.g. use a different story, make it shorter, mention I am relocating') : (S.gate === 'letter' ? '' : '<p class="empty">Your cover letter, written in your voice from your real stories, shows up here.</p>'));
+  $('p-answers').innerHTML = (S.gate === 'answers' ? gateHTML('answers') : '') + (a && a.length ? `<div class="tools"><button class="sm" data-act="copyall">Copy all answers</button></div>` + a.map((x, i) => `<div class="ans"><h3>${esc(x.question)}</h3><div class="txt">${esc(x.answer) || '<i>No answer from your profile</i>'}</div><div class="meta">${x.answer ? x.answer.trim().split(/\s+/).length + ' words' : ''}${x.note ? ' · ' + esc(x.note) : ''}</div><div class="row"><button class="sm" data-act="copyone" data-i="${i}">Copy</button><button class="sm" data-act="short" data-i="${i}">Shorter</button><button class="sm" data-act="redo" data-i="${i}">Try another angle</button></div></div>`).join('') : (S.gate === 'answers' ? '' : '<p class="empty">Paste the application\'s questions on the left and the answers, in your voice, show up here with word counts.</p>'));
+  renderFit(); zoomPapers();
+}
+function zoomPapers(){ for (const w of document.querySelectorAll('.paperwrap')){ const p = w.firstElementChild; if (p && w.clientWidth) p.style.zoom = Math.min(1, (w.clientWidth - 28) / 816); } }
+const paperRO = new ResizeObserver(zoomPapers);
+for (const id of ['p-resume','p-letter']) paperRO.observe($(id));
+function tab(t){ S.tab = t; for (const k of ['resume','letter','answers']){ $('t-' + k).setAttribute('aria-selected', k === t); $('p-' + k).hidden = k !== t; } zoomPapers(); }
+for (const k of ['resume','letter','answers']) $('t-' + k).onclick = () => tab(k);
+document.addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const {act, kind} = b.dataset, i = +b.dataset.i;
+  if (act === 'force') run(kind, true);
+  if (act === 'pdf') dl(kind, 'pdf', b);
+  if (act === 'html') dl(kind, 'html', b);
+  if (act === 'copy') copy(kind === 'resume' ? resumeText(S.resume) : letterText(S.letter), b);
+  if (act === 'regen') run(kind, true);
+  if (act === 'revise') revise(kind);
+  if (act === 'copyall') copy(S.answers.map(x => x.question + '\n' + x.answer).join('\n\n'), b);
+  if (act === 'copyone') copy(S.answers[i].answer, b);
+  if (act === 'short') redoAnswer(i, 'short');
+  if (act === 'redo') redoAnswer(i, 'redo');
+  if (act === 'open') openApp(b.dataset.id);
+  if (act === 'del'){ if (b.dataset.sure) { apps = apps.filter(a => a.id !== b.dataset.id); writeApps(); if (S.appId === b.dataset.id) S.appId = null; renderSaved(); } else { b.dataset.sure = 1; b.textContent = 'Confirm delete'; } }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id && e.target.id.startsWith('rv-')) revise(e.target.id.slice(3)); });
+
+/* ---------- fields ---------- */
+let t0, t1;
+const keepDraft = () => { clearTimeout(t1); t1 = setTimeout(() => { try { store.set(K.draft, S); } catch {} }, 400); };
+for (const f of FIELDS){
+  const el = $('f-' + f);
+  el.addEventListener('input', () => { S[f] = el.value; keepDraft(); if (f === 'posting'){ clearTimeout(t0); t0 = setTimeout(renderElig, 250); } });
+}
+$('b-check').onclick = () => run('check');
+$('b-resume').onclick = () => run('resume');
+$('b-letter').onclick = () => run('letter');
+$('b-answers').onclick = () => run('answers');
+$('b-stop').onclick = () => ctl && ctl.abort();
+$('b-new').onclick = () => { Object.assign(S, {company:'',role:'',posting:'',questions:'',notes:'',check:null,checkKey:'',resume:null,letter:null,answers:null,appId:null,gate:null,fit:null,trimmed:false}); keepDraft(); fill(); renderElig(); renderOut(); tab('resume'); $('f-posting').focus(); };
+function fill(){ for (const f of FIELDS) $('f-' + f).value = S[f] ?? ''; }
+
+/* ---------- saved applications (this browser) ---------- */
+let apps = store.get(K.apps, []);
+if (!Array.isArray(apps)) apps = [];
+function writeApps(){
+  for (;;){
+    try { store.set(K.apps, apps); $('saved-note').textContent = 'Every check and draft is saved in this browser automatically.'; return true; }
+    catch {
+      if (apps.length > 1){ apps.pop(); continue; }
+      $('saved-note').textContent = 'Browser storage is full, so this one was not saved. It is still on screen.'; return false;
+    }
+  }
+}
+function save(){
+  if (!S.posting.trim()) return;
+  if (!S.appId) S.appId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const body = {id:S.appId, company:S.company||'', role:S.role||'', posting:S.posting.slice(0, 60000), questions:S.questions||'', notes:S.notes||'', tone:S.tone, limit:S.limit, check:S.check, checkKey:S.checkKey, resume:S.resume, letter:S.letter, answers:S.answers, verdict:S.check ? S.check.verdict : '', updated: Date.now()};
+  apps = [JSON.parse(JSON.stringify(body)), ...apps.filter(a => a.id !== S.appId)].slice(0, 100);
+  writeApps(); keepDraft(); renderSaved();
+}
+function renderSaved(){
+  const vw = {apply:['Apply','v-ok'], check:['Check','v-warn'], skip:['No','v-stop']};
+  $('saved').innerHTML = apps.map(d => { const v = vw[d.verdict]; const what = [d.resume && 'resume', d.letter && 'letter', d.answers && d.answers.length && 'answers'].filter(Boolean).join(', ');
+    return `<li><div><b>${esc(d.company || 'Untitled')}${d.role ? ' · ' + esc(d.role) : ''}</b><span class="muted">${new Date(d.updated).toLocaleDateString('en-US',{month:'short',day:'numeric'})}${what ? ' · ' + esc(what) : ''} ${v ? `<span class="tag ${v[1]}" style="margin-left:4px">${v[0]}</span>` : ''}</span></div><div class="row"><button class="sm" data-act="open" data-id="${esc(d.id)}">Open</button><button class="sm" data-act="del" data-id="${esc(d.id)}">Delete</button></div></li>`; }).join('') || '<li class="muted">Nothing saved yet.</li>';
+}
+function openApp(id){
+  const d = apps.find(x => x.id === id); if (!d) return;
+  Object.assign(S, {company:d.company||'', role:d.role||'', posting:d.posting||'', questions:d.questions||'', notes:d.notes||'', tone:d.tone||'polished', limit:d.limit||'150', check:d.check||null, checkKey:d.checkKey||'', resume:d.resume||null, letter:d.letter||null, answers:d.answers||null, appId:id, gate:null, fit:null, trimmed:true});
+  if (S.resume) checkFit(false);
+  keepDraft(); fill(); renderElig(); renderOut(); tab(S.resume ? 'resume' : S.letter ? 'letter' : 'answers'); window.scrollTo({top:0});
+}
+
+/* ---------- password gate ---------- */
+function lock(msg){
+  password = ''; store.del(K.pass);
+  $('gate').hidden = false; $('g-msg').textContent = msg || ''; $('g-pass').value = ''; setTimeout(() => $('g-pass').focus(), 50);
+}
+$('gate-form').onsubmit = async e => {
+  e.preventDefault();
+  const v = $('g-pass').value; if (!v) return;
+  $('g-go').disabled = true; $('g-msg').textContent = 'Checking…';
+  password = v;
+  try { await api({ping:true}); store.set(K.pass, v); $('gate').hidden = true; $('g-msg').textContent = ''; if (!hasProfile()) $('b-goprof').click(); }
+  catch (err) { if (err.code !== 'bad_password') { password = ''; $('g-msg').textContent = ERR[err.code] || 'Could not check the password. Try again.'; } }
+  finally { $('g-go').disabled = false; }
+};
+$('b-lock').onclick = () => lock('Signed out. Your profile and saved applications stay in this browser.');
+
+/* ---------- start ---------- */
+P = normProfile(store.get(K.prof, null));
+fillProfile();
+const d = store.get(K.draft, null);
+if (d && typeof d === 'object' && 'posting' in d) Object.assign(S, d, {gate:null});
+fill(); renderElig(); renderOut(); tab(S.tab || 'resume'); renderSaved(); setBusy(false);
+if (S.resume) checkFit(false);
+if (!password) lock(); else if (!hasProfile()) $('prof').open = true;
+}
+</script>
+</body>
+</html>

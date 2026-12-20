@@ -1,0 +1,7 @@
+{
+  "name": "application-desk",
+  "private": true,
+  "type": "module",
+  "description": "Paste a job posting, check eligibility, and write a tailored resume, cover letter and answers with the Gemini API.",
+  "engines": { "node": ">=20" }
+}
